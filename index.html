@@ -1,0 +1,5613 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>家庭配餐</title>
+  <style>:root {
+  --bg: #f6f5f1;
+  --surface: #ffffff;
+  --surface-muted: #f0eee8;
+  --border: #ddd8ce;
+  --text: #1f2421;
+  --text-muted: #5c635e;
+  --primary: #2d6a4f;
+  --primary-hover: #24553f;
+  --primary-soft: #e7f2ec;
+  --danger: #b42318;
+  --danger-bg: #fef3f2;
+  --warn: #9a5b13;
+  --warn-bg: #fef6e7;
+  --radius: 12px;
+  --radius-sm: 8px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.app-shell {
+  max-width: 480px;
+  min-height: 100dvh;
+  margin: 0 auto;
+  padding: 16px 16px 28px;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-header {
+  margin-bottom: 12px;
+}
+
+.app-title {
+  margin: 0 0 12px;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.stepper {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.stepper-item {
+  min-height: 44px;
+  padding: 6px 4px;
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-muted);
+}
+
+.stepper-item.is-available {
+  color: var(--primary);
+  border-color: #b7d7c6;
+}
+
+.stepper-item.is-current {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.stepper-item.is-disabled {
+  background: var(--surface-muted);
+  color: #9ba19c;
+  cursor: not-allowed;
+}
+
+.notices {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.notices:empty {
+  display: none;
+}
+
+.notice-banner {
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  border: 1px solid transparent;
+}
+
+.notice-warn {
+  background: var(--warn-bg);
+  color: var(--warn);
+  border-color: #f3d5a5;
+}
+
+.notice-error {
+  background: var(--danger-bg);
+  color: var(--danger);
+  border-color: #f5c2be;
+}
+
+.app-main {
+  flex: 1;
+}
+
+.page-intro {
+  margin-bottom: 12px;
+}
+
+.page-title {
+  margin: 0 0 4px;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.page-desc {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 15px;
+}
+
+.privacy-note {
+  margin: 6px 0 0;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.card-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+}
+
+.status-card {
+  margin-top: 12px;
+}
+
+.status-text {
+  margin: 0;
+  color: var(--text-muted);
+}
+
+.field-group {
+  margin-bottom: 16px;
+}
+
+.field-group:last-child {
+  margin-bottom: 0;
+}
+
+.field-label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 600;
+  font-size: 16px;
+}
+
+.radio-fieldset {
+  border: 0;
+  padding: 0;
+  margin-inline: 0;
+}
+
+.radio-fieldset > legend {
+  padding: 0;
+}
+
+.radio-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.radio-inline .radio-list {
+  flex-direction: row;
+  flex-wrap: wrap;
+}
+
+.radio-inline .radio-card {
+  flex: 1 1 0;
+  min-width: 90px;
+}
+
+.radio-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  cursor: pointer;
+}
+
+.radio-card:has(input:checked) {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+}
+
+.radio-card input[type="radio"] {
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: var(--primary);
+  flex: 0 0 auto;
+}
+
+.radio-body {
+  display: flex;
+  flex-direction: column;
+}
+
+.radio-title {
+  font-weight: 600;
+  font-size: 16px;
+}
+
+.radio-desc {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.input-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.input-row.compact {
+  flex: 0 0 auto;
+}
+
+.text-input {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+.text-input:focus {
+  outline: 2px solid var(--primary);
+  outline-offset: 1px;
+  border-color: var(--primary);
+}
+
+.text-input.is-invalid {
+  border-color: var(--danger);
+}
+
+.pct-input,
+.meal-pct-input {
+  width: 76px;
+  text-align: center;
+}
+
+.input-unit {
+  flex: 0 0 auto;
+  color: var(--text-muted);
+  font-size: 15px;
+}
+
+.field-error {
+  margin: 6px 0 0;
+  color: var(--danger);
+  font-size: 14px;
+}
+
+.field-warning {
+  margin: 6px 0 0;
+  color: var(--warn);
+  font-size: 14px;
+}
+
+.actions-bar {
+  margin-top: 14px;
+  display: flex;
+  gap: 10px;
+}
+
+.actions-bar.split > .btn {
+  flex: 1 1 0;
+}
+
+.btn {
+  min-height: 44px;
+  min-width: 44px;
+  padding: 10px 16px;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn-block {
+  width: 100%;
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: #ffffff;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: var(--primary-hover);
+}
+
+.btn-secondary {
+  background: var(--surface);
+  color: var(--text);
+  border-color: var(--border);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--primary);
+  padding: 8px 10px;
+  font-size: 15px;
+}
+
+.btn-dashed {
+  width: 100%;
+  background: transparent;
+  color: var(--primary);
+  border: 1px dashed #9fc4b0;
+  font-size: 15px;
+}
+
+.btn-step {
+  background: var(--surface-muted);
+  color: var(--text);
+  border-color: var(--border);
+  font-size: 20px;
+  padding: 0 12px;
+}
+
+.btn-link-danger {
+  background: transparent;
+  color: var(--danger);
+  padding: 6px 8px;
+  font-size: 14px;
+}
+
+.summary-card {
+  margin-bottom: 12px;
+}
+
+.hero-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.hero-label {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.hero-metric {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.hero-number {
+  font-size: 34px;
+  line-height: 1.1;
+  color: var(--primary);
+}
+
+.hero-unit {
+  font-size: 15px;
+  color: var(--text-muted);
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.stat-item {
+  text-align: center;
+}
+
+.stat-label {
+  display: block;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.stat-num {
+  margin-top: 2px;
+}
+
+.stat-value {
+  font-size: 20px;
+}
+
+.stat-unit {
+  margin-left: 2px;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.meta-block {
+  padding-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.meta-line {
+  margin: 0;
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.info-note {
+  margin: 8px 0 0;
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-size: 14px;
+}
+
+.section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.section-title {
+  margin: 0;
+  font-size: 17px;
+}
+
+.section-hint,
+.hint-text {
+  margin: 4px 0 0;
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.macro-list {
+  margin-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.macro-row-main {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.macro-label-col {
+  display: flex;
+  flex-direction: column;
+}
+
+.macro-label-col .field-label {
+  margin-bottom: 0;
+}
+
+.meals-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.meal-row-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.meal-title-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.meal-name {
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.meal-stepper-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.sticky-footer {
+  position: sticky;
+  bottom: 0;
+  margin-top: 14px;
+  padding: 12px 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.sticky-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.sticky-sum {
+  font-size: 17px;
+}
+
+.sticky-footer .actions-bar {
+  margin-top: 10px;
+}
+
+.meal-plan-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.meal-plan-title {
+  margin: 0;
+  font-size: 18px;
+}
+
+.meal-dev {
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.meal-kcal-line {
+  margin-top: 4px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 15px;
+}
+
+.dot-sep {
+  color: var(--text-muted);
+}
+
+.meal-macro-line {
+  margin: 4px 0 0;
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.dish-list {
+  margin: 12px 0 0;
+  padding: 12px 0 0;
+  border-top: 1px solid var(--border);
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.dish-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.dish-name {
+  font-weight: 600;
+  font-size: 16px;
+}
+
+.dish-meta {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  flex: 0 0 auto;
+  font-size: 14px;
+}
+
+.dish-amount {
+  font-weight: 600;
+  color: var(--primary);
+}
+
+.dish-kcal {
+  color: var(--text-muted);
+}
+
+.dish-ingredients {
+  margin: 2px 0 0;
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.dish-note {
+  margin: 2px 0 0;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.day-total-card {
+  background: var(--primary-soft);
+  border-color: #b7d7c6;
+}
+
+.raw-hint {
+  margin: 10px 0 0;
+  font-size: 13px;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.plan-page-error {
+  margin-bottom: 12px;
+}
+
+.meal-plan-card.is-flagged {
+  border: 2px solid var(--danger);
+}
+
+.meal-tolerance-note {
+  margin: 6px 0 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--danger);
+}
+
+.meal-unfilled-note {
+  margin: 8px 0 0;
+  padding: 6px 10px;
+  border-radius: var(--radius-sm);
+  background: var(--warn-bg);
+  color: var(--warn);
+  font-size: 13px;
+}
+
+.dish-item {
+  padding-bottom: 10px;
+  border-bottom: 1px dashed var(--border);
+}
+
+.dish-item:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.dish-title-wrap {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.dish-fixed-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.dish-actions {
+  margin-top: 8px;
+  display: flex;
+  gap: 8px;
+}
+
+.dish-actions.is-single {
+  justify-content: flex-start;
+}
+
+.btn-dish {
+  flex: 1 1 0;
+  min-height: 44px;
+  padding: 8px 6px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.dish-actions.is-single .btn-dish {
+  flex: 0 0 auto;
+  padding: 8px 16px;
+}
+
+.btn-dish-danger {
+  color: var(--danger);
+  border-color: #f5c2be;
+}
+
+.meal-action-notice {
+  margin: 12px 0 0;
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  border: 1px solid transparent;
+}
+
+.meal-action-notice.is-warn {
+  background: var(--warn-bg);
+  color: var(--warn);
+  border-color: #f3d5a5;
+}
+
+.meal-action-notice.is-info {
+  background: var(--primary-soft);
+  color: var(--primary);
+  border-color: #b7d7c6;
+}
+
+.meal-card-footer {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+
+.meal-card-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.btn-meal-action {
+  flex: 1 1 0;
+  min-height: 44px;
+  padding: 8px 10px;
+  font-size: 15px;
+}
+
+.meal-wish-limit {
+  margin: 6px 0 0;
+  font-size: 13px;
+  color: var(--text-muted);
+  text-align: right;
+}
+
+.dislike-list {
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.dislike-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+}
+
+.dislike-row:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.dislike-name {
+  font-size: 15px;
+}
+
+.btn-sm {
+  min-height: 44px;
+  padding: 8px 14px;
+  font-size: 14px;
+}
+
+.wish-dialog {
+  width: min(448px, calc(100vw - 24px));
+  max-height: 86dvh;
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.2);
+}
+
+.wish-dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.wish-dialog::backdrop {
+  background: rgba(15, 23, 18, 0.5);
+}
+
+.wish-dialog-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border);
+  flex: 0 0 auto;
+}
+
+.wish-dialog-title {
+  margin: 0;
+  font-size: 18px;
+}
+
+.wish-dialog-limit {
+  margin: 0;
+  padding: 8px 16px;
+  background: var(--warn-bg);
+  color: var(--warn);
+  font-size: 13px;
+  border-bottom: 1px solid #f3d5a5;
+  flex: 0 0 auto;
+}
+
+.wish-dialog-body {
+  padding: 12px 16px 16px;
+  overflow-y: auto;
+  flex: 1 1 auto;
+}
+
+.wish-group {
+  margin-bottom: 16px;
+}
+
+.wish-group:last-child {
+  margin-bottom: 0;
+}
+
+.wish-group-title {
+  margin: 0 0 8px;
+  font-size: 15px;
+  color: var(--primary);
+}
+
+.wish-other-title {
+  margin: 10px 0 6px;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.wish-dish-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.wish-dish-btn {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 15px;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.wish-dish-btn:hover:not(:disabled) {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+}
+
+.wish-dish-btn:disabled {
+  background: var(--surface-muted);
+  color: var(--text-muted);
+  cursor: not-allowed;
+}
+
+.wish-dish-reason {
+  font-size: 13px;
+  color: var(--text-muted);
+  flex: 0 0 auto;
+}
+
+.app-footer {
+  margin-top: 24px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+[hidden] {
+  display: none !important;
+}
+</style>
+  <meta name="theme-color" content="#2d6a4f">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="家庭配餐">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icon-180.png">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-header">
+      <h1 id="app-title" class="app-title"></h1>
+      <nav id="app-steps" class="stepper"></nav>
+    </header>
+    <div id="app-notices" class="notices" aria-live="polite"></div>
+    <main id="app-main" class="app-main"></main>
+    <footer class="app-footer">
+      <small id="app-disclaimer"></small>
+    </footer>
+  </div>
+  <noscript>需要开启 JavaScript 才能使用本工具。</noscript>
+  <script type="application/json" id="app-data">{"config":{"version":1,"_说明":"所有系数、范围、容差都在这里，代码里不许写死。pendingReview 列出的项在 M1 开工前由用户对照中国 DRIs / 膳食指南原文核对，核对后从列表删除。","pendingReview":[],"reviewLog":["2026-11-27 用户核对，按原值采用：activity.*.factor、goal.cut/bulk.factor、macroPct.range、meals.*.recommended"],"age":{"min":18,"max":65},"input":{"_说明":"只用于界面表单，防止单位填错（如身高填 1.75、体重填斤）；计算本身只要求 > 0","heightCm":[100,250],"weightKg":[30,250]},"bmr":{"formula":"mifflin-st-jeor","sexConstant":{"male":5,"female":-161}},"activity":{"sedentary":{"label":"久坐","desc":"基本不运动","factor":1.2},"light":{"label":"轻度","desc":"每周运动 1–3 次","factor":1.375},"moderate":{"label":"中度","desc":"每周 3–5 次","factor":1.55},"heavy":{"label":"重度","desc":"每周 6–7 次或体力劳动","factor":1.725}},"goal":{"cut":{"label":"减脂","factor":0.85},"maintain":{"label":"维持","factor":1},"bulk":{"label":"增肌","factor":1.1}},"kcalPerGram":{"protein":4,"fat":9,"carb":4},"dishCategories":["staple","protein","dairy","meat","veg","soup","fruit","nut"],"nutrition":{"oilFoodId":"f_oil_salad","sugarFoodId":"f_sugar_white"},"dataCheck":{"energyWarnRatio":0.35,"energyWarnMinKcal":20,"minDishesPerSlotWarn":3},"macroPct":{"default":{"protein":15,"fat":25,"carb":60},"range":{"protein":[10,20],"fat":[20,30],"carb":[50,65]}},"meals":{"maxSnacks":2,"breakfast":{"label":"早餐","recommended":[25,30],"hard":[15,35],"default":30},"lunch":{"label":"午餐","recommended":[30,40],"hard":[25,45],"default":40},"dinner":{"label":"晚餐","recommended":[30,35],"hard":[20,40],"default":30},"snack":{"label":"加餐","recommended":[5,10],"hard":[5,15]}},"planner":{"tolerance":{"kcal":0.1,"macro":0.2},"candidatesPerMeal":200,"stapleStepG":25,"portionStep":0.25,"scoreWeights":{"kcal":2,"protein":1,"fat":1,"carb":1},"maxGenerateMs":500,"maxLikesPerMeal":3,"pickKcalTolerance":0.05,"macroToleranceMeals":["breakfast","lunch","dinner"],"templates":{"breakfast":[{"category":"staple","min":1,"max":1},{"category":"protein","min":1,"max":1},{"category":"dairy","min":1,"max":1}],"lunch":[{"category":"staple","min":1,"max":1},{"category":"meat","min":1,"max":1},{"category":"veg","min":1,"max":1},{"category":"soup","min":0,"max":1}],"dinner":[{"category":"staple","min":1,"max":1},{"category":"meat","min":1,"max":1},{"category":"veg","min":1,"max":1},{"category":"soup","min":0,"max":1}],"snack":[{"category":["fruit","dairy","nut"],"min":1,"max":2}]}}},"foods":[{"id":"f_oil_salad","name":"色拉油","foodCode":"192014","category":"植物油-植物油","edible":100,"source":"sanotsu@d15675c","per100g":{"kcal":898,"protein":0,"fat":99.8,"carb":0,"fiber":null},"verified":true},{"id":"f_rice","name":"稻米（代表值）","displayName":"大米","foodCode":"012001x","category":"谷类及其制品-稻米","edible":100,"source":"sanotsu@d15675c","per100g":{"kcal":346,"protein":7.9,"fat":0.9,"carb":77.2,"fiber":0.6},"verified":true},{"id":"f_millet","name":"小米","foodCode":"015101","category":"谷类及其制品-小米黄米","edible":100,"source":"sanotsu@d15675c","per100g":{"kcal":361,"protein":9,"fat":3.1,"carb":75.1,"fiber":1.6},"verified":false},{"id":"f_noodles","name":"挂面（代表值）","foodCode":"011301x","category":"谷类及其制品-小麦","edible":100,"source":"sanotsu@d15675c","per100g":{"kcal":353,"protein":11.4,"fat":0.9,"carb":75.1,"fiber":0.9},"verified":true},{"id":"f_mantou","name":"馒头（代表值）","foodCode":"011404x","category":"谷类及其制品-小麦","edible":100,"source":"sanotsu@d15675c","per100g":{"kcal":223,"protein":7,"fat":1.1,"carb":47,"fiber":1.3},"verified":true},{"id":"f_oats","name":"燕麦","foodCode":"019012","category":"谷类及其制品-其他","edible":100,"source":"sanotsu@d15675c","per100g":{"kcal":338,"protein":10.1,"fat":0.2,"carb":77.4,"fiber":6},"verified":true},{"id":"f_sweet_potato","name":"甘薯（红心）［山芋、红薯］","displayName":"红薯","foodCode":"021205","category":"薯类淀粉及其制品-薯类","edible":90,"source":"sanotsu@d15675c","per100g":{"kcal":61,"protein":0.7,"fat":0.2,"carb":15.3,"fiber":null},"verified":false},{"id":"f_egg","name":"鸡蛋（代表值）","foodCode":"111101x","category":"蛋类及其制品-鸡蛋","edible":87,"source":"sanotsu@d15675c","per100g":{"kcal":139,"protein":13.1,"fat":8.6,"carb":2.4,"fiber":0},"verified":true},{"id":"f_tofu","name":"豆腐（代表值）","foodCode":"031301x","category":"干豆类及其制品-大豆","edible":100,"source":"sanotsu@d15675c","per100g":{"kcal":84,"protein":6.6,"fat":5.3,"carb":3.4,"fiber":null},"verified":true},{"id":"f_tofu_dried","name":"豆腐干（代表值）","displayName":"香干","foodCode":"031510x","category":"干豆类及其制品-大豆","edible":100,"source":"sanotsu@d15675c","per100g":{"kcal":197,"protein":14.9,"fat":11.3,"carb":9.6,"fiber":null},"verified":false},{"id":"f_milk","name":"纯牛奶（代表值，全脂）","foodCode":"101101x","category":"乳类及其制品-液态乳","edible":100,"source":"sanotsu@d15675c","per100g":{"kcal":65,"protein":3.3,"fat":3.6,"carb":4.9,"fiber":0},"verified":true},{"id":"f_yogurt","name":"酸奶（代表值，全脂）","foodCode":"103001x","category":"乳类及其制品-酸奶","edible":100,"source":"sanotsu@d15675c","per100g":{"kcal":86,"protein":2.8,"fat":2.6,"carb":12.9,"fiber":null},"verified":false},{"id":"f_soy_milk","name":"豆浆","foodCode":"031405","category":"干豆类及其制品-大豆","edible":100,"source":"sanotsu@d15675c","per100g":{"kcal":31,"protein":3,"fat":1.6,"carb":1.2,"fiber":null},"verified":true},{"id":"f_chicken_breast","name":"鸡胸脯肉","displayName":"鸡胸肉","foodCode":"091112","category":"禽肉类及其制品-鸡","edible":100,"source":"sanotsu@d15675c","per100g":{"kcal":118,"protein":24.6,"fat":1.9,"carb":0.6,"fiber":0},"verified":true},{"id":"f_chicken_leg","name":"鸡腿","foodCode":"091113","category":"禽肉类及其制品-鸡","edible":74,"source":"sanotsu@d15675c","per100g":{"kcal":146,"protein":20.2,"fat":7.2,"carb":0,"fiber":0},"verified":true},{"id":"f_pork_lean","name":"猪肉（瘦，fat8g）","displayName":"瘦猪肉","foodCode":"081110x","category":"畜肉类及其制品-猪","edible":100,"source":"sanotsu@d15675c","per100g":{"kcal":153,"protein":20.7,"fat":7.8,"carb":0,"fiber":0},"verified":true},{"id":"f_beef_lean","name":"牛肉（代表值，瘦，fat3g）","displayName":"瘦牛肉","foodCode":"082108x","category":"畜肉类及其制品-牛","edible":100,"source":"sanotsu@d15675c","per100g":{"kcal":113,"protein":21.3,"fat":2.5,"carb":1.3,"fiber":0},"verified":true},{"id":"f_bass","name":"鲈鱼［鲈花］","foodCode":"121226","category":"鱼虾蟹贝类-鱼","edible":58,"source":"sanotsu@d15675c","per100g":{"kcal":105,"protein":18.6,"fat":3.4,"carb":0,"fiber":0},"verified":true},{"id":"f_shrimp","name":"对虾","displayName":"虾仁","foodCode":"122106","category":"鱼虾蟹贝类-虾","edible":61,"source":"sanotsu@d15675c","per100g":{"kcal":93,"protein":18.6,"fat":0.8,"carb":2.8,"fiber":0},"verified":true},{"id":"f_shrimp_dried","name":"虾皮","foodCode":"122205","category":"鱼虾蟹贝类-虾","edible":100,"source":"sanotsu@d15675c","per100g":{"kcal":153,"protein":30.7,"fat":2.2,"carb":2.5,"fiber":0},"verified":false},{"id":"f_spinach","name":"菠菜（鲜）［赤根菜］","foodCode":"045301","category":"蔬菜类及其制品-嫩茎叶花菜类","edible":89,"source":"sanotsu@d15675c","per100g":{"kcal":28,"protein":2.6,"fat":0.3,"carb":4.5,"fiber":1.7},"verified":true},{"id":"f_youmaicai","name":"油麦菜","foodCode":"045334","category":"蔬菜类及其制品-嫩茎叶花菜类","edible":81,"source":"sanotsu@d15675c","per100g":{"kcal":12,"protein":1.1,"fat":0.4,"carb":2.1,"fiber":null},"verified":false},{"id":"f_pakchoi","name":"小白菜［青菜］","foodCode":"045120","category":"蔬菜类及其制品-嫩茎叶花菜类","edible":94,"source":"sanotsu@d15675c","per100g":{"kcal":14,"protein":1.4,"fat":0.3,"carb":2.4,"fiber":null},"verified":false},{"id":"f_lettuce","name":"生菜［叶用莴苣］","foodCode":"045333","category":"蔬菜类及其制品-嫩茎叶花菜类","edible":94,"source":"sanotsu@d15675c","per100g":{"kcal":12,"protein":1.6,"fat":0.4,"carb":1.1,"fiber":null},"verified":false},{"id":"f_water_spinach","name":"蕹菜［空心菜、藤藤菜］","displayName":"空心菜","foodCode":"045337","category":"蔬菜类及其制品-嫩茎叶花菜类","edible":100,"source":"sanotsu@d15675c","per100g":{"kcal":19,"protein":2.2,"fat":0.2,"carb":4,"fiber":null},"verified":false},{"id":"f_choy_sum","name":"白菜薹［菜薹，菜心］","displayName":"菜心","foodCode":"045108","category":"蔬菜类及其制品-嫩茎叶花菜类","edible":84,"source":"sanotsu@d15675c","per100g":{"kcal":28,"protein":2.8,"fat":0.5,"carb":4,"fiber":1.7},"verified":false},{"id":"f_broccoli","name":"西兰花［绿菜花］","foodCode":"045217","category":"蔬菜类及其制品-嫩茎叶花菜类","edible":83,"source":"sanotsu@d15675c","per100g":{"kcal":27,"protein":3.5,"fat":0.6,"carb":3.7,"fiber":null},"verified":true},{"id":"f_chinese_cabbage","name":"大白菜（代表值）","foodCode":"045101x","category":"蔬菜类及其制品-嫩茎叶花菜类","edible":89,"source":"sanotsu@d15675c","per100g":{"kcal":20,"protein":1.6,"fat":0.2,"carb":3.4,"fiber":0.9},"verified":false},{"id":"f_cabbage","name":"结球甘蓝（绿）［圆白菜］","displayName":"圆白菜","foodCode":"045210","category":"蔬菜类及其制品-嫩茎叶花菜类","edible":86,"source":"sanotsu@d15675c","per100g":{"kcal":17,"protein":0.9,"fat":0.2,"carb":4,"fiber":null},"verified":true},{"id":"f_tomato","name":"番茄［西红柿］","foodCode":"043119","category":"蔬菜类及其制品-茄果瓜菜类","edible":97,"source":"sanotsu@d15675c","per100g":{"kcal":15,"protein":0.9,"fat":0.2,"carb":3.3,"fiber":null},"verified":false},{"id":"f_cucumber","name":"黄瓜（鲜）［胡瓜］","foodCode":"043208","category":"蔬菜类及其制品-茄果瓜菜类","edible":92,"source":"sanotsu@d15675c","per100g":{"kcal":16,"protein":0.8,"fat":0.2,"carb":2.9,"fiber":0.5},"verified":false},{"id":"f_eggplant","name":"茄子（代表值）","foodCode":"043101x","category":"蔬菜类及其制品-茄果瓜菜类","edible":93,"source":"sanotsu@d15675c","per100g":{"kcal":23,"protein":1.1,"fat":0.2,"carb":4.9,"fiber":1.3},"verified":false},{"id":"f_zucchini","name":"西葫芦","foodCode":"043218","category":"蔬菜类及其制品-茄果瓜菜类","edible":73,"source":"sanotsu@d15675c","per100g":{"kcal":19,"protein":0.8,"fat":0.2,"carb":3.8,"fiber":0.6},"verified":false},{"id":"f_potato","name":"马铃薯［土豆、洋芋］","displayName":"土豆","foodCode":"021101","category":"薯类淀粉及其制品-薯类","edible":94,"source":"sanotsu@d15675c","per100g":{"kcal":81,"protein":2.6,"fat":0.2,"carb":17.8,"fiber":1.1},"verified":true},{"id":"f_carrot","name":"胡萝卜（红）［金笋，丁香萝卜］","foodCode":"041201","category":"蔬菜类及其制品-根菜类","edible":96,"source":"sanotsu@d15675c","per100g":{"kcal":39,"protein":1,"fat":0.2,"carb":8.8,"fiber":1.1},"verified":false},{"id":"f_bell_pepper","name":"甜椒［灯笼椒、柿子椒］","displayName":"青椒","foodCode":"043124","category":"蔬菜类及其制品-茄果瓜菜类","edible":82,"source":"sanotsu@d15675c","per100g":{"kcal":18,"protein":1,"fat":0.2,"carb":3.8,"fiber":null},"verified":false},{"id":"f_celery","name":"芹菜茎","displayName":"芹菜","foodCode":"045312","category":"蔬菜类及其制品-嫩茎叶花菜类","edible":67,"source":"sanotsu@d15675c","per100g":{"kcal":22,"protein":1.2,"fat":0.2,"carb":4.5,"fiber":1.2},"verified":false},{"id":"f_winter_melon","name":"冬瓜","foodCode":"043221","category":"蔬菜类及其制品-茄果瓜菜类","edible":80,"source":"sanotsu@d15675c","per100g":{"kcal":10,"protein":0.3,"fat":0.2,"carb":2.4,"fiber":null},"verified":false},{"id":"f_white_radish","name":"白萝卜（圆）","foodCode":"041112","category":"蔬菜类及其制品-根菜类","edible":94,"source":"sanotsu@d15675c","per100g":{"kcal":16,"protein":0.7,"fat":0.2,"carb":3.6,"fiber":1},"verified":false},{"id":"f_shiitake","name":"香菇（鲜）［香蕈，冬菇］","foodCode":"051019","category":"菌藻类-菌类","edible":100,"source":"sanotsu@d15675c","per100g":{"kcal":26,"protein":2.2,"fat":0.3,"carb":5.2,"fiber":3.3},"verified":false},{"id":"f_wood_ear","name":"木耳（水发）［黑木耳，云耳］","displayName":"水发木耳","foodCode":"051014","category":"菌藻类-菌类","edible":100,"source":"sanotsu@d15675c","per100g":{"kcal":27,"protein":1.5,"fat":0.2,"carb":6,"fiber":2.6},"verified":false},{"id":"f_enoki","name":"金针菇（鲜）［智力菇］","foodCode":"051008","category":"菌藻类-菌类","edible":100,"source":"sanotsu@d15675c","per100g":{"kcal":32,"protein":2.4,"fat":0.4,"carb":6,"fiber":2.7},"verified":false},{"id":"f_seaweed","name":"紫菜（干）","displayName":"干紫菜","foodCode":"052008","category":"菌藻类-藻类","edible":100,"source":"sanotsu@d15675c","per100g":{"kcal":250,"protein":26.7,"fat":1.1,"carb":44.1,"fiber":21.6},"verified":false},{"id":"f_apple","name":"苹果（代表值）","foodCode":"061101x","category":"水果类及其制品-仁果类","edible":85,"source":"sanotsu@d15675c","per100g":{"kcal":53,"protein":0.4,"fat":0.2,"carb":13.7,"fiber":1.7},"verified":false},{"id":"f_banana","name":"香蕉［甘蕉］","foodCode":"065033","category":"水果类及其制品-热带亚热带水果","edible":59,"source":"sanotsu@d15675c","per100g":{"kcal":93,"protein":1.4,"fat":0.2,"carb":22,"fiber":1.2},"verified":false},{"id":"f_walnut","name":"核桃（干）［胡桃］","displayName":"核桃仁","foodCode":"071004","category":"坚果种子类-树坚果","edible":43,"source":"sanotsu@d15675c","per100g":{"kcal":646,"protein":14.9,"fat":58.8,"carb":19.1,"fiber":9.5},"verified":false},{"id":"f_almond","name":"杏仁（原味）","foodCode":"071017","category":"坚果种子类-树坚果","edible":100,"source":"sanotsu@d15675c","per100g":{"kcal":596,"protein":21.3,"fat":50.6,"carb":19.7,"fiber":11.8},"verified":false},{"id":"f_peanut","name":"花生仁（生）","displayName":"花生米","foodCode":"072004","category":"坚果种子类-种子","edible":100,"source":"sanotsu@d15675c","per100g":{"kcal":574,"protein":24.8,"fat":44.3,"carb":21.7,"fiber":5.5},"verified":true},{"id":"f_sugar_white","name":"白砂糖","foodCode":null,"category":"糖、蜜饯类-糖","edible":100,"source":"《中国食物成分表（第 2 版）第一册》，编码 18-1-001","per100g":{"kcal":400,"protein":0,"fat":0,"carb":99.9,"fiber":0},"verified":true}],"dishes":[{"id":"d_rice","name":"米饭","category":"staple","meals":["breakfast","lunch","dinner"],"portionUnit":"g","ingredients":[{"foodId":"f_rice","grams":100}],"oilG":0,"sugarG":0,"portionMin":50,"portionMax":200,"verified":true,"note":"按生米称重"},{"id":"d_multigrain_rice","name":"杂粮饭","category":"staple","meals":["lunch","dinner"],"portionUnit":"g","ingredients":[{"foodId":"f_rice","grams":70},{"foodId":"f_millet","grams":30}],"oilG":0,"sugarG":0,"portionMin":50,"portionMax":200,"verified":true,"note":"按生米杂粮总重称重，稻米与小米 7:3"},{"id":"d_noodles","name":"清汤挂面","category":"staple","meals":["breakfast","lunch","dinner"],"portionUnit":"g","ingredients":[{"foodId":"f_noodles","grams":100}],"oilG":0,"sugarG":0,"portionMin":50,"portionMax":150,"verified":true,"note":"按干挂面称重"},{"id":"d_mantou","name":"馒头","category":"staple","meals":["breakfast","lunch","dinner"],"portionUnit":"g","ingredients":[{"foodId":"f_mantou","grams":100}],"oilG":0,"sugarG":0,"portionMin":50,"portionMax":175,"verified":true,"note":"按成品称重"},{"id":"d_oatmeal","name":"燕麦粥","category":"staple","meals":["breakfast"],"portionUnit":"g","ingredients":[{"foodId":"f_oats","grams":100}],"oilG":0,"sugarG":0,"portionMin":25,"portionMax":100,"verified":true,"note":"按干燕麦称重，加水煮粥"},{"id":"d_steamed_sweet_potato","name":"蒸红薯","category":"staple","meals":["breakfast","lunch","dinner"],"portionUnit":"g","ingredients":[{"foodId":"f_sweet_potato","grams":100}],"oilG":0,"sugarG":0,"portionMin":100,"portionMax":300,"verified":true,"note":"按去皮生重称重，蒸熟食用"},{"id":"d_kungpao_chicken","name":"宫保鸡丁","category":"meat","meals":["lunch","dinner"],"portionUnit":"serving","ingredients":[{"foodId":"f_chicken_breast","grams":120},{"foodId":"f_carrot","grams":40},{"foodId":"f_cucumber","grams":40},{"foodId":"f_peanut","grams":15}],"oilG":8,"sugarG":5,"portionMin":0.5,"portionMax":1.5,"verified":true,"note":"家常少油少糖做法，配花生仁"},{"id":"d_mushroom_chicken","name":"香菇滑鸡","category":"meat","meals":["lunch","dinner"],"portionUnit":"serving","ingredients":[{"foodId":"f_chicken_leg","grams":130},{"foodId":"f_shiitake","grams":60},{"foodId":"f_bell_pepper","grams":40}],"oilG":6,"sugarG":0,"portionMin":0.5,"portionMax":1.5,"verified":true,"note":"鸡腿去骨、带皮，按可食部生重称重（原表鸡腿数据含皮）"},{"id":"d_pepper_pork","name":"青椒肉丝","category":"meat","meals":["lunch","dinner"],"portionUnit":"serving","ingredients":[{"foodId":"f_pork_lean","grams":100},{"foodId":"f_bell_pepper","grams":100}],"oilG":7,"sugarG":0,"portionMin":0.5,"portionMax":1.5,"verified":true},{"id":"d_pork_woodear","name":"木耳胡萝卜炒肉片","category":"meat","meals":["lunch","dinner"],"portionUnit":"serving","ingredients":[{"foodId":"f_pork_lean","grams":100},{"foodId":"f_wood_ear","grams":50},{"foodId":"f_carrot","grams":60},{"foodId":"f_cucumber","grams":50}],"oilG":7,"sugarG":0,"portionMin":0.5,"portionMax":1.5,"verified":true,"note":"木耳按水发后重量称重"},{"id":"d_beef_potato","name":"土豆炖牛肉","category":"meat","meals":["lunch","dinner"],"portionUnit":"serving","ingredients":[{"foodId":"f_beef_lean","grams":120},{"foodId":"f_potato","grams":120},{"foodId":"f_carrot","grams":50}],"oilG":6,"sugarG":2,"portionMin":0.5,"portionMax":1.5,"verified":true},{"id":"d_beef_broccoli","name":"西兰花炒牛肉","category":"meat","meals":["lunch","dinner"],"portionUnit":"serving","ingredients":[{"foodId":"f_beef_lean","grams":120},{"foodId":"f_broccoli","grams":150}],"oilG":7,"sugarG":0,"portionMin":0.5,"portionMax":1.5,"verified":true},{"id":"d_steamed_bass","name":"清蒸鲈鱼","category":"meat","meals":["lunch","dinner"],"portionUnit":"serving","ingredients":[{"foodId":"f_bass","grams":150}],"oilG":3,"sugarG":0,"portionMin":0.5,"portionMax":1.5,"verified":true,"note":"去内脏和鱼骨后的鱼肉可食部生重，蒸后淋少量热油"},{"id":"d_boiled_shrimp","name":"白灼虾","category":"meat","meals":["lunch","dinner"],"portionUnit":"serving","ingredients":[{"foodId":"f_shrimp","grams":150}],"oilG":0,"sugarG":0,"portionMin":0.5,"portionMax":1.5,"verified":true,"note":"去头去壳后的虾肉可食部生重，清煮蘸酱油"},{"id":"d_shrimp_egg","name":"滑蛋虾仁","category":"meat","meals":["lunch","dinner"],"portionUnit":"serving","ingredients":[{"foodId":"f_shrimp","grams":80},{"foodId":"f_egg","grams":100}],"oilG":6,"sugarG":0,"portionMin":0.5,"portionMax":1.5,"verified":true,"note":"虾仁为去壳生重，鸡蛋为去壳蛋液重"},{"id":"d_tomato_egg","name":"番茄炒蛋","category":"meat","meals":["lunch","dinner"],"portionUnit":"serving","ingredients":[{"foodId":"f_egg","grams":100},{"foodId":"f_tomato","grams":200}],"oilG":7,"sugarG":5,"portionMin":0.5,"portionMax":1.5,"verified":true,"note":"鸡蛋按去壳蛋液重，约 2 个中等鸡蛋"},{"id":"d_minced_pork_tofu","name":"肉末烧豆腐","category":"meat","meals":["lunch","dinner"],"portionUnit":"serving","ingredients":[{"foodId":"f_tofu","grams":200},{"foodId":"f_pork_lean","grams":60}],"oilG":7,"sugarG":2,"portionMin":0.5,"portionMax":1.5,"verified":true},{"id":"d_celery_tofu_pork","name":"芹菜香干炒肉丝","category":"meat","meals":["lunch","dinner"],"portionUnit":"serving","ingredients":[{"foodId":"f_tofu_dried","grams":80},{"foodId":"f_pork_lean","grams":60},{"foodId":"f_celery","grams":100}],"oilG":7,"sugarG":0,"portionMin":0.5,"portionMax":1.5,"verified":true},{"id":"d_spinach","name":"清炒菠菜","category":"veg","meals":["lunch","dinner"],"portionUnit":"serving","ingredients":[{"foodId":"f_spinach","grams":250}],"oilG":5,"sugarG":0,"portionMin":0.5,"portionMax":1.5,"verified":true},{"id":"d_youmaicai","name":"蒜蓉油麦菜","category":"veg","meals":["lunch","dinner"],"portionUnit":"serving","ingredients":[{"foodId":"f_youmaicai","grams":250}],"oilG":5,"sugarG":0,"portionMin":0.5,"portionMax":1.5,"verified":true},{"id":"d_pakchoi","name":"清炒小白菜","category":"veg","meals":["lunch","dinner"],"portionUnit":"serving","ingredients":[{"foodId":"f_pakchoi","grams":250}],"oilG":5,"sugarG":0,"portionMin":0.5,"portionMax":1.5,"verified":true},{"id":"d_lettuce","name":"蚝油生菜","category":"veg","meals":["lunch","dinner"],"portionUnit":"serving","ingredients":[{"foodId":"f_lettuce","grams":250}],"oilG":3,"sugarG":0,"portionMin":0.5,"portionMax":1.5,"verified":true,"note":"焯水后淋少量热油和蚝油"},{"id":"d_water_spinach","name":"蒜蓉空心菜","category":"veg","meals":["lunch","dinner"],"portionUnit":"serving","ingredients":[{"foodId":"f_water_spinach","grams":250}],"oilG":5,"sugarG":0,"portionMin":0.5,"portionMax":1.5,"verified":true},{"id":"d_choy_sum","name":"白灼菜心","category":"veg","meals":["lunch","dinner"],"portionUnit":"serving","ingredients":[{"foodId":"f_choy_sum","grams":250}],"oilG":3,"sugarG":0,"portionMin":0.5,"portionMax":1.5,"verified":true,"note":"焯水后淋少量热油"},{"id":"d_broccoli","name":"蒜蓉西兰花","category":"veg","meals":["lunch","dinner"],"portionUnit":"serving","ingredients":[{"foodId":"f_broccoli","grams":220}],"oilG":5,"sugarG":0,"portionMin":0.5,"portionMax":1.5,"verified":true},{"id":"d_vinegar_cabbage","name":"醋溜白菜","category":"veg","meals":["lunch","dinner"],"portionUnit":"serving","ingredients":[{"foodId":"f_chinese_cabbage","grams":250}],"oilG":5,"sugarG":3,"portionMin":0.5,"portionMax":1.5,"verified":true},{"id":"d_cabbage_stirfry","name":"手撕包菜","category":"veg","meals":["lunch","dinner"],"portionUnit":"serving","ingredients":[{"foodId":"f_cabbage","grams":250}],"oilG":6,"sugarG":0,"portionMin":0.5,"portionMax":1.5,"verified":true},{"id":"d_cucumber_salad","name":"凉拌黄瓜","category":"veg","meals":["lunch","dinner"],"portionUnit":"serving","ingredients":[{"foodId":"f_cucumber","grams":220}],"oilG":3,"sugarG":2,"portionMin":0.5,"portionMax":1.5,"verified":true,"note":"凉拌用少量油和白糖调味"},{"id":"d_eggplant","name":"红烧茄子","category":"veg","meals":["lunch","dinner"],"portionUnit":"serving","ingredients":[{"foodId":"f_eggplant","grams":220},{"foodId":"f_bell_pepper","grams":40}],"oilG":6,"sugarG":2,"portionMin":0.5,"portionMax":1.5,"verified":true,"note":"少油蒸后再炒的做法"},{"id":"d_zucchini","name":"清炒西葫芦","category":"veg","meals":["lunch","dinner"],"portionUnit":"serving","ingredients":[{"foodId":"f_zucchini","grams":250}],"oilG":5,"sugarG":0,"portionMin":0.5,"portionMax":1.5,"verified":true},{"id":"d_seaweed_egg_soup","name":"紫菜蛋花汤","category":"soup","meals":["lunch","dinner"],"portionUnit":"serving","ingredients":[{"foodId":"f_seaweed","grams":5},{"foodId":"f_egg","grams":50}],"oilG":1,"sugarG":0,"portionMin":0.5,"portionMax":1.5,"verified":true,"note":"紫菜按干重称重，鸡蛋约 1 个"},{"id":"d_tomato_egg_soup","name":"番茄鸡蛋汤","category":"soup","meals":["lunch","dinner"],"portionUnit":"serving","ingredients":[{"foodId":"f_tomato","grams":120},{"foodId":"f_egg","grams":50}],"oilG":2,"sugarG":0,"portionMin":0.5,"portionMax":1.5,"verified":true},{"id":"d_wintermelon_shrimp_soup","name":"冬瓜虾皮汤","category":"soup","meals":["lunch","dinner"],"portionUnit":"serving","ingredients":[{"foodId":"f_winter_melon","grams":180},{"foodId":"f_shrimp_dried","grams":10}],"oilG":1,"sugarG":0,"portionMin":0.5,"portionMax":1.5,"verified":true},{"id":"d_radish_tofu_soup","name":"白萝卜豆腐汤","category":"soup","meals":["lunch","dinner"],"portionUnit":"serving","ingredients":[{"foodId":"f_white_radish","grams":150},{"foodId":"f_tofu","grams":100}],"oilG":1,"sugarG":0,"portionMin":0.5,"portionMax":1.5,"verified":true},{"id":"d_mushroom_tofu_soup","name":"菌菇豆腐汤","category":"soup","meals":["lunch","dinner"],"portionUnit":"serving","ingredients":[{"foodId":"f_shiitake","grams":50},{"foodId":"f_enoki","grams":60},{"foodId":"f_tofu","grams":100}],"oilG":2,"sugarG":0,"portionMin":0.5,"portionMax":1.5,"verified":true},{"id":"d_spinach_tofu_soup","name":"菠菜豆腐汤","category":"soup","meals":["lunch","dinner"],"portionUnit":"serving","ingredients":[{"foodId":"f_spinach","grams":100},{"foodId":"f_tofu","grams":100}],"oilG":1,"sugarG":0,"portionMin":0.5,"portionMax":1.5,"verified":true},{"id":"d_boiled_egg","name":"煮鸡蛋","category":"protein","meals":["breakfast"],"portionUnit":"serving","ingredients":[{"foodId":"f_egg","grams":50}],"oilG":0,"sugarG":0,"portionMin":1,"portionMax":2,"verified":true,"note":"1 份为 1 个去壳鸡蛋（约 50 g）"},{"id":"d_steamed_egg","name":"蒸蛋羹","category":"protein","meals":["breakfast"],"portionUnit":"serving","ingredients":[{"foodId":"f_egg","grams":100}],"oilG":2,"sugarG":0,"portionMin":0.5,"portionMax":1.5,"verified":true,"note":"约 2 个鸡蛋加水蒸制，出锅滴少量油"},{"id":"d_tea_egg","name":"茶叶蛋","category":"protein","meals":["breakfast"],"portionUnit":"serving","ingredients":[{"foodId":"f_egg","grams":50}],"oilG":0,"sugarG":0,"portionMin":1,"portionMax":2,"verified":true,"note":"1 份为 1 个去壳鸡蛋（约 50 g）；卤汁不计入"},{"id":"d_milk","name":"纯牛奶","category":"dairy","meals":["breakfast","snack"],"portionUnit":"serving","ingredients":[{"foodId":"f_milk","grams":250}],"oilG":0,"sugarG":0,"portionMin":0.5,"portionMax":1.5,"verified":true,"note":"1 份约 250 mL 全脂纯牛奶"},{"id":"d_yogurt","name":"原味酸奶","category":"dairy","meals":["breakfast","snack"],"portionUnit":"serving","ingredients":[{"foodId":"f_yogurt","grams":150}],"oilG":0,"sugarG":0,"portionMin":0.5,"portionMax":1.5,"verified":true,"note":"成分表取全脂酸奶代表值（含一定碳水），若饮用无糖酸奶可后续核对替换"},{"id":"d_soy_milk","name":"无糖豆浆","category":"dairy","meals":["breakfast","snack"],"portionUnit":"serving","ingredients":[{"foodId":"f_soy_milk","grams":250}],"oilG":0,"sugarG":0,"portionMin":0.5,"portionMax":1.5,"verified":true,"note":"1 份约 250 mL 不加糖豆浆"},{"id":"d_apple","name":"苹果","category":"fruit","meals":["snack"],"portionUnit":"serving","ingredients":[{"foodId":"f_apple","grams":200}],"oilG":0,"sugarG":0,"portionMin":0.5,"portionMax":1.5,"verified":true,"note":"去核可食部重，约 1 个中等苹果"},{"id":"d_banana","name":"香蕉","category":"fruit","meals":["snack"],"portionUnit":"serving","ingredients":[{"foodId":"f_banana","grams":120}],"oilG":0,"sugarG":0,"portionMin":0.5,"portionMax":1.5,"verified":true,"note":"去皮可食部重，约 1 根中等香蕉"},{"id":"d_walnut","name":"核桃仁","category":"nut","meals":["snack"],"portionUnit":"serving","ingredients":[{"foodId":"f_walnut","grams":15}],"oilG":0,"sugarG":0,"portionMin":0.5,"portionMax":1.5,"verified":true,"note":"去壳核桃仁净重，约 2–3 个核桃"},{"id":"d_almond","name":"原味杏仁","category":"nut","meals":["snack"],"portionUnit":"serving","ingredients":[{"foodId":"f_almond","grams":15}],"oilG":0,"sugarG":0,"portionMin":0.5,"portionMax":1.5,"verified":true,"note":"原味杏仁仁净重，约一小把"}]}</script>
+  <script type="module">
+'use strict';
+
+const __m0 = (() => {
+// 所有 core 模块共用的输入校验错误。
+// field 是出错字段的路径（如 'age'、'macroPct.protein'），界面层据此把提示放到对应输入框旁边。
+
+class ValidationError extends Error {
+  /**
+   * @param {string} field 出错字段路径
+   * @param {string} message 给人看的中文说明
+   */
+  constructor(field, message) {
+    super(message);
+    this.name = 'ValidationError';
+    this.field = field;
+  }
+}
+return { ValidationError };
+})();
+
+const __m1 = (() => {
+// M1：营养目标计算。规则见 docs/spec.md §2、§3；任务单见 docs/tasks/M1-targets.md。
+// 纯函数：config 由调用方传入，不读文件、不碰 DOM、不修改入参。
+const { ValidationError } = __m0;
+
+// 固定供能比的检查顺序和中文名，保证“多处错误时先报哪一项”始终一致。
+const MACRO_KEYS = Object.freeze(['protein', 'fat', 'carb']);
+const MACRO_LABELS = Object.freeze({ protein: '蛋白质', fat: '脂肪', carb: '碳水' });
+
+/**
+ * 判断 key 是否是 obj 自身的键。
+ * 为什么不用 `key in obj`：'toString'、'constructor' 等原型链上的名字也会返回 true，会被误当成合法取值。
+ */
+function hasOwnKey(obj, key) {
+  return typeof key === 'string' && Object.hasOwn(obj, key);
+}
+
+/**
+ * 校验个人信息。全部合法时无返回值；第一处不合法时抛错。
+ * 检查顺序：sex → age → heightCm → weightKg → activity → goal → macroPct（若提供）。
+ * @param {object} member
+ * @param {object} config
+ * @throws {ValidationError}
+ */
+function validateMember(member, config) {
+  if (!member || typeof member !== 'object') {
+    throw new ValidationError('member', '个人信息不能为空且必须是对象');
+  }
+
+  if (!hasOwnKey(config.bmr.sexConstant, member.sex)) {
+    throw new ValidationError(
+      'sex',
+      `性别必须是 ${Object.keys(config.bmr.sexConstant).join(' / ')} 之一，当前为 ${member.sex}`
+    );
+  }
+
+  // Number.isFinite 不会把字符串 '30' 偷偷转成数字，也会拒绝 NaN / Infinity
+  const { min, max } = config.age;
+  if (!Number.isFinite(member.age) || member.age < min || member.age > max) {
+    throw new ValidationError('age', `年龄需在 ${min}–${max} 岁之间，当前为 ${member.age}`);
+  }
+
+  if (!Number.isFinite(member.heightCm) || member.heightCm <= 0) {
+    throw new ValidationError('heightCm', `身高需为大于 0 的有限数字（厘米），当前为 ${member.heightCm}`);
+  }
+
+  if (!Number.isFinite(member.weightKg) || member.weightKg <= 0) {
+    throw new ValidationError('weightKg', `体重需为大于 0 的有限数字（公斤），当前为 ${member.weightKg}`);
+  }
+
+  if (!hasOwnKey(config.activity, member.activity)) {
+    throw new ValidationError(
+      'activity',
+      `活动强度必须是 ${Object.keys(config.activity).join(' / ')} 之一，当前为 ${member.activity}`
+    );
+  }
+
+  if (!hasOwnKey(config.goal, member.goal)) {
+    throw new ValidationError(
+      'goal',
+      `目标必须是 ${Object.keys(config.goal).join(' / ')} 之一，当前为 ${member.goal}`
+    );
+  }
+
+  // macroPct 是可选的：没提供就用 config 默认值，提供了就必须合法
+  if (member.macroPct !== undefined) {
+    validateMacroPct(member.macroPct, config);
+  }
+}
+
+/**
+ * 校验供能比。先逐项检查范围（protein → fat → carb），再检查合计 = 100。
+ * @param {{protein:number, fat:number, carb:number}} macroPct
+ * @param {object} config
+ * @throws {ValidationError}
+ */
+function validateMacroPct(macroPct, config) {
+  if (!macroPct || typeof macroPct !== 'object') {
+    throw new ValidationError('macroPct', '供能比必须是包含蛋白质、脂肪、碳水比例的对象');
+  }
+
+  // 先查范围：这样“66 既越界又让合计不等于 100”时，会指向具体出错的那一项
+  for (const key of MACRO_KEYS) {
+    const [min, max] = config.macroPct.range[key];
+    const value = macroPct[key];
+    if (!Number.isFinite(value) || value < min || value > max) {
+      throw new ValidationError(
+        `macroPct.${key}`,
+        `${MACRO_LABELS[key]}供能比需在 ${min}%–${max}% 之间，当前为 ${value}`
+      );
+    }
+  }
+
+  const total = macroPct.protein + macroPct.fat + macroPct.carb;
+  if (total !== 100) {
+    throw new ValidationError('macroPct', `蛋白质、脂肪、碳水供能比合计必须等于 100%，当前合计为 ${total}%`);
+  }
+}
+
+/**
+ * 基础代谢（Mifflin–St Jeor），不取整，不校验。
+ * @param {{sex:string, age:number, heightCm:number, weightKg:number}} member
+ * @param {object} config
+ * @returns {number}
+ */
+function calcBMR(member, config) {
+  return (
+    10 * member.weightKg +
+    6.25 * member.heightCm -
+    5 * member.age +
+    config.bmr.sexConstant[member.sex]
+  );
+}
+
+/**
+ * 完整营养目标：先 validateMember，再计算。member.macroPct 缺省时用 config.macroPct.default。
+ * @param {object} member
+ * @param {object} config
+ * @returns {{bmr:number, kcal:number, protein:number, fat:number, carb:number}}
+ * @throws {ValidationError}
+ */
+function calcTargets(member, config) {
+  validateMember(member, config);
+
+  const bmr = calcBMR(member, config);
+  const rawKcal = bmr * config.activity[member.activity].factor * config.goal[member.goal].factor;
+
+  // 减脂时热量不能低于基础代谢，否则对健康成人过于激进
+  const kcal = member.goal === 'cut' && rawKcal < bmr ? Math.round(bmr) : Math.round(rawKcal);
+
+  // 不直接改 member，缺省时只是读取 config 里的默认值
+  const macroPct = member.macroPct === undefined ? config.macroPct.default : member.macroPct;
+
+  // 克数用“已取整”的 kcal 计算，和 spec §3.3 保持一致
+  const protein = Math.round((kcal * macroPct.protein) / 100 / config.kcalPerGram.protein);
+  const fat = Math.round((kcal * macroPct.fat) / 100 / config.kcalPerGram.fat);
+  const carb = Math.round((kcal * macroPct.carb) / 100 / config.kcalPerGram.carb);
+
+  return { bmr, kcal, protein, fat, carb };
+}
+return { validateMember, validateMacroPct, calcBMR, calcTargets };
+})();
+
+const __m2 = (() => {
+// M2：三餐及加餐比例。规则见 docs/spec.md §4；任务单见 docs/tasks/M2-meals.md。
+// 纯函数：config 由调用方传入，不读文件、不碰 DOM、不修改入参。
+const { ValidationError } = __m0;
+
+/** 合法的餐次键。固定的领域常量。 */
+const MEAL_KEYS = Object.freeze(['breakfast', 'lunch', 'dinner', 'snack']);
+
+// 必须各出现一次的主餐，同时决定 defaultMeals 的输出顺序与缺餐/重复检查顺序。
+const MAIN_MEAL_KEYS = Object.freeze(['breakfast', 'lunch', 'dinner']);
+const MEAL_KEY_SET = new Set(MEAL_KEYS);
+
+/**
+ * 判断 key 是否为合法的餐次键。
+ * 为什么不用 `key in config.meals`：config.meals 还包含 maxSnacks 等配置项，
+ * 且 `in` 会查原型链（如 toString、constructor），必须严格限定在 MEAL_KEYS 内。
+ */
+function isValidMealKey(key) {
+  return typeof key === 'string' && MEAL_KEY_SET.has(key);
+}
+
+/**
+ * 从配置读取餐次的中文名称，用于拼装清晰的报错提示。
+ */
+function mealLabel(key, config) {
+  return config.meals[key]?.label ?? key;
+}
+
+/**
+ * 默认三餐比例（无加餐），取自 config.meals.<key>.default。每次返回新数组。
+ * @param {object} config
+ * @returns {{key:string, pct:number}[]}
+ */
+function defaultMeals(config) {
+  // 每次构造全新的数组与对象，避免调用方修改返回值时污染配置或后续调用。
+  return MAIN_MEAL_KEYS.map((key) => ({
+    key,
+    pct: config.meals[key].default,
+  }));
+}
+
+/**
+ * 校验三餐比例。全部合法时无返回值；第一处不合法时抛错（顺序见 spec §4.2）。
+ * @param {{key:string, pct:number}[]} meals
+ * @param {object} config
+ * @throws {ValidationError}
+ */
+function validateMeals(meals, config) {
+  if (!Array.isArray(meals)) {
+    throw new ValidationError('meals', '三餐比例必须是数组');
+  }
+
+  const counts = { breakfast: 0, lunch: 0, dinner: 0, snack: 0 };
+  let total = 0;
+
+  // 第一轮按数组顺序逐项检查：对象结构 → key 合法性 → pct 整数与硬边界，确保优先报最靠前的单项错误。
+  for (let i = 0; i < meals.length; i++) {
+    const item = meals[i];
+    if (!item || typeof item !== 'object' || Array.isArray(item)) {
+      throw new ValidationError(`meals[${i}]`, `第 ${i + 1} 项必须是对象`);
+    }
+
+    const { key, pct } = item;
+    if (!isValidMealKey(key)) {
+      throw new ValidationError(
+        `meals[${i}].key`,
+        `餐次键必须是 ${MEAL_KEYS.join(' / ')} 之一，当前为 ${key}`
+      );
+    }
+
+    const [min, max] = config.meals[key].hard;
+    const label = mealLabel(key, config);
+
+    // 界面按整百分比步长调节，且避免浮点数精度问题，因此强制要求整数。
+    if (!Number.isInteger(pct)) {
+      throw new ValidationError(
+        `meals[${i}].pct`,
+        `${label}比例必须是整数，且在 ${min}%–${max}% 之间，当前为 ${pct}`
+      );
+    }
+
+    if (pct < min || pct > max) {
+      throw new ValidationError(
+        `meals[${i}].pct`,
+        `${label}比例需在 ${min}%–${max}% 之间，当前为 ${pct}%`
+      );
+    }
+
+    counts[key] += 1;
+    total += pct;
+  }
+
+  // 逐项合法后再检查整体结构：主餐必须恰好一次，加餐不能超过配置上限。
+  for (const key of MAIN_MEAL_KEYS) {
+    const label = mealLabel(key, config);
+    if (counts[key] === 0) {
+      throw new ValidationError('meals', `缺少${label}`);
+    }
+    if (counts[key] > 1) {
+      throw new ValidationError('meals', `${label}重复出现（共 ${counts[key]} 次），只能设置一次`);
+    }
+  }
+
+  const maxSnacks = config.meals.maxSnacks;
+  if (counts.snack > maxSnacks) {
+    throw new ValidationError(
+      'meals',
+      `${mealLabel('snack', config)}最多允许 ${maxSnacks} 次，当前有 ${counts.snack} 次`
+    );
+  }
+
+  if (total !== 100) {
+    throw new ValidationError('meals', `各餐比例合计必须等于 100%，当前合计为 ${total}%`);
+  }
+}
+
+/**
+ * 把全天目标拆到各餐。先 validateMeals，再按 spec §4.3 计算。
+ * @param {{kcal:number, protein:number, fat:number, carb:number}} targets
+ * @param {{key:string, pct:number}[]} meals
+ * @param {object} config
+ * @returns {{key:string, pct:number, kcal:number, protein:number, fat:number, carb:number}[]}
+ * @throws {ValidationError}
+ */
+function splitTargets(targets, meals, config) {
+  validateMeals(meals, config);
+
+  // 按“全天值 * pct / 100”先乘后除再四舍五入，且不把舍入差额补到某一餐，与 spec §4.3 逐位对齐。
+  return meals.map(({ key, pct }) => ({
+    key,
+    pct,
+    kcal: Math.round((targets.kcal * pct) / 100),
+    protein: Math.round((targets.protein * pct) / 100),
+    fat: Math.round((targets.fat * pct) / 100),
+    carb: Math.round((targets.carb * pct) / 100),
+  }));
+}
+
+/**
+ * 推荐范围提示。不做整体校验；跳过 key 非法或 pct 不是有限数字的项。
+ * @param {any} meals
+ * @param {object} config
+ * @returns {{index:number, key:string, pct:number, recommended:[number, number]}[]}
+ */
+function recommendationWarnings(meals, config) {
+  // 用户在界面实时调整期间，入参可能尚未完整或合计不为 100，因此遇到非数组或非法项直接跳过而不抛错。
+  if (!Array.isArray(meals)) {
+    return [];
+  }
+
+  const warnings = [];
+  for (let i = 0; i < meals.length; i++) {
+    const item = meals[i];
+    if (!item || typeof item !== 'object' || Array.isArray(item)) {
+      continue;
+    }
+
+    const { key, pct } = item;
+    if (!isValidMealKey(key) || !Number.isFinite(pct)) {
+      continue;
+    }
+
+    const [min, max] = config.meals[key].recommended;
+    if (pct < min || pct > max) {
+      // 返回新数组副本 [min, max]，避免调用方修改返回值时影响冻结的 config。
+      warnings.push({
+        index: i,
+        key,
+        pct,
+        recommended: [min, max],
+      });
+    }
+  }
+
+  return warnings;
+}
+return { MEAL_KEYS, defaultMeals, validateMeals, splitTargets, recommendationWarnings };
+})();
+
+const __m3 = (() => {
+// M5a：四个页面的步骤与跳转。规则见 docs/spec.md §8.1；任务单见 docs/tasks/M5a-app-logic.md。
+// 纯函数：不碰 DOM、不修改入参。“完成没有”一律用 core 的校验函数判断。
+const { validateMember, calcTargets } = __m1;
+const { validateMeals, splitTargets } = __m2;
+
+/** 四个步骤，按顺序。 */
+const STEPS = Object.freeze(['profile', 'targets', 'meals', 'plan']);
+
+/**
+ * 判断 core 校验函数是否不抛错；不另写一套校验规则以保证与 core 严格一致。
+ */
+function passes(fn) {
+  try {
+    fn();
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+/** 第一个没完成的步骤；全部完成为 'plan'。 */
+function furthestStep(member, config) {
+  if (!member || typeof member !== 'object') {
+    return 'profile';
+  }
+
+  // 检查个人信息是否完成时排除 macroPct，确保供能比有误只停在 targets 而非退回 profile。
+  const { macroPct: _ignored, ...profileOnly } = member;
+  if (!passes(() => validateMember(profileOnly, config))) {
+    return 'profile';
+  }
+
+  if (!passes(() => validateMember(member, config))) {
+    return 'targets';
+  }
+
+  if (!passes(() => validateMeals(member.meals, config))) {
+    return 'meals';
+  }
+
+  return 'plan';
+}
+
+/** 决定实际显示哪一步：能去就去，去不了就停在最远能到的那一步。 */
+function resolveStep(requested, member, config) {
+  const furthest = furthestStep(member, config);
+  if (typeof requested !== 'string') {
+    return furthest;
+  }
+  const reqIndex = STEPS.indexOf(requested);
+  const maxIndex = STEPS.indexOf(furthest);
+  if (reqIndex >= 0 && reqIndex <= maxIndex) {
+    return requested;
+  }
+  return furthest;
+}
+
+/** 组装给 planDay 的请求。 */
+function buildPlanRequest(member, seed, data, config) {
+  const targets = calcTargets(member, config);
+  const mealTargets = splitTargets(targets, member.meals, config);
+  const likes = Array.isArray(member.likes)
+    ? member.likes.map((item) => ({ dishId: item.dishId, mealIndex: item.mealIndex }))
+    : [];
+  const dislikes = Array.isArray(member.dislikes) ? [...member.dislikes] : [];
+
+  return {
+    mealTargets,
+    dishes: data.dishes,
+    foods: data.foods,
+    seed,
+    likes,
+    dislikes,
+  };
+}
+return { STEPS, furthestStep, resolveStep, buildPlanRequest };
+})();
+
+const __m4 = (() => {
+// 界面文案（spec §8）。由 Claude Code 起草，用户可以直接改这里的中文。
+// 代码里给用户看的中文一律从这里取；测试也按这里比对，所以改文案不用改测试。
+// 带参数的文案写成函数，如 ageRange(18, 65) → “本工具只适用于 18–65 岁的成人”。
+
+function deepFreeze(obj) {
+  for (const v of Object.values(obj)) {
+    if (v && typeof v === 'object') deepFreeze(v);
+  }
+  return Object.freeze(obj);
+}
+
+const TEXT = deepFreeze({
+  appName: '家庭配餐',
+  disclaimer: '适用于 18–65 岁健康成人，不替代医生或营养师建议。',
+
+  stepsLabel: '步骤',
+  steps: {
+    profile: '个人信息',
+    targets: '营养目标',
+    meals: '三餐比例',
+    plan: '今日配餐',
+  },
+
+  common: {
+    next: '下一步',
+    back: '上一步',
+    restoreDefault: '恢复默认',
+    loading: '正在加载…',
+    loadFailed: '数据文件没有加载成功，请刷新页面再试。',
+    storageUnavailable: '这个浏览器不允许保存数据（可能开了无痕模式），关掉页面后需要重新填写。',
+    storageCorrupt: '这台手机上保存的数据读不出来，已经恢复成初始状态，请重新填写。',
+    privacy: '所填信息只保存在这台手机的浏览器里，不会上传。',
+    pageFailed: '这一页没有显示出来，请刷新页面再试。',
+  },
+
+  profile: {
+    title: '先填一下基本信息',
+    intro: '用来计算你每天需要多少热量和营养素。',
+    sex: '性别',
+    sexOptions: { male: '男', female: '女' },
+    age: '年龄',
+    ageUnit: '岁',
+    heightCm: '身高',
+    heightUnit: '厘米',
+    weightKg: '体重',
+    weightUnit: '公斤',
+    activity: '平时活动量',
+    goal: '目标',
+    fixErrors: '还有几项没填好，请看上面标红的地方。',
+    errors: {
+      sex: '请选择性别',
+      ageRequired: '请填写年龄',
+      heightRequired: '请填写身高',
+      weightRequired: '请填写体重',
+      number: '请填数字',
+      ageInteger: '年龄请填整数',
+      ageRange: (min, max) => `本工具只适用于 ${min}–${max} 岁的成人`,
+      heightRange: (min, max) => `身高请按厘米填写（${min}–${max}）`,
+      weightRange: (min, max) => `体重请按公斤填写（${min}–${max}）`,
+      activity: '请选择活动量',
+      goal: '请选择目标',
+    },
+  },
+
+  targets: {
+    title: '你每天大约需要',
+    kcalUnit: '千卡',
+    gramUnit: '克',
+    kcal: '热量',
+    macroLabels: { protein: '蛋白质', fat: '脂肪', carb: '碳水' },
+    bmrLine: (bmr) => `基础代谢约 ${bmr} 千卡，也就是躺着不动一天消耗的热量。`,
+    basis: (activityLabel, goalLabel) => `按活动量“${activityLabel}”、目标“${goalLabel}”计算。`,
+    floorNote: '减脂时热量不低于基础代谢，所以这里按基础代谢给出。',
+    macroTitle: '三大营养素的热量占比',
+    macroHint: '一般不用改。三项加起来要正好 100%。',
+    macroRange: (min, max) => `可调 ${min}–${max}%`,
+    macroErrors: {
+      integer: '请填整数',
+      range: (label, min, max) => `${label}要在 ${min}–${max}% 之间`,
+      sum: (sum) => `三项合计 ${sum}%，要正好 100%`,
+    },
+  },
+
+  meals: {
+    title: '一天的热量怎么分',
+    intro: '按百分比分到各餐，合计要正好 100%。',
+    sum: (sum) => `合计 ${sum}%`,
+    sumNot100: (sum) => `现在合计 ${sum}%，调到正好 100% 才能继续`,
+    recommended: (min, max) => `推荐 ${min}–${max}%`,
+    outOfRecommended: (min, max) => `不在推荐的 ${min}–${max}% 内，也可以继续`,
+    pctInteger: '请填整数',
+    minus: '−',
+    plus: '+',
+    minusLabel: (label) => `${label}减 1%`,
+    plusLabel: (label) => `${label}加 1%`,
+    pctRange: (label, min, max) => `${label}要在 ${min}–${max}% 之间`,
+    invalid: '三餐设置有误，请点“恢复默认”重新设置',
+    addSnack: '在这之后加一次加餐',
+    addSnackFirst: '在最前面加一次加餐',
+    removeSnack: '删除这次加餐',
+    removeSnackLabel: (label) => `删除${label}`,
+    snackLimit: (max) => `加餐最多 ${max} 次`,
+    snackHint: '新加的加餐从 5% 起，请从别的餐减掉对应的比例。',
+    snackLabels: {
+      early: '早起加餐',
+      breakfast: '上午加餐',
+      lunch: '下午加餐',
+      dinner: '晚上加餐',
+    },
+  },
+
+  plan: {
+    title: '今天吃这些',
+    regenerate: '换一套菜单',
+    target: (kcal) => `目标 ${kcal} 千卡`,
+    actual: (kcal) => `实际 ${kcal} 千卡`,
+    deviation: (pct) => (pct > 0 ? `多 ${pct}%` : pct < 0 ? `少 ${-pct}%` : '正好'),
+    macroLine: (protein, fat, carb) => `蛋白质 ${protein} 克 · 脂肪 ${fat} 克 · 碳水 ${carb} 克`,
+    dayTotal: '全天合计',
+    amountG: (g) => `${g} 克`,
+    amountServing: (n) => `${n} 份`,
+    itemKcal: (kcal) => `${kcal} 千卡`,
+    ingredientGrams: (name, g) => `${name} ${g} 克`,
+    ingredientSeparator: ' · ',
+    oil: '油',
+    sugar: '糖',
+    rawWeightHint: '克数都是生的、去掉皮核骨头后的重量。',
+    planFailed: '配餐没有成功，请回到上一步检查设置。',
+
+    // M6：换一换、想吃、不想吃、超标提示
+    listSeparator: '、',
+    deviationItem: (label, pct) => `${label}${pct > 0 ? `多 ${pct}%` : pct < 0 ? `少 ${-pct}%` : '正好'}`,
+    outOfTolerance: (list) => `超出范围：${list}`,
+    categoryOr: '或',
+    unfilled: (list) => `没配上：${list}`,
+    categoryLabels: {
+      staple: '主食',
+      protein: '蛋类',
+      dairy: '奶和豆浆',
+      meat: '荤菜',
+      veg: '素菜',
+      soup: '汤',
+      fruit: '水果',
+      nut: '坚果',
+    },
+    rerollMeal: '换一换这一餐',
+    swapDish: '换一道',
+    pin: '固定',
+    unpin: '取消固定',
+    fixedTag: '已固定',
+    dislike: '不想吃',
+    wish: '我想吃…',
+    wishTitle: (mealLabel) => `${mealLabel}想吃什么`,
+    wishSuitable: '适合这一餐',
+    wishOther: '其他（份量可能不太合适）',
+    inThisMeal: '已在这一餐',
+    inOtherMeal: (mealLabel) => `已在${mealLabel}`,
+    wishLimit: (max) => `每餐最多固定 ${max} 道菜`,
+    noAlternative: '没有别的菜可以换了。',
+    dislikeNoAlternative: '这一餐找不到别的菜替换，暂时没法标记不想吃。',
+    dislikeTitle: '不想吃的菜',
+    dislikeEmpty: '还没有标记不想吃的菜。',
+    undislike: '恢复',
+    close: '取消',
+    dislikedNotice: (name) => `已记下不想吃“${name}”，以后不会再配。可以在页面底部恢复。`,
+    actionFailed: '这一步没有成功，请刷新页面再试。',
+  },
+});
+return { TEXT };
+})();
+
+const __m5 = (() => {
+// 打包版 data.js：直接读取内嵌在页面里的 #app-data，不发起网络请求。
+async function loadData() {
+  return JSON.parse(document.getElementById('app-data').textContent);
+}
+return { loadData };
+})();
+
+const __m6 = (() => {
+// M5a：本机存档的读写格式。规则见 docs/spec.md §8.2；任务单见 docs/tasks/M5a-app-logic.md。
+// 纯函数：不碰 DOM、不读写 localStorage（那是 src/ui/ 的事）、不修改入参。
+const { defaultMeals, MEAL_KEYS } = __m2;
+
+/** localStorage 里用的键名。 */
+const STORAGE_KEY = 'family-meal';
+
+const MEAL_KEY_SET = new Set(MEAL_KEYS);
+const MAX_SEED = 0xffffffff;
+
+function isPlainObject(val) {
+  return Boolean(val) && typeof val === 'object' && !Array.isArray(val);
+}
+
+/**
+ * 判断 key 是否是 obj 自身的键，避免原型链属性（如 toString）被误判为合法选项。
+ */
+function hasOwnKey(obj, key) {
+  return typeof key === 'string' && Object.hasOwn(obj, key);
+}
+
+function isNonEmptyString(val) {
+  return typeof val === 'string' && val.length > 0;
+}
+
+function isFiniteNumber(val) {
+  return typeof val === 'number' && Number.isFinite(val);
+}
+
+/**
+ * 清理存档中的 member：逐个字段检查类型，不合格则回退到默认值；只看类型不看数值范围。
+ */
+function sanitizeMember(raw, config) {
+  const def = defaultMember(config);
+
+  const macroPct =
+    isPlainObject(raw.macroPct) &&
+    isFiniteNumber(raw.macroPct.protein) &&
+    isFiniteNumber(raw.macroPct.fat) &&
+    isFiniteNumber(raw.macroPct.carb)
+      ? {
+          protein: raw.macroPct.protein,
+          fat: raw.macroPct.fat,
+          carb: raw.macroPct.carb,
+        }
+      : def.macroPct;
+
+  const meals =
+    Array.isArray(raw.meals) &&
+    raw.meals.length > 0 &&
+    raw.meals.every(
+      (item) =>
+        isPlainObject(item) &&
+        typeof item.key === 'string' &&
+        MEAL_KEY_SET.has(item.key) &&
+        isFiniteNumber(item.pct)
+    )
+      ? raw.meals.map((item) => ({ key: item.key, pct: item.pct }))
+      : def.meals;
+
+  const likes =
+    Array.isArray(raw.likes) &&
+    raw.likes.every(
+      (item) =>
+        isPlainObject(item) &&
+        isNonEmptyString(item.dishId) &&
+        Number.isInteger(item.mealIndex) &&
+        item.mealIndex >= 0
+    )
+      ? raw.likes.map((item) => ({ dishId: item.dishId, mealIndex: item.mealIndex }))
+      : [];
+
+  const dislikes =
+    Array.isArray(raw.dislikes) && raw.dislikes.every(isNonEmptyString)
+      ? [...raw.dislikes]
+      : [];
+
+  // 严格保持 spec §8.2 规定的字段顺序，同时丢弃多余字段。
+  return {
+    id: isNonEmptyString(raw.id) ? raw.id : def.id,
+    sex: hasOwnKey(config.bmr.sexConstant, raw.sex) ? raw.sex : def.sex,
+    age: isFiniteNumber(raw.age) ? raw.age : def.age,
+    heightCm: isFiniteNumber(raw.heightCm) ? raw.heightCm : def.heightCm,
+    weightKg: isFiniteNumber(raw.weightKg) ? raw.weightKg : def.weightKg,
+    activity: hasOwnKey(config.activity, raw.activity) ? raw.activity : def.activity,
+    goal: hasOwnKey(config.goal, raw.goal) ? raw.goal : def.goal,
+    macroPct,
+    meals,
+    likes,
+    dislikes,
+  };
+}
+
+function isValidSeed(val) {
+  return Number.isInteger(val) && val >= 0 && val <= MAX_SEED;
+}
+
+/**
+ * 清理存档中的 plan（M6 起）：
+ * 种子不合法则整个清空；种子合法但快照有一处不合格时只留 { seed }，让打开配餐页时重配。
+ */
+function sanitizePlan(raw) {
+  if (!isPlainObject(raw) || !isValidSeed(raw.seed)) {
+    return null;
+  }
+
+  const validSnapshot =
+    typeof raw.basis === 'string' &&
+    Array.isArray(raw.meals) &&
+    raw.meals.length > 0 &&
+    raw.meals.every(
+      (m) =>
+        isPlainObject(m) &&
+        typeof m.key === 'string' &&
+        MEAL_KEY_SET.has(m.key) &&
+        isValidSeed(m.seed) &&
+        // 不想吃的菜多了，某一餐可能一道菜都配不上，items 允许为空数组。
+        Array.isArray(m.items) &&
+        m.items.every(
+          (it) =>
+            isPlainObject(it) &&
+            isNonEmptyString(it.dishId) &&
+            isFiniteNumber(it.portion) &&
+            it.portion > 0
+        ) &&
+        Array.isArray(m.unfilledSlots) &&
+        m.unfilledSlots.every((s) => typeof s === 'string')
+    );
+
+  if (!validSnapshot) {
+    return { seed: raw.seed };
+  }
+
+  // 严格按 spec §8.2 规定的键顺序重建快照，丢弃多余字段并复制数组。
+  return {
+    seed: raw.seed,
+    basis: raw.basis,
+    meals: raw.meals.map((m) => ({
+      key: m.key,
+      seed: m.seed,
+      items: m.items.map((it) => ({
+        dishId: it.dishId,
+        portion: it.portion,
+      })),
+      unfilledSlots: [...m.unfilledSlots],
+    })),
+  };
+}
+
+/** 新用户的默认个人信息。每次返回新对象。 */
+function defaultMember(config) {
+  const { protein, fat, carb } = config.macroPct.default;
+  return {
+    id: 'm1',
+    sex: null,
+    age: null,
+    heightCm: null,
+    weightKg: null,
+    activity: null,
+    goal: 'maintain',
+    macroPct: { protein, fat, carb },
+    meals: defaultMeals(config),
+    likes: [],
+    dislikes: [],
+  };
+}
+
+/** 新用户的默认存档。每次返回新对象。 */
+function defaultState(config) {
+  return {
+    version: 1,
+    members: [defaultMember(config)],
+    plan: null,
+  };
+}
+
+/** 把存档变成要写进 localStorage 的字符串。 */
+function serializeState(state) {
+  return JSON.stringify({
+    version: 1,
+    members: state.members,
+    plan: state.plan,
+  });
+}
+
+/** 把 localStorage 读到的字符串变回存档，返回 {state, notice}。 */
+function parseState(text, config) {
+  if (text === null || text === undefined || text === '') {
+    return { state: defaultState(config), notice: null };
+  }
+
+  if (typeof text !== 'string') {
+    return { state: defaultState(config), notice: 'corrupt' };
+  }
+
+  let parsed;
+  try {
+    parsed = JSON.parse(text);
+  } catch {
+    return { state: defaultState(config), notice: 'corrupt' };
+  }
+
+  if (
+    !isPlainObject(parsed) ||
+    parsed.version !== 1 ||
+    !Array.isArray(parsed.members) ||
+    parsed.members.length === 0 ||
+    !isPlainObject(parsed.members[0])
+  ) {
+    return { state: defaultState(config), notice: 'corrupt' };
+  }
+
+  return {
+    state: {
+      version: 1,
+      members: [sanitizeMember(parsed.members[0], config)],
+      plan: sanitizePlan(parsed.plan),
+    },
+    notice: null,
+  };
+}
+return { STORAGE_KEY, defaultMember, defaultState, serializeState, parseState };
+})();
+
+const __m7 = (() => {
+// 本机存档读写只放在这一个文件里，全部包在 try/catch 里以兼容无痕模式或禁写环境。
+const { STORAGE_KEY, parseState, serializeState, defaultState } = __m6;
+
+const PROBE_KEY = `${STORAGE_KEY}__probe`;
+
+/**
+ * 读取本地存档并探测存储是否可写。
+ * @param {object} config
+ * @returns {{state: object, notice: string | null, available: boolean}}
+ */
+function loadState(config) {
+  let raw = null;
+  try {
+    raw = localStorage.getItem(STORAGE_KEY);
+  } catch {
+    return {
+      state: defaultState(config),
+      notice: null,
+      available: false,
+    };
+  }
+
+  const { state, notice } = parseState(raw, config);
+
+  // 某些浏览器无痕模式允许 getItem 但禁止 setItem，需单独试写确认。
+  let available = true;
+  try {
+    localStorage.setItem(PROBE_KEY, '1');
+    localStorage.removeItem(PROBE_KEY);
+  } catch {
+    available = false;
+  }
+
+  return { state, notice, available };
+}
+
+/**
+ * 将状态序列化写入 localStorage，返回是否写入成功。
+ * @param {object} state
+ * @returns {boolean}
+ */
+function saveState(state) {
+  try {
+    localStorage.setItem(STORAGE_KEY, serializeState(state));
+    return true;
+  } catch {
+    return false;
+  }
+}
+return { loadState, saveState };
+})();
+
+const __m8 = (() => {
+// 轻量 DOM 构造工具，统一用 textContent 与 DOM 属性构建节点，避免拼接 HTML 字符串带来转义问题。
+
+/**
+ * 创建 DOM 元素。
+ * @param {string} tag
+ * @param {object | null} attrs
+ * @param {...(Node | string | number | null | undefined | false)} children
+ * @returns {HTMLElement}
+ */
+function el(tag, attrs = null, ...children) {
+  const node = document.createElement(tag);
+
+  if (attrs) {
+    for (const [key, val] of Object.entries(attrs)) {
+      if (val === undefined || val === null || val === false) {
+        continue;
+      }
+      if (key === 'className') {
+        node.className = String(val);
+      } else if (key === 'text') {
+        node.textContent = String(val);
+      } else if (key === 'value') {
+        node.value = String(val);
+      } else if (key === 'checked' || key === 'disabled' || key === 'hidden') {
+        node[key] = Boolean(val);
+      } else if (key === 'dataset' && typeof val === 'object') {
+        for (const [dKey, dVal] of Object.entries(val)) {
+          if (dVal !== undefined && dVal !== null) {
+            node.dataset[dKey] = String(dVal);
+          }
+        }
+      } else if (key === 'on' && typeof val === 'object') {
+        for (const [evt, handler] of Object.entries(val)) {
+          if (typeof handler === 'function') {
+            node.addEventListener(evt, handler);
+          }
+        }
+      } else if (val === true) {
+        node.setAttribute(key, '');
+      } else {
+        node.setAttribute(key, String(val));
+      }
+    }
+  }
+
+  for (const child of children) {
+    if (child === null || child === undefined || child === false) {
+      continue;
+    }
+    if (Array.isArray(child)) {
+      for (const item of child) {
+        if (item !== null && item !== undefined && item !== false) {
+          node.append(item instanceof Node ? item : String(item));
+        }
+      }
+    } else {
+      node.append(child instanceof Node ? child : String(child));
+    }
+  }
+
+  return node;
+}
+
+/**
+ * 清空容器子节点。
+ * @param {Element} node
+ */
+function clear(node) {
+  node.replaceChildren();
+}
+return { el, clear };
+})();
+
+const __m9 = (() => {
+// M5a：读取表单。规则见 docs/spec.md §8.3；任务单见 docs/tasks/M5a-app-logic.md。
+// 纯函数：不碰 DOM、不修改入参。提示文字一律取自 ./text.js 的 TEXT。
+const { TEXT } = __m4;
+
+const DECIMAL_RE = /^\d+(\.\d+)?$/;
+const INTEGER_RE = /^\d+$/;
+const MACRO_KEYS = ['protein', 'fat', 'carb'];
+
+function hasOwnKey(obj, key) {
+  return typeof key === 'string' && Object.hasOwn(obj, key);
+}
+
+/**
+ * 规整数字输入：去首尾空白，将全角数字 ０–９ 和全角句点 ． 转换为半角。
+ * 为什么不直接用 Number/parseFloat：它们会把 '' 转成 0 或把 '170cm' 转成 170，放过非法输入。
+ */
+function normalizeNumberText(raw) {
+  if (typeof raw !== 'string') {
+    return '';
+  }
+  return raw
+    .trim()
+    .replace(/[\uFF10-\uFF19]/g, (ch) => String.fromCharCode(ch.charCodeAt(0) - 0xfee0))
+    .replace(/\uFF0E/g, '.');
+}
+
+/** 读个人信息表单，返回 {values, errors}，一次标出所有问题。 */
+function readProfileForm(fields, config) {
+  const src = fields && typeof fields === 'object' ? fields : {};
+  const E = TEXT.profile.errors;
+
+  const values = {
+    sex: null,
+    age: null,
+    heightCm: null,
+    weightKg: null,
+    activity: null,
+    goal: null,
+  };
+  const errors = {};
+
+  if (hasOwnKey(config.bmr.sexConstant, src.sex)) {
+    values.sex = src.sex;
+  } else {
+    errors.sex = E.sex;
+  }
+
+  const ageText = normalizeNumberText(src.age);
+  if (ageText === '') {
+    errors.age = E.ageRequired;
+  } else if (!DECIMAL_RE.test(ageText)) {
+    errors.age = E.number;
+  } else if (!INTEGER_RE.test(ageText)) {
+    errors.age = E.ageInteger;
+  } else {
+    const age = Number(ageText);
+    const { min, max } = config.age;
+    if (age < min || age > max) {
+      errors.age = E.ageRange(min, max);
+    } else {
+      values.age = age;
+    }
+  }
+
+  const heightText = normalizeNumberText(src.heightCm);
+  if (heightText === '') {
+    errors.heightCm = E.heightRequired;
+  } else if (!DECIMAL_RE.test(heightText)) {
+    errors.heightCm = E.number;
+  } else {
+    const heightCm = Number(heightText);
+    const [min, max] = config.input.heightCm;
+    if (heightCm < min || heightCm > max) {
+      errors.heightCm = E.heightRange(min, max);
+    } else {
+      values.heightCm = heightCm;
+    }
+  }
+
+  const weightText = normalizeNumberText(src.weightKg);
+  if (weightText === '') {
+    errors.weightKg = E.weightRequired;
+  } else if (!DECIMAL_RE.test(weightText)) {
+    errors.weightKg = E.number;
+  } else {
+    const weightKg = Number(weightText);
+    const [min, max] = config.input.weightKg;
+    if (weightKg < min || weightKg > max) {
+      errors.weightKg = E.weightRange(min, max);
+    } else {
+      values.weightKg = weightKg;
+    }
+  }
+
+  if (hasOwnKey(config.activity, src.activity)) {
+    values.activity = src.activity;
+  } else {
+    errors.activity = E.activity;
+  }
+
+  if (hasOwnKey(config.goal, src.goal)) {
+    values.goal = src.goal;
+  } else {
+    errors.goal = E.goal;
+  }
+
+  return { values, errors };
+}
+
+/** 读供能比表单，返回 {values, errors, sum}。 */
+function readMacroForm(fields, config) {
+  const src = fields && typeof fields === 'object' ? fields : {};
+  const M = TEXT.targets.macroErrors;
+  const L = TEXT.targets.macroLabels;
+
+  const values = { protein: null, fat: null, carb: null };
+  const errors = {};
+  let allInts = true;
+  let intSum = 0;
+
+  for (const key of MACRO_KEYS) {
+    const text = normalizeNumberText(src[key]);
+    if (!INTEGER_RE.test(text)) {
+      errors[key] = M.integer;
+      allInts = false;
+      continue;
+    }
+
+    const num = Number(text);
+    intSum += num;
+    const [min, max] = config.macroPct.range[key];
+    if (num < min || num > max) {
+      errors[key] = M.range(L[key], min, max);
+    } else {
+      values[key] = num;
+    }
+  }
+
+  const sum = allInts ? intSum : null;
+  // 只有在三项自身都合法时才检查合计是否为 100，避免多项错误互相干扰提示。
+  if (Object.keys(errors).length === 0 && sum !== 100) {
+    errors.sum = M.sum(sum);
+  }
+
+  return { values, errors, sum };
+}
+return { readProfileForm, readMacroForm };
+})();
+
+const __m10 = (() => {
+// 个人信息页（#profile）：录入性别、年龄、身高、体重、活动量与目标。
+const { readProfileForm } = __m9;
+const { TEXT } = __m4;
+const { el, clear } = __m8;
+
+const TEXT_KEYS = ['age', 'heightCm', 'weightKg'];
+const RADIO_KEYS = ['sex', 'activity', 'goal'];
+const FIELD_ORDER = ['sex', 'age', 'heightCm', 'weightKg', 'activity', 'goal'];
+
+function toFieldString(val) {
+  return val === null || val === undefined ? '' : String(val);
+}
+
+/**
+ * 渲染个人信息页。
+ * @param {HTMLElement} container
+ * @param {object} ctx
+ */
+function render(container, ctx) {
+  const { config } = ctx.data;
+  const member = ctx.member;
+  const P = TEXT.profile;
+
+  const fields = {
+    sex: toFieldString(member.sex),
+    age: toFieldString(member.age),
+    heightCm: toFieldString(member.heightCm),
+    weightKg: toFieldString(member.weightKg),
+    activity: toFieldString(member.activity),
+    goal: toFieldString(member.goal),
+  };
+
+  // 输入框失焦后或提交过一次后再展示错误，避免用户在打字途中看到报错。
+  const touched = new Set();
+  const radioChanged = new Set();
+  let submitted = false;
+
+  const errorNodes = {};
+  const inputNodes = {};
+  const focusTargets = {};
+
+  function buildNumberField(key, labelText, unitText, inputMode) {
+    const inputId = `profile-${key}`;
+    const errId = `profile-${key}-err`;
+    const input = el('input', {
+      id: inputId,
+      name: key,
+      type: 'text',
+      inputmode: inputMode,
+      autocomplete: 'off',
+      className: 'text-input',
+      value: fields[key],
+      'aria-describedby': errId,
+      on: {
+        input: (e) => {
+          fields[key] = e.target.value;
+          sync(true);
+        },
+        blur: () => {
+          touched.add(key);
+          sync(false);
+        },
+      },
+    });
+    const errNode = el('p', { id: errId, className: 'field-error', hidden: true });
+    inputNodes[key] = input;
+    focusTargets[key] = input;
+    errorNodes[key] = errNode;
+
+    return el(
+      'div',
+      { className: 'field-group' },
+      el('label', { className: 'field-label', for: inputId, text: labelText }),
+      el(
+        'div',
+        { className: 'input-row' },
+        input,
+        el('span', { className: 'input-unit', text: unitText })
+      ),
+      errNode
+    );
+  }
+
+  function buildRadioGroup(key, legendText, options, extraClass = '') {
+    const errNode = el('p', { className: 'field-error', hidden: true });
+    errorNodes[key] = errNode;
+
+    const cards = options.map((opt, idx) => {
+      const radio = el('input', {
+        type: 'radio',
+        name: key,
+        value: opt.value,
+        checked: fields[key] === opt.value,
+        on: {
+          change: (e) => {
+            if (e.target.checked) {
+              fields[key] = opt.value;
+              radioChanged.add(key);
+              sync(true);
+            }
+          },
+        },
+      });
+      if (idx === 0) {
+        focusTargets[key] = radio;
+      }
+
+      const body = el(
+        'span',
+        { className: 'radio-body' },
+        el('span', { className: 'radio-title', text: opt.label }),
+        opt.desc ? el('span', { className: 'radio-desc', text: opt.desc }) : null
+      );
+
+      return el('label', { className: 'radio-card' }, radio, body);
+    });
+
+    return el(
+      'fieldset',
+      { className: `field-group radio-fieldset ${extraClass}`.trim() },
+      el('legend', { className: 'field-label', text: legendText }),
+      el('div', { className: 'radio-list' }, ...cards),
+      errNode
+    );
+  }
+
+  const sexOptions = Object.keys(config.bmr.sexConstant).map((k) => ({
+    value: k,
+    label: P.sexOptions[k],
+  }));
+
+  const activityOptions = Object.entries(config.activity).map(([k, item]) => ({
+    value: k,
+    label: item.label,
+    desc: item.desc,
+  }));
+
+  const goalOptions = Object.entries(config.goal).map(([k, item]) => ({
+    value: k,
+    label: item.label,
+  }));
+
+  const nextBtn = el('button', {
+    type: 'submit',
+    className: 'btn btn-primary btn-block',
+    text: TEXT.common.next,
+    on: {
+      // 防止按下“下一步”时先触发输入框 blur 导致错误提示撑开页面、按钮下移从而吞掉 click/submit。
+      mousedown: (e) => e.preventDefault(),
+    },
+  });
+
+  const fixErrorsEl = el('p', {
+    className: 'field-error',
+    text: P.fixErrors,
+    hidden: true,
+  });
+
+  function sync(shouldSave) {
+    const { values, errors } = readProfileForm(fields, config);
+
+    if (shouldSave) {
+      member.sex = values.sex;
+      member.age = values.age;
+      member.heightCm = values.heightCm;
+      member.weightKg = values.weightKg;
+      member.activity = values.activity;
+      member.goal = values.goal;
+      ctx.save();
+    }
+
+    for (const key of TEXT_KEYS) {
+      const showError = Boolean(errors[key]) && (submitted || touched.has(key));
+      const errNode = errorNodes[key];
+      errNode.textContent = showError ? errors[key] : '';
+      errNode.hidden = !showError;
+      inputNodes[key].classList.toggle('is-invalid', showError);
+      inputNodes[key].setAttribute('aria-invalid', showError ? 'true' : 'false');
+    }
+
+    for (const key of RADIO_KEYS) {
+      const showError = Boolean(errors[key]) && (submitted || radioChanged.has(key));
+      const errNode = errorNodes[key];
+      errNode.textContent = showError ? errors[key] : '';
+      errNode.hidden = !showError;
+    }
+
+    const hasError = Object.keys(errors).length > 0;
+    fixErrorsEl.hidden = !(submitted && hasError);
+    return errors;
+  }
+
+  const form = el(
+    'form',
+    {
+      className: 'card-stack',
+      novalidate: true,
+      on: {
+        submit: (e) => {
+          e.preventDefault();
+          submitted = true;
+          const errors = sync(false);
+          if (Object.keys(errors).length === 0) {
+            ctx.go('targets');
+            return;
+          }
+          // 按页面从上到下定位第一个出错字段，滚到视口中央避免被顶部遮挡，再聚焦。
+          const firstErrorKey = FIELD_ORDER.find((key) => Boolean(errors[key]));
+          const target = firstErrorKey ? focusTargets[firstErrorKey] : null;
+          if (target) {
+            target.scrollIntoView({ block: 'center' });
+            target.focus({ preventScroll: true });
+          }
+        },
+      },
+    },
+    el(
+      'section',
+      { className: 'card' },
+      buildRadioGroup('sex', P.sex, sexOptions, 'radio-inline'),
+      buildNumberField('age', P.age, P.ageUnit, 'numeric'),
+      buildNumberField('heightCm', P.heightCm, P.heightUnit, 'decimal'),
+      buildNumberField('weightKg', P.weightKg, P.weightUnit, 'decimal'),
+      buildRadioGroup('activity', P.activity, activityOptions),
+      buildRadioGroup('goal', P.goal, goalOptions, 'radio-inline')
+    ),
+    el('div', null, el('div', { className: 'actions-bar' }, nextBtn), fixErrorsEl)
+  );
+
+  clear(container);
+  container.append(
+    el(
+      'section',
+      { className: 'page-intro' },
+      el('h2', { className: 'page-title', text: P.title }),
+      el('p', { className: 'page-desc', text: P.intro }),
+      el('p', { className: 'privacy-note', text: TEXT.common.privacy })
+    ),
+    form
+  );
+
+  sync(false);
+}
+return { render };
+})();
+
+const __m11 = (() => {
+// M3a：菜品营养计算。规则见 docs/spec.md §5.6；任务单见 docs/tasks/M3a-data-pipeline.md。
+// 纯函数：config 由调用方传入，不读文件、不碰 DOM、不修改入参。
+const { ValidationError } = __m0;
+
+/** 计算的五项营养素。 */
+const NUTRIENT_KEYS = Object.freeze(['kcal', 'protein', 'fat', 'carb', 'fiber']);
+
+const REQUIRED_NUTRIENT_KEYS = ['kcal', 'protein', 'fat', 'carb'];
+
+function isFiniteNonNeg(val) {
+  return typeof val === 'number' && Number.isFinite(val) && val >= 0;
+}
+
+/**
+ * 校验食材是否具备可参与计算的主要营养素（kcal/protein/fat/carb 均不可为 null）。
+ */
+function hasValidMainNutrients(food) {
+  if (!food || typeof food !== 'object' || !food.per100g || typeof food.per100g !== 'object') {
+    return false;
+  }
+  return REQUIRED_NUTRIENT_KEYS.every((k) => isFiniteNonNeg(food.per100g[k]));
+}
+
+/**
+ * 把某一种食材按克数折算并累加到总营养对象上。
+ * fiber 为 null 时按 0 计（spec §5.6）。
+ */
+function addFoodContribution(acc, food, grams) {
+  const ratio = grams / 100;
+  for (const k of NUTRIENT_KEYS) {
+    const val = food.per100g[k];
+    // 膳食纤维在原表中允许为 null（未测定），计算菜品营养时按 0 计。
+    const per100 = k === 'fiber' && val === null ? 0 : val;
+    acc[k] += per100 * ratio;
+  }
+}
+
+/**
+ * foods 数组 → Map(id → food)；id 重复时抛 ValidationError。
+ * @param {object[]} foods
+ * @returns {Map<string, object>}
+ */
+function indexFoods(foods) {
+  if (!Array.isArray(foods)) {
+    throw new ValidationError('foods', '食材列表必须是数组');
+  }
+
+  const index = new Map();
+  for (let i = 0; i < foods.length; i++) {
+    const food = foods[i];
+    if (!food || typeof food !== 'object' || Array.isArray(food)) {
+      throw new ValidationError(`foods[${i}]`, `第 ${i + 1} 条食材必须是对象`);
+    }
+    if (typeof food.id !== 'string' || food.id.length === 0) {
+      throw new ValidationError(`foods[${i}].id`, '食材 id 必须是非空字符串');
+    }
+    if (index.has(food.id)) {
+      throw new ValidationError(`foods[${i}].id`, `食材 id 重复：${food.id}`);
+    }
+    index.set(food.id, food);
+  }
+  return index;
+}
+
+/**
+ * 一道菜基准量（serving 菜 1 份；g 主食 100 g 主料）的营养，不取整。
+ * @param {object} dish
+ * @param {Map<string, object>} foodIndex
+ * @param {object} config
+ */
+function dishBasisNutrition(dish, foodIndex, config) {
+  if (!dish || typeof dish !== 'object') {
+    throw new ValidationError('dish', '菜品必须是对象');
+  }
+  if (!Array.isArray(dish.ingredients)) {
+    throw new ValidationError('ingredients', '菜品食材列表必须是数组');
+  }
+
+  const total = { kcal: 0, protein: 0, fat: 0, carb: 0, fiber: 0 };
+
+  for (let i = 0; i < dish.ingredients.length; i++) {
+    const ing = dish.ingredients[i];
+    if (!ing || typeof ing !== 'object') {
+      throw new ValidationError(`ingredients[${i}]`, '食材用量条目必须是对象');
+    }
+    const food = foodIndex.get(ing.foodId);
+    if (!food || !hasValidMainNutrients(food)) {
+      throw new ValidationError(
+        `ingredients[${i}].foodId`,
+        `食材不存在或缺少主要营养素：${ing.foodId}`
+      );
+    }
+    addFoodContribution(total, food, ing.grams);
+  }
+
+  // 仅当菜品实际用油/用糖（> 0）时才要求对应食材存在，未用到时不阻塞计算。
+  if (dish.oilG > 0) {
+    const oilId = config?.nutrition?.oilFoodId;
+    const oilFood = foodIndex.get(oilId);
+    if (!oilFood || !hasValidMainNutrients(oilFood)) {
+      throw new ValidationError('config.nutrition.oilFoodId', `用油食材不存在或营养素缺失：${oilId}`);
+    }
+    addFoodContribution(total, oilFood, dish.oilG);
+  }
+
+  if (dish.sugarG > 0) {
+    const sugarId = config?.nutrition?.sugarFoodId;
+    const sugarFood = foodIndex.get(sugarId);
+    if (!sugarFood || !hasValidMainNutrients(sugarFood)) {
+      throw new ValidationError(
+        'config.nutrition.sugarFoodId',
+        `用糖食材不存在或营养素缺失：${sugarId}`
+      );
+    }
+    addFoodContribution(total, sugarFood, dish.sugarG);
+  }
+
+  return total;
+}
+
+/**
+ * 份量系数：'g' → portion / 100；'serving' → portion。
+ * @param {object} dish
+ * @param {number} portion
+ * @returns {number}
+ */
+function portionFactor(dish, portion) {
+  if (typeof portion !== 'number' || !Number.isFinite(portion) || portion <= 0) {
+    throw new ValidationError('portion', `份量必须是大于 0 的有限数，当前为 ${portion}`);
+  }
+  const unit = dish?.portionUnit;
+  if (unit === 'g') {
+    return portion / 100;
+  }
+  if (unit === 'serving') {
+    return portion;
+  }
+  throw new ValidationError('portionUnit', `份量单位必须是 g 或 serving，当前为 ${unit}`);
+}
+
+/**
+ * 某份量下的营养 = 基准量营养 × 份量系数。
+ * @param {object} dish
+ * @param {number} portion
+ * @param {Map<string, object>} foodIndex
+ * @param {object} config
+ */
+function dishNutrition(dish, portion, foodIndex, config) {
+  const factor = portionFactor(dish, portion);
+  const basis = dishBasisNutrition(dish, foodIndex, config);
+  // 按 spec §5.6 保持浮点数不取整，取整仅在界面显示时做。
+  return {
+    kcal: basis.kcal * factor,
+    protein: basis.protein * factor,
+    fat: basis.fat * factor,
+    carb: basis.carb * factor,
+    fiber: basis.fiber * factor,
+  };
+}
+return { NUTRIENT_KEYS, indexFoods, dishBasisNutrition, portionFactor, dishNutrition };
+})();
+
+const __m12 = (() => {
+// M5a：各页要显示的数据，数都在这里取整好。规则见 docs/spec.md §8.4；任务单见 docs/tasks/M5a-app-logic.md。
+// 纯函数：不碰 DOM、不修改入参。文字一律取自 ./text.js 的 TEXT。
+const { calcTargets } = __m1;
+const { MEAL_KEYS, validateMeals } = __m2;
+const { portionFactor } = __m11;
+const { ValidationError } = __m0;
+const { TEXT } = __m4;
+
+const MAIN_MEAL_SET = new Set(['breakfast', 'lunch', 'dinner']);
+const MEAL_KEY_SET = new Set(MEAL_KEYS);
+const BRACKETS_RE = /（[^）]*）|［[^］]*］|\([^)]*\)|\[[^\]]*\]/g;
+const NUTRIENT_KEYS_4 = ['kcal', 'protein', 'fat', 'carb'];
+
+function roundGrams(x) {
+  return x < 10 ? Math.round(x * 10) / 10 : Math.round(x);
+}
+
+function roundNutrients4(obj) {
+  return {
+    kcal: Math.round(obj.kcal),
+    protein: Math.round(obj.protein),
+    fat: Math.round(obj.fat),
+    carb: Math.round(obj.carb),
+  };
+}
+
+/** 营养目标页的数据。 */
+function targetsView(member, config) {
+  const targets = calcTargets(member, config);
+  const rawKcal =
+    targets.bmr * config.activity[member.activity].factor * config.goal[member.goal].factor;
+  const floorApplied = member.goal === 'cut' && rawKcal < targets.bmr;
+  const srcMacro = member.macroPct === undefined ? config.macroPct.default : member.macroPct;
+
+  return {
+    bmr: Math.round(targets.bmr),
+    kcal: targets.kcal,
+    protein: targets.protein,
+    fat: targets.fat,
+    carb: targets.carb,
+    floorApplied,
+    activityLabel: config.activity[member.activity].label,
+    goalLabel: config.goal[member.goal].label,
+    macroPct: {
+      protein: srcMacro.protein,
+      fat: srcMacro.fat,
+      carb: srcMacro.carb,
+    },
+  };
+}
+
+/** 每一餐的显示名（加餐按前面最近的正餐命名）。 */
+function mealLabels(meals, config) {
+  let lastMain = 'early';
+  const snackCounts = new Map();
+
+  return meals.map((item) => {
+    const key = item.key;
+    if (MAIN_MEAL_SET.has(key)) {
+      lastMain = key;
+      return config.meals[key].label;
+    }
+    if (key === 'snack') {
+      const base = TEXT.meals.snackLabels[lastMain];
+      const count = (snackCounts.get(base) ?? 0) + 1;
+      snackCounts.set(base, count);
+      return count === 1 ? base : `${base} ${count}`;
+    }
+    return String(key);
+  });
+}
+
+/** 三餐比例页的数据。 */
+function mealsView(meals, config) {
+  const labels = mealLabels(meals, config);
+  const counts = { breakfast: 0, lunch: 0, dinner: 0, snack: 0 };
+  let sum = 0;
+  let hasInvalidKey = false;
+  let firstRowError = null;
+
+  const rows = meals.map((item, index) => {
+    const { key, pct } = item;
+    const label = labels[index];
+    const validKey = typeof key === 'string' && MEAL_KEY_SET.has(key);
+
+    if (validKey) {
+      counts[key] += 1;
+    } else {
+      hasInvalidKey = true;
+    }
+
+    if (Number.isFinite(pct)) {
+      sum += pct;
+    }
+
+    const mealCfg = validKey ? config.meals[key] : null;
+    const recommended = mealCfg ? [...mealCfg.recommended] : [0, 0];
+    const hard = mealCfg ? [...mealCfg.hard] : [0, 0];
+
+    let error = null;
+    if (!Number.isInteger(pct)) {
+      error = TEXT.meals.pctInteger;
+    } else if (mealCfg && (pct < hard[0] || pct > hard[1])) {
+      error = TEXT.meals.pctRange(label, hard[0], hard[1]);
+    }
+
+    if (firstRowError === null && error !== null) {
+      firstRowError = error;
+    }
+
+    const warning =
+      error === null && mealCfg && (pct < recommended[0] || pct > recommended[1])
+        ? TEXT.meals.outOfRecommended(recommended[0], recommended[1])
+        : null;
+
+    return {
+      index,
+      key,
+      label,
+      pct,
+      recommended,
+      hard,
+      removable: key === 'snack',
+      error,
+      warning,
+    };
+  });
+
+  const canAddSnack = counts.snack < config.meals.maxSnacks;
+  const structureInvalid =
+    hasInvalidKey ||
+    counts.breakfast !== 1 ||
+    counts.lunch !== 1 ||
+    counts.dinner !== 1 ||
+    counts.snack > config.meals.maxSnacks;
+
+  let error = null;
+  if (firstRowError !== null) {
+    error = firstRowError;
+  } else if (structureInvalid) {
+    error = TEXT.meals.invalid;
+  } else if (sum !== 100) {
+    error = TEXT.meals.sumNot100(sum);
+  } else {
+    // 兜底调用 core 校验，确保 canProceed 与 validateMeals 的结论绝对一致。
+    try {
+      validateMeals(meals, config);
+    } catch {
+      error = TEXT.meals.invalid;
+    }
+  }
+
+  return {
+    rows,
+    sum,
+    canAddSnack,
+    error,
+    canProceed: error === null,
+  };
+}
+
+/** 在 afterIndex 之后加一次加餐，返回新数组。 */
+function addSnack(meals, afterIndex, config) {
+  const copy = meals.map((m) => ({ key: m.key, pct: m.pct }));
+  const snackCount = copy.reduce((n, m) => n + (m.key === 'snack' ? 1 : 0), 0);
+
+  if (
+    snackCount >= config.meals.maxSnacks ||
+    !Number.isInteger(afterIndex) ||
+    afterIndex < -1 ||
+    afterIndex >= copy.length
+  ) {
+    return copy;
+  }
+
+  copy.splice(afterIndex + 1, 0, {
+    key: 'snack',
+    pct: config.meals.snack.hard[0],
+  });
+  return copy;
+}
+
+/** 删掉 index 处的加餐，返回新数组。 */
+function removeSnack(meals, index) {
+  const canRemove =
+    Number.isInteger(index) &&
+    index >= 0 &&
+    index < meals.length &&
+    meals[index]?.key === 'snack';
+
+  const result = [];
+  for (let i = 0; i < meals.length; i++) {
+    if (canRemove && i === index) {
+      continue;
+    }
+    result.push({ key: meals[i].key, pct: meals[i].pct });
+  }
+  return result;
+}
+
+/** 食材在界面上显示的名字。 */
+function foodDisplayName(food) {
+  if (typeof food.displayName === 'string' && food.displayName.length > 0) {
+    return food.displayName;
+  }
+  const stripped = food.name.replace(BRACKETS_RE, '').trim();
+  return stripped.length > 0 ? stripped : food.name;
+}
+
+/** 配餐页的数据。 */
+function planView(dayPlan, data, config) {
+  const dishById = new Map(data.dishes.map((d) => [d.id, d]));
+  const foodById = new Map(data.foods.map((f) => [f.id, f]));
+  const labels = mealLabels(dayPlan.meals, config);
+
+  const dayTargetRaw = { kcal: 0, protein: 0, fat: 0, carb: 0 };
+  const dayTotalRaw = { kcal: 0, protein: 0, fat: 0, carb: 0 };
+
+  const meals = dayPlan.meals.map((m, i) => {
+    for (const k of NUTRIENT_KEYS_4) {
+      dayTargetRaw[k] += m.target[k];
+      dayTotalRaw[k] += m.total[k];
+    }
+
+    const fixedDishIds = Array.isArray(m.fixedDishIds) ? m.fixedDishIds : [];
+    const fixedSet = new Set(fixedDishIds);
+
+    const items = m.items.map((it) => {
+      const dish = dishById.get(it.dishId);
+      if (!dish) {
+        throw new ValidationError('dayPlan', `找不到菜品：${it.dishId}`);
+      }
+
+      const factor = portionFactor(dish, it.portion);
+      const ingredients = dish.ingredients.map((ing) => {
+        const food = foodById.get(ing.foodId);
+        if (!food) {
+          throw new ValidationError('dayPlan', `找不到食材：${ing.foodId}`);
+        }
+        return {
+          name: foodDisplayName(food),
+          grams: roundGrams(ing.grams * factor),
+        };
+      });
+
+      if (dish.oilG > 0) {
+        ingredients.push({ name: TEXT.plan.oil, grams: roundGrams(dish.oilG * factor) });
+      }
+      if (dish.sugarG > 0) {
+        ingredients.push({ name: TEXT.plan.sugar, grams: roundGrams(dish.sugarG * factor) });
+      }
+
+      const amount =
+        dish.portionUnit === 'g'
+          ? TEXT.plan.amountG(it.portion)
+          : TEXT.plan.amountServing(it.portion);
+
+      return {
+        dishId: it.dishId,
+        name: dish.name,
+        category: dish.category,
+        amount,
+        kcal: Math.round(it.nutrition.kcal),
+        note: dish.note ?? null,
+        verified: dish.verified,
+        fixed: fixedSet.has(it.dishId),
+        ingredients,
+      };
+    });
+
+    const deviationPct = {
+      kcal: Math.round(m.deviation.kcal * 100),
+      protein: Math.round(m.deviation.protein * 100),
+      fat: Math.round(m.deviation.fat * 100),
+      carb: Math.round(m.deviation.carb * 100),
+    };
+
+    const flagged = !m.withinTolerance;
+    const toleranceNote =
+      m.withinTolerance || m.outOfTolerance.length === 0
+        ? null
+        : TEXT.plan.outOfTolerance(
+            m.outOfTolerance
+              .map((k) => {
+                const label = k === 'kcal' ? TEXT.targets.kcal : TEXT.targets.macroLabels[k];
+                return TEXT.plan.deviationItem(label, deviationPct[k]);
+              })
+              .join(TEXT.plan.listSeparator)
+          );
+
+    const unfilledNote =
+      m.unfilledSlots.length === 0
+        ? null
+        : TEXT.plan.unfilled(
+            m.unfilledSlots
+              .map((slot) =>
+                slot
+                  .split('|')
+                  .map((c) => TEXT.plan.categoryLabels[c] ?? c)
+                  .join(TEXT.plan.categoryOr)
+              )
+              .join(TEXT.plan.listSeparator)
+          );
+
+    const fixedCount = fixedDishIds.length;
+    const canWish = fixedCount < config.planner.maxLikesPerMeal;
+
+    return {
+      index: m.index,
+      key: m.key,
+      label: labels[i],
+      target: roundNutrients4(m.target),
+      total: roundNutrients4(m.total),
+      deviationPct,
+      withinTolerance: m.withinTolerance,
+      outOfTolerance: [...m.outOfTolerance],
+      unfilledSlots: [...m.unfilledSlots],
+      flagged,
+      toleranceNote,
+      unfilledNote,
+      fixedCount,
+      canWish,
+      items,
+    };
+  });
+
+  return {
+    meals,
+    day: {
+      target: roundNutrients4(dayTargetRaw),
+      total: roundNutrients4(dayTotalRaw),
+    },
+  };
+}
+
+/** 选“想吃”的菜时的列表（spec §9.5）。 */
+function wishOptions(dayPlan, mealIndex, member, data, config) {
+  if (
+    !dayPlan ||
+    !Array.isArray(dayPlan.meals) ||
+    !Number.isInteger(mealIndex) ||
+    mealIndex < 0 ||
+    mealIndex >= dayPlan.meals.length
+  ) {
+    throw new ValidationError('mealIndex', `餐次下标越界：${mealIndex}`);
+  }
+
+  const labels = mealLabels(dayPlan.meals, config);
+  const meal = dayPlan.meals[mealIndex];
+  const mealLabel = labels[mealIndex];
+  const fixedCount = Array.isArray(meal.fixedDishIds) ? meal.fixedDishIds.length : 0;
+  const canAdd = fixedCount < config.planner.maxLikesPerMeal;
+
+  const dishMealIndex = new Map();
+  for (let i = 0; i < dayPlan.meals.length; i++) {
+    for (const it of dayPlan.meals[i].items) {
+      dishMealIndex.set(it.dishId, i);
+    }
+  }
+
+  const dislikeSet = new Set(Array.isArray(member?.dislikes) ? member.dislikes : []);
+
+  const groups = [];
+  for (const category of config.dishCategories) {
+    const suitableDishes = [];
+    const otherDishes = [];
+
+    for (const d of data.dishes) {
+      if (d.category !== category || dislikeSet.has(d.id)) {
+        continue;
+      }
+      const suitable = Array.isArray(d.meals) && d.meals.includes(meal.key);
+      const loc = dishMealIndex.get(d.id);
+      let disabledReason = null;
+      if (loc === mealIndex) {
+        disabledReason = TEXT.plan.inThisMeal;
+      } else if (loc !== undefined) {
+        disabledReason = TEXT.plan.inOtherMeal(labels[loc]);
+      }
+
+      const entry = {
+        dishId: d.id,
+        name: d.name,
+        suitable,
+        disabledReason,
+      };
+      if (suitable) {
+        suitableDishes.push(entry);
+      } else {
+        otherDishes.push(entry);
+      }
+    }
+
+    const dishes = [...suitableDishes, ...otherDishes];
+    if (dishes.length > 0) {
+      groups.push({
+        category,
+        label: TEXT.plan.categoryLabels[category],
+        dishes,
+      });
+    }
+  }
+
+  return {
+    mealLabel,
+    canAdd,
+    groups,
+  };
+}
+
+/** 不想吃名单（spec §9.5）。 */
+function dislikeList(member, data) {
+  const dishById = new Map(data.dishes.map((d) => [d.id, d]));
+  const dislikes = Array.isArray(member?.dislikes) ? member.dislikes : [];
+  const result = [];
+  for (const dishId of dislikes) {
+    const dish = dishById.get(dishId);
+    if (dish) {
+      result.push({ dishId, name: dish.name });
+    }
+  }
+  return result;
+}
+return { targetsView, mealLabels, mealsView, addSnack, removeSnack, foodDisplayName, planView, wishOptions, dislikeList };
+})();
+
+const __m13 = (() => {
+// 营养目标页（#targets）：展示热量与三大营养素克数，并支持调整供能比。
+const { readMacroForm } = __m9;
+const { targetsView } = __m12;
+const { TEXT } = __m4;
+const { el, clear } = __m8;
+
+const MACRO_KEYS = ['protein', 'fat', 'carb'];
+
+/**
+ * 渲染营养目标页。
+ * @param {HTMLElement} container
+ * @param {object} ctx
+ */
+function render(container, ctx) {
+  const { config } = ctx.data;
+  const member = ctx.member;
+  const T = TEXT.targets;
+
+  // 渲染前校验存档的供能比：缺失、非法或超出当前 config 可调范围时，静默恢复为默认副本并存档，避免 targetsView 抛错卡死页面。
+  const storedMacro = member.macroPct;
+  const macroCheck =
+    storedMacro && typeof storedMacro === 'object'
+      ? readMacroForm(
+          {
+            protein: String(storedMacro.protein),
+            fat: String(storedMacro.fat),
+            carb: String(storedMacro.carb),
+          },
+          config
+        )
+      : null;
+
+  if (!macroCheck || Object.keys(macroCheck.errors).length > 0) {
+    const def = config.macroPct.default;
+    member.macroPct = { protein: def.protein, fat: def.fat, carb: def.carb };
+    ctx.save();
+  }
+
+  const initialView = targetsView(member, config);
+  const fields = {
+    protein: String(initialView.macroPct.protein),
+    fat: String(initialView.macroPct.fat),
+    carb: String(initialView.macroPct.carb),
+  };
+
+  // 保留展示卡和输入框引用，供能比变化时只更新文本与错误提示，不重建输入框丢焦点。
+  const kcalValueEl = el('strong', { className: 'hero-number' });
+  const macroGramEls = {};
+  const bmrEl = el('p', { className: 'meta-line' });
+  const basisEl = el('p', { className: 'meta-line' });
+  const floorEl = el('p', { className: 'info-note', text: T.floorNote, hidden: true });
+
+  const macroInputEls = {};
+  const macroErrorEls = {};
+  const sumErrorEl = el('p', { className: 'field-error', hidden: true });
+
+  const backBtn = el('button', {
+    type: 'button',
+    className: 'btn btn-secondary',
+    text: TEXT.common.back,
+    on: { click: () => ctx.go('profile') },
+  });
+
+  const nextBtn = el('button', {
+    type: 'button',
+    className: 'btn btn-primary',
+    text: TEXT.common.next,
+    on: { click: () => ctx.go('meals') },
+  });
+
+  function updateSummaryCard() {
+    const view = targetsView(member, config);
+    kcalValueEl.textContent = String(view.kcal);
+    for (const key of MACRO_KEYS) {
+      macroGramEls[key].textContent = String(view[key]);
+    }
+    bmrEl.textContent = T.bmrLine(view.bmr);
+    basisEl.textContent = T.basis(view.activityLabel, view.goalLabel);
+    floorEl.hidden = !view.floorApplied;
+  }
+
+  function syncMacro(shouldSave) {
+    const { values, errors } = readMacroForm(fields, config);
+    const hasError = Object.keys(errors).length > 0;
+
+    if (shouldSave && !hasError) {
+      member.macroPct = values;
+      ctx.save();
+      updateSummaryCard();
+    }
+
+    for (const key of MACRO_KEYS) {
+      const msg = errors[key] ?? '';
+      const hasFieldErr = Boolean(msg);
+      macroErrorEls[key].textContent = msg;
+      macroErrorEls[key].hidden = !hasFieldErr;
+      macroInputEls[key].classList.toggle('is-invalid', hasFieldErr);
+      macroInputEls[key].setAttribute('aria-invalid', hasFieldErr ? 'true' : 'false');
+    }
+
+    const sumMsg = errors.sum ?? '';
+    sumErrorEl.textContent = sumMsg;
+    sumErrorEl.hidden = !sumMsg;
+
+    nextBtn.disabled = hasError;
+  }
+
+  const macroBoxes = MACRO_KEYS.map((key) => {
+    const valEl = el('strong', { className: 'stat-value' });
+    macroGramEls[key] = valEl;
+    return el(
+      'div',
+      { className: 'stat-item' },
+      el('span', { className: 'stat-label', text: T.macroLabels[key] }),
+      el('div', { className: 'stat-num' }, valEl, el('span', { className: 'stat-unit', text: T.gramUnit }))
+    );
+  });
+
+  const macroInputs = MACRO_KEYS.map((key) => {
+    const inputId = `macro-${key}`;
+    const errId = `macro-${key}-err`;
+    const [min, max] = config.macroPct.range[key];
+    const input = el('input', {
+      id: inputId,
+      name: key,
+      type: 'text',
+      inputmode: 'numeric',
+      autocomplete: 'off',
+      className: 'text-input pct-input',
+      value: fields[key],
+      'aria-describedby': errId,
+      on: {
+        input: (e) => {
+          fields[key] = e.target.value;
+          syncMacro(true);
+        },
+      },
+    });
+    const errNode = el('p', { id: errId, className: 'field-error', hidden: true });
+    macroInputEls[key] = input;
+    macroErrorEls[key] = errNode;
+
+    return el(
+      'div',
+      { className: 'macro-row' },
+      el(
+        'div',
+        { className: 'macro-row-main' },
+        el(
+          'div',
+          { className: 'macro-label-col' },
+          el('label', { className: 'field-label', for: inputId, text: T.macroLabels[key] }),
+          el('span', { className: 'hint-text', text: T.macroRange(min, max) })
+        ),
+        el(
+          'div',
+          { className: 'input-row compact' },
+          input,
+          el('span', { className: 'input-unit', text: '%' })
+        )
+      ),
+      errNode
+    );
+  });
+
+  const restoreBtn = el('button', {
+    type: 'button',
+    className: 'btn btn-ghost',
+    text: TEXT.common.restoreDefault,
+    on: {
+      click: () => {
+        const def = config.macroPct.default;
+        fields.protein = String(def.protein);
+        fields.fat = String(def.fat);
+        fields.carb = String(def.carb);
+        for (const key of MACRO_KEYS) {
+          macroInputEls[key].value = fields[key];
+        }
+        member.macroPct = { protein: def.protein, fat: def.fat, carb: def.carb };
+        ctx.save();
+        updateSummaryCard();
+        syncMacro(false);
+      },
+    },
+  });
+
+  clear(container);
+  container.append(
+    el(
+      'section',
+      { className: 'page-intro' },
+      el('h2', { className: 'page-title', text: T.title })
+    ),
+    el(
+      'section',
+      { className: 'card summary-card' },
+      el(
+        'div',
+        { className: 'hero-row' },
+        el('span', { className: 'hero-label', text: T.kcal }),
+        el(
+          'div',
+          { className: 'hero-metric' },
+          kcalValueEl,
+          el('span', { className: 'hero-unit', text: T.kcalUnit })
+        )
+      ),
+      el('div', { className: 'stats-grid' }, ...macroBoxes),
+      el('div', { className: 'meta-block' }, bmrEl, basisEl, floorEl)
+    ),
+    el(
+      'section',
+      { className: 'card' },
+      el(
+        'div',
+        { className: 'section-head' },
+        el('h3', { className: 'section-title', text: T.macroTitle }),
+        restoreBtn
+      ),
+      el('p', { className: 'section-hint', text: T.macroHint }),
+      el('div', { className: 'macro-list' }, ...macroInputs),
+      sumErrorEl
+    ),
+    el('div', { className: 'actions-bar split' }, backBtn, nextBtn)
+  );
+
+  updateSummaryCard();
+  syncMacro(false);
+}
+return { render };
+})();
+
+const __m14 = (() => {
+// 三餐比例页（#meals）：设置正餐与加餐百分比，支持实时合计校验与加删加餐。
+const { defaultMeals } = __m2;
+const { mealsView, addSnack, removeSnack } = __m12;
+const { TEXT } = __m4;
+const { el, clear } = __m8;
+
+const INTEGER_RE = /^\d+$/;
+
+/**
+ * 规整并解析三餐比例输入：全角数字和句点先转半角，非整数返回 NaN 交给 mealsView 报错。
+ */
+function parseMealPct(raw) {
+  const normalized = String(raw)
+    .trim()
+    .replace(/[\uFF10-\uFF19]/g, (ch) => String.fromCharCode(ch.charCodeAt(0) - 0xfee0))
+    .replace(/\uFF0E/g, '.');
+  return INTEGER_RE.test(normalized) ? Number(normalized) : Number.NaN;
+}
+
+/**
+ * 渲染三餐比例页。
+ * @param {HTMLElement} container
+ * @param {object} ctx
+ */
+function render(container, ctx) {
+  const { config } = ctx.data;
+  const member = ctx.member;
+  const M = TEXT.meals;
+
+  let drafts = member.meals.map((m) => ({ key: m.key, text: String(m.pct) }));
+  let rowRefs = [];
+
+  const listEl = el('div', { className: 'meals-list' });
+  const limitNoteEl = el('p', { className: 'info-note', hidden: true });
+  const snackHintEl = el('p', { className: 'hint-text', text: M.snackHint, hidden: true });
+
+  const sumTextEl = el('strong', { className: 'sticky-sum' });
+  const pageErrorEl = el('p', { className: 'field-error', hidden: true });
+
+  const backBtn = el('button', {
+    type: 'button',
+    className: 'btn btn-secondary',
+    text: TEXT.common.back,
+    on: { click: () => ctx.go('targets') },
+  });
+
+  const nextBtn = el('button', {
+    type: 'button',
+    className: 'btn btn-primary',
+    text: TEXT.common.next,
+    on: { click: () => ctx.go('plan') },
+  });
+
+  const restoreBtn = el('button', {
+    type: 'button',
+    className: 'btn btn-ghost',
+    text: TEXT.common.restoreDefault,
+    on: {
+      click: () => {
+        const defaults = defaultMeals(config);
+        drafts = defaults.map((m) => ({ key: m.key, text: String(m.pct) }));
+        member.meals = defaults;
+        ctx.save();
+        rebuildList();
+      },
+    },
+  });
+
+  function buildDraftMeals() {
+    return drafts.map((d) => ({
+      key: d.key,
+      pct: parseMealPct(d.text),
+    }));
+  }
+
+  function saveIfAllFinite(draftMeals) {
+    // 只在每一项都是有限数字时存档，避免把 NaN 写进去被 parseState 重置为默认三餐。
+    if (draftMeals.every((m) => Number.isFinite(m.pct))) {
+      member.meals = draftMeals.map((m) => ({ key: m.key, pct: m.pct }));
+      ctx.save();
+    }
+  }
+
+  function applyViewState(view) {
+    view.rows.forEach((row, i) => {
+      const ref = rowRefs[i];
+      if (!ref) {
+        return;
+      }
+      const msg = row.error ?? row.warning ?? '';
+      ref.msgEl.textContent = msg;
+      ref.msgEl.hidden = !msg;
+      ref.msgEl.className = row.error ? 'field-error' : 'field-warning';
+      ref.inputEl.classList.toggle('is-invalid', Boolean(row.error));
+      ref.inputEl.setAttribute('aria-invalid', row.error ? 'true' : 'false');
+
+      const validInt = Number.isInteger(row.pct);
+      ref.minusBtn.disabled = !validInt || row.pct <= row.hard[0];
+      ref.plusBtn.disabled = !validInt || row.pct >= row.hard[1];
+    });
+
+    sumTextEl.textContent = M.sum(view.sum);
+    pageErrorEl.textContent = view.error ?? '';
+    pageErrorEl.hidden = !view.error;
+    nextBtn.disabled = !view.canProceed;
+  }
+
+  function handleNumericChange() {
+    const draftMeals = buildDraftMeals();
+    saveIfAllFinite(draftMeals);
+    const view = mealsView(draftMeals, config);
+    applyViewState(view);
+  }
+
+  function handleAddSnack(afterIndex) {
+    const current = buildDraftMeals();
+    const updated = addSnack(current, afterIndex, config);
+    if (updated.length === current.length) {
+      return;
+    }
+
+    // 保留原有各行正在输入的字符串，新增的加餐行采用 addSnack 给出的默认下限。
+    const nextDrafts = [];
+    for (let i = 0; i < updated.length; i++) {
+      if (i === afterIndex + 1) {
+        nextDrafts.push({ key: updated[i].key, text: String(updated[i].pct) });
+      } else {
+        const oldIdx = i > afterIndex + 1 ? i - 1 : i;
+        nextDrafts.push({ key: updated[i].key, text: drafts[oldIdx].text });
+      }
+    }
+    drafts = nextDrafts;
+    saveIfAllFinite(updated);
+    rebuildList();
+  }
+
+  function handleRemoveSnack(index) {
+    const current = buildDraftMeals();
+    const updated = removeSnack(current, index);
+    if (updated.length === current.length) {
+      return;
+    }
+    drafts = drafts.filter((_, i) => i !== index);
+    saveIfAllFinite(updated);
+    rebuildList();
+  }
+
+  function createAddSnackButton(afterIndex, label) {
+    return el('button', {
+      type: 'button',
+      className: 'btn btn-dashed btn-add-snack',
+      text: label,
+      on: { click: () => handleAddSnack(afterIndex) },
+    });
+  }
+
+  function rebuildList() {
+    const draftMeals = buildDraftMeals();
+    const view = mealsView(draftMeals, config);
+    clear(listEl);
+    rowRefs = [];
+
+    if (view.canAddSnack) {
+      listEl.append(createAddSnackButton(-1, M.addSnackFirst));
+    }
+
+    view.rows.forEach((row, index) => {
+      const inputId = `meal-pct-${index}`;
+      const inputEl = el('input', {
+        id: inputId,
+        type: 'text',
+        inputmode: 'numeric',
+        autocomplete: 'off',
+        className: 'text-input meal-pct-input',
+        value: drafts[index].text,
+        'aria-label': row.label,
+        on: {
+          input: (e) => {
+            drafts[index].text = e.target.value;
+            handleNumericChange();
+          },
+        },
+      });
+
+      const minusBtn = el('button', {
+        type: 'button',
+        className: 'btn btn-step',
+        text: M.minus,
+        'aria-label': M.minusLabel(row.label),
+        on: {
+          click: () => {
+            const cur = parseMealPct(drafts[index].text);
+            if (!Number.isInteger(cur)) {
+              return;
+            }
+            const nextVal = cur - 1;
+            drafts[index].text = String(nextVal);
+            inputEl.value = drafts[index].text;
+            handleNumericChange();
+          },
+        },
+      });
+
+      const plusBtn = el('button', {
+        type: 'button',
+        className: 'btn btn-step',
+        text: M.plus,
+        'aria-label': M.plusLabel(row.label),
+        on: {
+          click: () => {
+            const cur = parseMealPct(drafts[index].text);
+            if (!Number.isInteger(cur)) {
+              return;
+            }
+            const nextVal = cur + 1;
+            drafts[index].text = String(nextVal);
+            inputEl.value = drafts[index].text;
+            handleNumericChange();
+          },
+        },
+      });
+
+      const msgEl = el('p', { className: 'field-error', hidden: true });
+      rowRefs.push({ inputEl, minusBtn, plusBtn, msgEl });
+
+      const removeBtn = row.removable
+        ? el('button', {
+            type: 'button',
+            className: 'btn btn-link-danger',
+            text: M.removeSnack,
+            'aria-label': M.removeSnackLabel(row.label),
+            on: { click: () => handleRemoveSnack(index) },
+          })
+        : null;
+
+      const rowCard = el(
+        'div',
+        { className: 'card meal-row-card' },
+        el(
+          'div',
+          { className: 'meal-row-head' },
+          el(
+            'div',
+            { className: 'meal-title-group' },
+            el('label', { className: 'meal-name', for: inputId, text: row.label }),
+            el('span', {
+              className: 'hint-text',
+              text: M.recommended(row.recommended[0], row.recommended[1]),
+            })
+          ),
+          removeBtn
+        ),
+        el(
+          'div',
+          { className: 'meal-stepper-row' },
+          minusBtn,
+          el(
+            'div',
+            { className: 'input-row compact' },
+            inputEl,
+            el('span', { className: 'input-unit', text: '%' })
+          ),
+          plusBtn
+        ),
+        msgEl
+      );
+
+      listEl.append(rowCard);
+      if (view.canAddSnack) {
+        listEl.append(createAddSnackButton(index, M.addSnack));
+      }
+    });
+
+    const hasSnack = view.rows.some((r) => r.key === 'snack');
+    snackHintEl.hidden = !hasSnack;
+    limitNoteEl.textContent = M.snackLimit(config.meals.maxSnacks);
+    limitNoteEl.hidden = view.canAddSnack;
+
+    applyViewState(view);
+  }
+
+  clear(container);
+  container.append(
+    el(
+      'section',
+      { className: 'page-intro' },
+      el(
+        'div',
+        { className: 'section-head' },
+        el('h2', { className: 'page-title', text: M.title }),
+        restoreBtn
+      ),
+      el('p', { className: 'page-desc', text: M.intro })
+    ),
+    listEl,
+    snackHintEl,
+    limitNoteEl,
+    el(
+      'div',
+      { className: 'sticky-footer' },
+      el('div', { className: 'sticky-summary' }, sumTextEl, pageErrorEl),
+      el('div', { className: 'actions-bar split' }, backBtn, nextBtn)
+    )
+  );
+
+  rebuildList();
+}
+return { render };
+})();
+
+const __m15 = (() => {
+// M4：带种子的随机数。规则见 docs/spec.md §6.1；任务单见 docs/tasks/M4-planner.md。
+// 纯函数：不读文件、不碰 DOM；不用系统自带随机函数。
+const { ValidationError } = __m0;
+
+/** 种子上限：0 到 2^32 − 1。 */
+const MAX_SEED = 0xffffffff;
+
+/**
+ * 校验随机种子是否为 [0, MAX_SEED] 范围内的整数。
+ * 为什么单独校验：确保跨端复现同一桌菜时，不会因非法种子静默溢出或退化。
+ */
+function validateSeed(seed) {
+  if (!Number.isInteger(seed) || seed < 0 || seed > MAX_SEED) {
+    throw new ValidationError('seed', `种子必须是 0 到 ${MAX_SEED} 的整数，当前为 ${seed}`);
+  }
+}
+
+/**
+ * mulberry32：返回一个函数，每次调用给出 [0, 1) 的数（spec §6.1）。
+ * @param {number} seed
+ * @returns {() => number}
+ */
+function createRng(seed) {
+  validateSeed(seed);
+  let a = seed >>> 0;
+  return () => {
+    a = (a + 0x6d2b79f5) >>> 0;
+    let t = a;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+/**
+ * 从一天的种子派生第 index 餐的种子（spec §6.1）。
+ * 为什么按餐次派生：重算或微调某一餐时，不会影响其他餐的随机序列。
+ * @param {number} seed
+ * @param {number} index
+ * @returns {number}
+ */
+function deriveSeed(seed, index) {
+  validateSeed(seed);
+  if (!Number.isInteger(index) || index < 0) {
+    throw new ValidationError('index', `餐次下标必须是非负整数，当前为 ${index}`);
+  }
+  return (seed + Math.imul(index + 1, 0x9e3779b9)) >>> 0;
+}
+return { MAX_SEED, validateSeed, createRng, deriveSeed };
+})();
+
+const __m16 = (() => {
+// M4：配餐算法与换一换。规则见 docs/spec.md §6；任务单见 docs/tasks/M4-planner.md。
+// 纯函数：config 由调用方传入，不读文件、不碰 DOM、不修改入参；随机数只用 rng.js。
+const { ValidationError } = __m0;
+const { indexFoods, dishBasisNutrition, portionFactor } = __m11;
+const { validateSeed, createRng, deriveSeed } = __m15;
+
+const MACRO_KEYS = Object.freeze(['kcal', 'protein', 'fat', 'carb']);
+const NUTRIENT_KEYS = Object.freeze(['kcal', 'protein', 'fat', 'carb', 'fiber']);
+// 用于消除二进制浮点数除法误差（如 1.0 / 0.1 等），避免少算最后一档份量。
+const STEP_EPS = 1e-9;
+// 容差判断的浮点容忍值：如脂肪 5.6 g 对 7 g 恰好 −20%，JS 算出 -0.20000000000000004，不能误判为超标。
+const TOLERANCE_EPS = 1e-9;
+
+/**
+ * 校验餐次下标是否合法。
+ */
+function validateMealIndex(mealIndex, length) {
+  if (!Number.isInteger(mealIndex) || mealIndex < 0 || mealIndex >= length) {
+    throw new ValidationError('mealIndex', `餐次下标越界：${mealIndex}`);
+  }
+}
+
+/**
+ * 份量档位（spec §6.2），从小到大。
+ * 为什么用 portionMin + k * step 而不用累加：避免小数步长多次相加产生浮点漂移。
+ * @param {object} dish
+ * @param {object} config
+ * @returns {number[]}
+ */
+function portionOptions(dish, config) {
+  if (!dish || typeof dish !== 'object') {
+    throw new ValidationError('dish', '菜品必须是对象');
+  }
+  let step;
+  if (dish.portionUnit === 'g') {
+    step = config.planner.stapleStepG;
+  } else if (dish.portionUnit === 'serving') {
+    step = config.planner.portionStep;
+  } else {
+    throw new ValidationError('portionUnit', `未知的份量单位：${dish.portionUnit}`);
+  }
+
+  const count = Math.floor((dish.portionMax - dish.portionMin) / step + STEP_EPS);
+  const options = [];
+  for (let k = 0; k <= count; k++) {
+    options.push(dish.portionMin + k * step);
+  }
+  return options;
+}
+
+/**
+ * 四项相对偏差（spec §6.2），带正负号。
+ * 目标为 0 时分母取 1，避免除以 0。
+ * @param {object} total
+ * @param {object} target
+ * @returns {{kcal: number, protein: number, fat: number, carb: number}}
+ */
+function deviations(total, target) {
+  return {
+    kcal: (total.kcal - target.kcal) / Math.max(target.kcal, 1),
+    protein: (total.protein - target.protein) / Math.max(target.protein, 1),
+    fat: (total.fat - target.fat) / Math.max(target.fat, 1),
+    carb: (total.carb - target.carb) / Math.max(target.carb, 1),
+  };
+}
+
+/**
+ * 评分（spec §6.2），越小越好。
+ * @param {object} total
+ * @param {object} target
+ * @param {object} config
+ * @returns {number}
+ */
+function scoreMeal(total, target, config) {
+  const dev = deviations(total, target);
+  const weights = config.planner.scoreWeights;
+  return (
+    weights.kcal * Math.abs(dev.kcal) +
+    weights.protein * Math.abs(dev.protein) +
+    weights.fat * Math.abs(dev.fat) +
+    weights.carb * Math.abs(dev.carb)
+  );
+}
+
+/**
+ * 是否达标（spec §6.2）：返回超标项数组，按 kcal、protein、fat、carb 顺序；空数组即达标。
+ * 为什么加 TOLERANCE_EPS：偏差恰好等于容差上限时，二进制浮点误差会让绝对值略大于阈值，避免误判超标。
+ * 为什么只在 config.planner.macroToleranceMeals 里的餐次判断三项营养素：加餐只有一两样，
+ * 营养素比例天然对不上全天，只看热量；具体餐次列表从 config 读取，不在代码里写死。
+ * @param {object} deviation
+ * @param {string} mealKey
+ * @param {object} config
+ * @returns {string[]}
+ */
+function checkTolerance(deviation, mealKey, config) {
+  const tol = config.planner.tolerance;
+  const out = [];
+  if (Math.abs(deviation.kcal) > tol.kcal + TOLERANCE_EPS) {
+    out.push('kcal');
+  }
+  const macroMeals = config.planner.macroToleranceMeals;
+  if (Array.isArray(macroMeals) && macroMeals.includes(mealKey)) {
+    for (const mk of MACRO_KEYS) {
+      if (mk !== 'kcal' && Math.abs(deviation[mk]) > tol.macro + TOLERANCE_EPS) {
+        out.push(mk);
+      }
+    }
+  }
+  return out;
+}
+
+/**
+ * 校验配餐请求的基础字段（不包括 seed，因为换一换接口单独传 seed）。
+ */
+function validateRequestBase(request) {
+  if (!request || typeof request !== 'object' || Array.isArray(request)) {
+    throw new ValidationError('request', '配餐请求必须是对象');
+  }
+  if (!Array.isArray(request.mealTargets)) {
+    throw new ValidationError('mealTargets', '餐次目标列表必须是数组');
+  }
+  if (!Array.isArray(request.dishes)) {
+    throw new ValidationError('dishes', '菜品列表必须是数组');
+  }
+
+  const foodIndex = indexFoods(request.foods);
+  const dishMap = new Map();
+  for (const dish of request.dishes) {
+    if (dish && typeof dish === 'object' && typeof dish.id === 'string') {
+      dishMap.set(dish.id, dish);
+    }
+  }
+
+  const rawDislikes = request.dislikes === undefined ? [] : request.dislikes;
+  if (!Array.isArray(rawDislikes)) {
+    throw new ValidationError('dislikes', '不想吃列表必须是数组');
+  }
+  const dislikeSet = new Set();
+  for (let i = 0; i < rawDislikes.length; i++) {
+    const id = rawDislikes[i];
+    if (!dishMap.has(id)) {
+      throw new ValidationError(`dislikes[${i}]`, `不想吃的菜品不存在：${id}`);
+    }
+    dislikeSet.add(id);
+  }
+
+  const rawLikes = request.likes === undefined ? [] : request.likes;
+  if (!Array.isArray(rawLikes)) {
+    throw new ValidationError('likes', '想吃列表必须是数组');
+  }
+  const seenLikeIds = new Set();
+  const likes = [];
+  for (let i = 0; i < rawLikes.length; i++) {
+    const like = rawLikes[i];
+    if (!like || typeof like !== 'object' || Array.isArray(like)) {
+      throw new ValidationError(`likes[${i}]`, '想吃条目必须是对象');
+    }
+    if (!dishMap.has(like.dishId)) {
+      throw new ValidationError(`likes[${i}].dishId`, `想吃的菜品不存在：${like.dishId}`);
+    }
+    if (dislikeSet.has(like.dishId)) {
+      throw new ValidationError(`likes[${i}].dishId`, `想吃的菜品不能同时在不想吃列表里：${like.dishId}`);
+    }
+    if (seenLikeIds.has(like.dishId)) {
+      throw new ValidationError(`likes[${i}].dishId`, `想吃的菜品重复：${like.dishId}`);
+    }
+    if (!Number.isInteger(like.mealIndex) || like.mealIndex < 0 || like.mealIndex >= request.mealTargets.length) {
+      throw new ValidationError(`likes[${i}].mealIndex`, `想吃的餐次下标越界：${like.mealIndex}`);
+    }
+    seenLikeIds.add(like.dishId);
+    likes.push({ dishId: like.dishId, mealIndex: like.mealIndex });
+  }
+
+  return { foodIndex, dishMap, dislikeSet, likes };
+}
+
+/**
+ * 创建菜品营养预计算缓存读取器。
+ * 为什么预先算出各档位营养：网格搜索时会尝试大量份量组合，提前把乘法算好，搜索内层只做加法。
+ */
+function createDishCache(foodIndex, config) {
+  const cache = new Map();
+  return (dish) => {
+    let entry = cache.get(dish.id);
+    if (entry) {
+      return entry;
+    }
+    const basis = dishBasisNutrition(dish, foodIndex, config);
+    const portions = portionOptions(dish, config);
+    const len = portions.length;
+    const kcal = new Array(len);
+    const protein = new Array(len);
+    const fat = new Array(len);
+    const carb = new Array(len);
+    const fiber = new Array(len);
+    for (let i = 0; i < len; i++) {
+      const factor = portionFactor(dish, portions[i]);
+      kcal[i] = basis.kcal * factor;
+      protein[i] = basis.protein * factor;
+      fat[i] = basis.fat * factor;
+      carb[i] = basis.carb * factor;
+      fiber[i] = basis.fiber * factor;
+    }
+    entry = { dish, portions, kcal, protein, fat, carb, fiber };
+    cache.set(dish.id, entry);
+    return entry;
+  };
+}
+
+/**
+ * 深拷贝单个 MealPlan，确保修改或返回新 DayPlan 时不共享可变引用、不触碰冻结入参。
+ */
+function cloneMeal(meal) {
+  return {
+    key: meal.key,
+    index: meal.index,
+    seed: meal.seed,
+    target: {
+      kcal: meal.target.kcal,
+      protein: meal.target.protein,
+      fat: meal.target.fat,
+      carb: meal.target.carb,
+    },
+    items: meal.items.map((it) => ({
+      dishId: it.dishId,
+      name: it.name,
+      category: it.category,
+      portion: it.portion,
+      portionUnit: it.portionUnit,
+      nutrition: {
+        kcal: it.nutrition.kcal,
+        protein: it.nutrition.protein,
+        fat: it.nutrition.fat,
+        carb: it.nutrition.carb,
+        fiber: it.nutrition.fiber,
+      },
+    })),
+    total: {
+      kcal: meal.total.kcal,
+      protein: meal.total.protein,
+      fat: meal.total.fat,
+      carb: meal.total.carb,
+      fiber: meal.total.fiber,
+    },
+    deviation: {
+      kcal: meal.deviation.kcal,
+      protein: meal.deviation.protein,
+      fat: meal.deviation.fat,
+      carb: meal.deviation.carb,
+    },
+    score: meal.score,
+    withinTolerance: meal.withinTolerance,
+    outOfTolerance: meal.outOfTolerance.slice(),
+    fixedDishIds: meal.fixedDishIds.slice(),
+    unfilledSlots: meal.unfilledSlots.slice(),
+    noAlternative: meal.noAlternative,
+  };
+}
+
+/**
+ * 两级比较候选方案是否优于当前最佳（spec §6.3 第 4、5 步与 §6.5）：
+ * 1. 超标项数越少越好；
+ * 2. 超标项数相同时，评分越低越好；
+ * 3. 两者都相同时返回 false，保留先遇到的方案。
+ * 为什么不用“评分 + 1000 × 超标项数”加权：避免以后评分变大时两级顺序错乱。
+ */
+function isBetterResult(outCount, score, bestOutCount, bestScore) {
+  return outCount < bestOutCount || (outCount === bestOutCount && score < bestScore);
+}
+
+/**
+ * 对给定菜品组合做全份量档位网格搜索，返回最优份量下标数组（spec §6.3 第 4 步）。
+ * 比较顺序：先比超标项数（少的好），一样多再比评分（低的好），还一样保留先遇到的。
+ */
+function searchBestPortions(comboDishes, getDishEntry, target, mealKey, config) {
+  const n = comboDishes.length;
+  if (n === 0) {
+    const zero = { kcal: 0, protein: 0, fat: 0, carb: 0 };
+    return {
+      outCount: checkTolerance(deviations(zero, target), mealKey, config).length,
+      score: scoreMeal(zero, target, config),
+      portionIndices: [],
+    };
+  }
+
+  const entries = comboDishes.map(getDishEntry);
+  const tKcal = target.kcal;
+  const tPro = target.protein;
+  const tFat = target.fat;
+  const tCarb = target.carb;
+  const dKcal = Math.max(tKcal, 1);
+  const dPro = Math.max(tPro, 1);
+  const dFat = Math.max(tFat, 1);
+  const dCarb = Math.max(tCarb, 1);
+  const weights = config.planner.scoreWeights;
+  const wKcal = weights.kcal;
+  const wPro = weights.protein;
+  const wFat = weights.fat;
+  const wCarb = weights.carb;
+
+  // 提前算好容差阈值与是否校验营养素，避免搜索最内层重复查 config 或新建对象/数组。
+  const tol = config.planner.tolerance;
+  const tolKcalLimit = tol.kcal + TOLERANCE_EPS;
+  const tolMacroLimit = tol.macro + TOLERANCE_EPS;
+  const macroMeals = config.planner.macroToleranceMeals;
+  const checkMacros = Array.isArray(macroMeals) && macroMeals.includes(mealKey);
+
+  let bestOutCount = Infinity;
+  let bestScore = Infinity;
+  const bestIndices = new Array(n).fill(0);
+  const currentIndices = new Array(n).fill(0);
+
+  function dfs(idx, sKcal, sPro, sFat, sCarb) {
+    if (idx === n) {
+      const absDevKcal = Math.abs((sKcal - tKcal) / dKcal);
+      const absDevPro = Math.abs((sPro - tPro) / dPro);
+      const absDevFat = Math.abs((sFat - tFat) / dFat);
+      const absDevCarb = Math.abs((sCarb - tCarb) / dCarb);
+
+      let outCount = absDevKcal > tolKcalLimit ? 1 : 0;
+      if (checkMacros) {
+        if (absDevPro > tolMacroLimit) outCount++;
+        if (absDevFat > tolMacroLimit) outCount++;
+        if (absDevCarb > tolMacroLimit) outCount++;
+      }
+
+      // 超标项数已比当前最佳多，直接剪枝，省去评分计算。
+      if (outCount > bestOutCount) {
+        return;
+      }
+
+      const score =
+        wKcal * absDevKcal +
+        wPro * absDevPro +
+        wFat * absDevFat +
+        wCarb * absDevCarb;
+      if (isBetterResult(outCount, score, bestOutCount, bestScore)) {
+        bestOutCount = outCount;
+        bestScore = score;
+        for (let i = 0; i < n; i++) {
+          bestIndices[i] = currentIndices[i];
+        }
+      }
+      return;
+    }
+
+    const entry = entries[idx];
+    const len = entry.portions.length;
+    const kArr = entry.kcal;
+    const pArr = entry.protein;
+    const fArr = entry.fat;
+    const cArr = entry.carb;
+    for (let j = 0; j < len; j++) {
+      currentIndices[idx] = j;
+      dfs(idx + 1, sKcal + kArr[j], sPro + pArr[j], sFat + fArr[j], sCarb + cArr[j]);
+    }
+  }
+
+  dfs(0, 0, 0, 0, 0);
+  return { outCount: bestOutCount, score: bestScore, portionIndices: bestIndices };
+}
+
+/**
+ * 根据选定的菜品与份量下标组装标准 MealPlan 结构（spec §6.6）。
+ */
+function buildMealPlan({
+  key,
+  index,
+  seed,
+  target,
+  comboDishes,
+  portionIndices,
+  getDishEntry,
+  fixedDishIds,
+  unfilledSlots,
+  noAlternative,
+  config,
+}) {
+  const mealTarget = {
+    kcal: target.kcal,
+    protein: target.protein,
+    fat: target.fat,
+    carb: target.carb,
+  };
+  const total = { kcal: 0, protein: 0, fat: 0, carb: 0, fiber: 0 };
+  const items = new Array(comboDishes.length);
+
+  for (let i = 0; i < comboDishes.length; i++) {
+    const entry = getDishEntry(comboDishes[i]);
+    const pIdx = portionIndices[i];
+    const nutrition = {
+      kcal: entry.kcal[pIdx],
+      protein: entry.protein[pIdx],
+      fat: entry.fat[pIdx],
+      carb: entry.carb[pIdx],
+      fiber: entry.fiber[pIdx],
+    };
+    for (const nk of NUTRIENT_KEYS) {
+      total[nk] += nutrition[nk];
+    }
+    items[i] = {
+      dishId: entry.dish.id,
+      name: entry.dish.name,
+      category: entry.dish.category,
+      portion: entry.portions[pIdx],
+      portionUnit: entry.dish.portionUnit,
+      nutrition,
+    };
+  }
+
+  const deviation = deviations(total, mealTarget);
+  const score = scoreMeal(total, mealTarget, config);
+  const outOfTolerance = checkTolerance(deviation, key, config);
+
+  return {
+    key,
+    index,
+    seed,
+    target: mealTarget,
+    items,
+    total,
+    deviation,
+    score,
+    withinTolerance: outOfTolerance.length === 0,
+    outOfTolerance,
+    fixedDishIds: fixedDishIds.slice(),
+    unfilledSlots: unfilledSlots.slice(),
+    noAlternative,
+  };
+}
+
+/**
+ * 格式化槽位类别名：单一类别直接返回字符串，多类别用 | 连接（spec §6.3）。
+ */
+function formatSlotLabel(category) {
+  return Array.isArray(category) ? category.join('|') : category;
+}
+
+/**
+ * 判断菜品是否属于某槽位的类别要求。
+ */
+function matchesSlotCategory(dish, slotCategory) {
+  return Array.isArray(slotCategory)
+    ? slotCategory.includes(dish.category)
+    : dish.category === slotCategory;
+}
+
+/**
+ * 为单餐生成方案（spec §6.3）：在好组合里随机挑，无好组合时退回最优方案。
+ * 找不到任何可用组合时返回 null（仅在换一换排除原组合时可能发生）。
+ */
+function planSingleMeal({
+  mealTarget,
+  mealIndex,
+  daySeed,
+  dishes,
+  dishMap,
+  getDishEntry,
+  mealLikes,
+  dislikeSet,
+  excludedDishIds,
+  excludeComboKey,
+  config,
+}) {
+  const mealSeed = deriveSeed(daySeed, mealIndex);
+  const rng = createRng(mealSeed);
+  const template = config.planner.templates[mealTarget.key];
+  if (!Array.isArray(template)) {
+    throw new ValidationError(`mealTargets[${mealIndex}].key`, `未知的餐次模板：${mealTarget.key}`);
+  }
+
+  // 把本餐“想吃”菜按 likes 顺序放入第一个类别匹配且未满的槽位；放不进的放到最后作为额外菜。
+  const prefilledBySlot = template.map(() => []);
+  const extraDishes = [];
+  const fixedDishIds = mealLikes.map((l) => l.dishId);
+
+  for (const like of mealLikes) {
+    const dish = dishMap.get(like.dishId);
+    let placed = false;
+    for (let s = 0; s < template.length; s++) {
+      if (matchesSlotCategory(dish, template[s].category) && prefilledBySlot[s].length < template[s].max) {
+        prefilledBySlot[s].push(dish);
+        placed = true;
+        break;
+      }
+    }
+    if (!placed) {
+      extraDishes.push(dish);
+    }
+  }
+
+  // 为每个槽位预筛选基础候选池，保持 dishes 数组原顺序以保证同种子结果可复现。
+  const basePools = template.map((slot) =>
+    dishes.filter(
+      (d) =>
+        matchesSlotCategory(d, slot.category) &&
+        Array.isArray(d.meals) &&
+        d.meals.includes(mealTarget.key) &&
+        !dislikeSet.has(d.id) &&
+        !excludedDishIds.has(d.id)
+    )
+  );
+
+  const candidatesPerMeal = config.planner.candidatesPerMeal;
+  const seenCombos = new Set();
+  const candidates = [];
+  const mealKcalDenom = Math.max(mealTarget.kcal, 1);
+
+  for (let c = 0; c < candidatesPerMeal; c++) {
+    const chosenIds = new Set(fixedDishIds);
+    const comboDishes = [];
+    const unfilledSlots = [];
+
+    for (let s = 0; s < template.length; s++) {
+      const slot = template[s];
+      const slotDishes = prefilledBySlot[s].slice();
+      const lo = Math.max(slot.min, slotDishes.length);
+      const hi = slot.max;
+      const k = lo >= hi ? lo : lo + Math.floor(rng() * (hi - lo + 1));
+
+      if (slotDishes.length < k) {
+        const pool = basePools[s].filter((d) => !chosenIds.has(d.id));
+        while (slotDishes.length < k && pool.length > 0) {
+          const pickIdx = Math.floor(rng() * pool.length);
+          const picked = pool.splice(pickIdx, 1)[0];
+          slotDishes.push(picked);
+          chosenIds.add(picked.id);
+        }
+      }
+
+      if (slot.min >= 1 && slotDishes.length === 0) {
+        unfilledSlots.push(formatSlotLabel(slot.category));
+      }
+
+      for (const d of slotDishes) {
+        comboDishes.push(d);
+      }
+    }
+
+    for (const d of extraDishes) {
+      comboDishes.push(d);
+    }
+
+    const comboKey = comboDishes.map((d) => d.id).sort().join(',');
+    if (seenCombos.has(comboKey) || comboKey === excludeComboKey) {
+      continue;
+    }
+    seenCombos.add(comboKey);
+
+    const searchRes = searchBestPortions(comboDishes, getDishEntry, mealTarget, mealTarget.key, config);
+    // 按菜品顺序从 0 累加热量，确保热量偏差与 buildMealPlan 算出的 deviation.kcal 逐位一致。
+    let totalKcal = 0;
+    for (let i = 0; i < comboDishes.length; i++) {
+      totalKcal += getDishEntry(comboDishes[i]).kcal[searchRes.portionIndices[i]];
+    }
+    const kcalDev = (totalKcal - mealTarget.kcal) / mealKcalDenom;
+
+    candidates.push({
+      comboDishes,
+      portionIndices: searchRes.portionIndices,
+      outCount: searchRes.outCount,
+      score: searchRes.score,
+      kcalDev,
+      unfilledSlots,
+    });
+  }
+
+  if (candidates.length === 0) {
+    return null;
+  }
+
+  // 为什么在好组合里随机挑：总挑评分最好的一组会让“换一换”反复出现同几道菜；
+  // 达标且热量偏差在 pickKcalTolerance 以内都属于好组合，随机挑能保证花样且不失准确度。
+  const pickKcalLimit = config.planner.pickKcalTolerance + TOLERANCE_EPS;
+  const goodCandidates = candidates.filter(
+    (cand) => cand.outCount === 0 && Math.abs(cand.kcalDev) <= pickKcalLimit
+  );
+
+  let chosen;
+  if (goodCandidates.length > 0) {
+    // 候选全部生成完后再向这一餐的 rng 取一个数，不打乱候选生成时的随机数顺序，保证同种子可复现。
+    const r = rng();
+    chosen = goodCandidates[Math.floor(r * goodCandidates.length)];
+  } else {
+    // 一个好组合都没有时，沿用“超标项数最少 → 评分最低 → 先遇到优先”的规则。
+    chosen = candidates[0];
+    for (let i = 1; i < candidates.length; i++) {
+      const cand = candidates[i];
+      if (isBetterResult(cand.outCount, cand.score, chosen.outCount, chosen.score)) {
+        chosen = cand;
+      }
+    }
+  }
+
+  return buildMealPlan({
+    key: mealTarget.key,
+    index: mealIndex,
+    seed: mealSeed,
+    target: mealTarget,
+    comboDishes: chosen.comboDishes,
+    portionIndices: chosen.portionIndices,
+    getDishEntry,
+    fixedDishIds,
+    unfilledSlots: chosen.unfilledSlots,
+    noAlternative: false,
+    config,
+  });
+}
+
+/**
+ * 配一整天（spec §6.3、§6.4），返回 DayPlan（spec §6.6）。
+ * @param {object} request
+ * @param {object} config
+ */
+function planDay(request, config) {
+  const { foodIndex, dishMap, dislikeSet, likes } = validateRequestBase(request);
+  validateSeed(request.seed);
+
+  const getDishEntry = createDishCache(foodIndex, config);
+  const usedIds = new Set();
+  const meals = new Array(request.mealTargets.length);
+
+  for (let i = 0; i < request.mealTargets.length; i++) {
+    const mealLikes = [];
+    const excludedDishIds = new Set(usedIds);
+    // 所有其他餐的“想吃”菜提前预留，避免前面的餐次抢占导致后面的餐次无法满足。
+    for (const like of likes) {
+      if (like.mealIndex === i) {
+        mealLikes.push(like);
+      } else {
+        excludedDishIds.add(like.dishId);
+      }
+    }
+
+    const meal = planSingleMeal({
+      mealTarget: request.mealTargets[i],
+      mealIndex: i,
+      daySeed: request.seed,
+      dishes: request.dishes,
+      dishMap,
+      getDishEntry,
+      mealLikes,
+      dislikeSet,
+      excludedDishIds,
+      excludeComboKey: null,
+      config,
+    });
+
+    meals[i] = meal;
+    for (const item of meal.items) {
+      usedIds.add(item.dishId);
+    }
+  }
+
+  return {
+    seed: request.seed,
+    meals,
+  };
+}
+
+/**
+ * 校验 dayPlan 中所有餐次的每道菜是否都存在于当前菜谱中（spec §6.7）。
+ * 为什么检查全部餐次：换一换时需用其他餐次的菜品排重，若任意餐次引用了已不存在的菜品都应报错。
+ */
+function validateDayPlanDishes(dayPlan, dishMap) {
+  for (let i = 0; i < dayPlan.meals.length; i++) {
+    const meal = dayPlan.meals[i];
+    if (!meal || typeof meal !== 'object' || !Array.isArray(meal.items)) {
+      throw new ValidationError('dayPlan', `配餐结果第 ${i + 1} 餐格式不合法`);
+    }
+    for (const item of meal.items) {
+      if (!item || typeof item !== 'object' || !dishMap.has(item.dishId)) {
+        throw new ValidationError('dayPlan', `配餐结果中的菜品不存在：${item && item.dishId}`);
+      }
+    }
+  }
+}
+
+/**
+ * 整餐换一换（spec §6.5），返回新的 DayPlan；不修改传入的 dayPlan。
+ * @param {object} dayPlan
+ * @param {number} mealIndex
+ * @param {number} seed
+ * @param {object} request
+ * @param {object} config
+ */
+function rerollMeal(dayPlan, mealIndex, seed, request, config) {
+  if (!dayPlan || typeof dayPlan !== 'object' || !Array.isArray(dayPlan.meals)) {
+    throw new ValidationError('dayPlan', '配餐结果格式不合法');
+  }
+  const { foodIndex, dishMap, dislikeSet, likes } = validateRequestBase(request);
+  validateMealIndex(mealIndex, Math.min(dayPlan.meals.length, request.mealTargets.length));
+  validateSeed(seed);
+  validateDayPlanDishes(dayPlan, dishMap);
+
+  const getDishEntry = createDishCache(foodIndex, config);
+  const excludedDishIds = new Set();
+  for (let i = 0; i < dayPlan.meals.length; i++) {
+    if (i === mealIndex) {
+      continue;
+    }
+    for (const item of dayPlan.meals[i].items) {
+      excludedDishIds.add(item.dishId);
+    }
+  }
+
+  const mealLikes = [];
+  for (const like of likes) {
+    if (like.mealIndex === mealIndex) {
+      mealLikes.push(like);
+    } else {
+      excludedDishIds.add(like.dishId);
+    }
+  }
+
+  const origMeal = dayPlan.meals[mealIndex];
+  const excludeComboKey = origMeal.items.map((it) => it.dishId).sort().join(',');
+
+  const replaced = planSingleMeal({
+    mealTarget: request.mealTargets[mealIndex],
+    mealIndex,
+    daySeed: seed,
+    dishes: request.dishes,
+    dishMap,
+    getDishEntry,
+    mealLikes,
+    dislikeSet,
+    excludedDishIds,
+    excludeComboKey,
+    config,
+  });
+
+  const meals = dayPlan.meals.map((m, i) => {
+    if (i !== mealIndex) {
+      return cloneMeal(m);
+    }
+    if (!replaced) {
+      const kept = cloneMeal(origMeal);
+      kept.noAlternative = true;
+      return kept;
+    }
+    return replaced;
+  });
+
+  return {
+    seed: dayPlan.seed,
+    meals,
+  };
+}
+
+/**
+ * 单道菜换一换（spec §6.5），返回新的 DayPlan；不修改传入的 dayPlan。
+ * @param {object} dayPlan
+ * @param {number} mealIndex
+ * @param {string} dishId
+ * @param {number} seed
+ * @param {object} request
+ * @param {object} config
+ */
+function swapDish(dayPlan, mealIndex, dishId, seed, request, config) {
+  if (!dayPlan || typeof dayPlan !== 'object' || !Array.isArray(dayPlan.meals)) {
+    throw new ValidationError('dayPlan', '配餐结果格式不合法');
+  }
+  const { foodIndex, dishMap, dislikeSet, likes } = validateRequestBase(request);
+  validateMealIndex(mealIndex, Math.min(dayPlan.meals.length, request.mealTargets.length));
+  validateSeed(seed);
+  validateDayPlanDishes(dayPlan, dishMap);
+
+  const origMeal = dayPlan.meals[mealIndex];
+  const pos = origMeal.items.findIndex((it) => it.dishId === dishId);
+  if (pos === -1) {
+    throw new ValidationError('dishId', `菜品 ${dishId} 不在当前餐次中`);
+  }
+
+  const isLikedInMeal =
+    likes.some((l) => l.mealIndex === mealIndex && l.dishId === dishId) ||
+    (Array.isArray(origMeal.fixedDishIds) && origMeal.fixedDishIds.includes(dishId));
+  if (isLikedInMeal) {
+    throw new ValidationError('dishId', `想吃的菜品不能被替换：${dishId}`);
+  }
+
+  const usedAllDay = new Set();
+  for (const m of dayPlan.meals) {
+    for (const item of m.items) {
+      usedAllDay.add(item.dishId);
+    }
+  }
+  for (const like of likes) {
+    usedAllDay.add(like.dishId);
+  }
+
+  const targetCategory = origMeal.items[pos].category;
+  const pool = request.dishes.filter(
+    (d) =>
+      d.category === targetCategory &&
+      Array.isArray(d.meals) &&
+      d.meals.includes(origMeal.key) &&
+      !dislikeSet.has(d.id) &&
+      !usedAllDay.has(d.id)
+  );
+
+  const meals = dayPlan.meals.map((m, i) => {
+    if (i !== mealIndex) {
+      return cloneMeal(m);
+    }
+    if (pool.length === 0) {
+      const kept = cloneMeal(origMeal);
+      kept.noAlternative = true;
+      return kept;
+    }
+
+    const rng = createRng(seed);
+    const newDish = pool[Math.floor(rng() * pool.length)];
+    const comboDishes = origMeal.items.map((it, idx) => (idx === pos ? newDish : dishMap.get(it.dishId)));
+    const getDishEntry = createDishCache(foodIndex, config);
+    const searchRes = searchBestPortions(comboDishes, getDishEntry, origMeal.target, origMeal.key, config);
+
+    return buildMealPlan({
+      key: origMeal.key,
+      index: origMeal.index,
+      seed: origMeal.seed,
+      target: origMeal.target,
+      comboDishes,
+      portionIndices: searchRes.portionIndices,
+      getDishEntry,
+      fixedDishIds: origMeal.fixedDishIds,
+      unfilledSlots: origMeal.unfilledSlots,
+      noAlternative: false,
+      config,
+    });
+  });
+
+  return {
+    seed: dayPlan.seed,
+    meals,
+  };
+}
+return { portionOptions, deviations, scoreMeal, checkTolerance, planDay, rerollMeal, swapDish };
+})();
+
+const __m17 = (() => {
+// M6a：菜单存档与配餐页的各种操作。规则见 docs/spec.md §9.2–9.4；任务单见 docs/tasks/M6a-plan-actions.md。
+// 纯函数：不碰 DOM、不读写 localStorage、不修改入参。配餐一律调用 core 的 planDay / rerollMeal / swapDish。
+const { ValidationError } = __m0;
+const { indexFoods, dishNutrition } = __m11;
+const { planDay, rerollMeal, swapDish, portionOptions, deviations, scoreMeal, checkTolerance } = __m16;
+const { buildPlanRequest } = __m3;
+
+const PORTION_EPS = 1e-9;
+const NUTRIENT_KEYS = ['kcal', 'protein', 'fat', 'carb', 'fiber'];
+
+/**
+ * 深拷贝 member（含 macroPct、meals、likes、dislikes），保证不修改冻结入参。
+ */
+function cloneMember(member, patch = {}) {
+  return {
+    ...member,
+    macroPct: member.macroPct
+      ? {
+          protein: member.macroPct.protein,
+          fat: member.macroPct.fat,
+          carb: member.macroPct.carb,
+        }
+      : member.macroPct,
+    meals: Array.isArray(member.meals)
+      ? member.meals.map((m) => ({ key: m.key, pct: m.pct }))
+      : member.meals,
+    likes: Array.isArray(member.likes)
+      ? member.likes.map((l) => ({ dishId: l.dishId, mealIndex: l.mealIndex }))
+      : [],
+    dislikes: Array.isArray(member.dislikes) ? [...member.dislikes] : [],
+    ...patch,
+  };
+}
+
+/**
+ * 深拷贝存档里的 plan 对象（可能是 null、{seed} 或完整快照）。
+ */
+function clonePlanSnapshot(plan) {
+  if (!plan || typeof plan !== 'object') {
+    return null;
+  }
+  if (!Array.isArray(plan.meals)) {
+    return { seed: plan.seed };
+  }
+  return {
+    seed: plan.seed,
+    basis: plan.basis,
+    meals: plan.meals.map((m) => ({
+      key: m.key,
+      seed: m.seed,
+      items: m.items.map((it) => ({ dishId: it.dishId, portion: it.portion })),
+      unfilledSlots: [...m.unfilledSlots],
+    })),
+  };
+}
+
+/**
+ * 构造新的 state，保持 members[0] 之外的其他元素不丢失且不修改原 state。
+ */
+function withState(state, member, plan) {
+  return {
+    version: 1,
+    members: [member, ...state.members.slice(1)],
+    plan,
+  };
+}
+
+/**
+ * 校验餐次下标是否在当前菜单范围内。
+ */
+function validateMealIndex(mealIndex, length) {
+  if (!Number.isInteger(mealIndex) || mealIndex < 0 || mealIndex >= length) {
+    throw new ValidationError('mealIndex', `餐次下标越界：${mealIndex}`);
+  }
+}
+
+/**
+ * 还原当前存档里的菜单，供各操作函数复用；还原失败时让错误原样抛出。
+ */
+function restoreCurrent(state, data, config) {
+  if (!state?.plan || typeof state.plan !== 'object') {
+    throw new ValidationError('plan', '当前没有可还原的菜单快照');
+  }
+  const member = state.members[0];
+  const req = buildPlanRequest(member, state.plan.seed, data, config);
+  const dayPlan = restoreDayPlan(state.plan, req, config);
+  return { member, req, dayPlan };
+}
+
+/** 菜单是按什么设置配的（§9.2）。 */
+function planBasis(member) {
+  return JSON.stringify([
+    member.sex,
+    member.age,
+    member.heightCm,
+    member.weightKg,
+    member.activity,
+    member.goal,
+    member.macroPct.protein,
+    member.macroPct.fat,
+    member.macroPct.carb,
+    member.meals.map((m) => [m.key, m.pct]),
+  ]);
+}
+
+/** 把 DayPlan 变成存档里的快照（§9.2）。 */
+function snapshotPlan(dayPlan, basis) {
+  return {
+    seed: dayPlan.seed,
+    basis,
+    meals: dayPlan.meals.map((m) => ({
+      key: m.key,
+      seed: m.seed,
+      items: m.items.map((it) => ({
+        dishId: it.dishId,
+        portion: it.portion,
+      })),
+      unfilledSlots: [...m.unfilledSlots],
+    })),
+  };
+}
+
+/** 把快照还原成 DayPlan；对不上时抛 field 为 plan 的 ValidationError（§9.2）。 */
+function restoreDayPlan(plan, request, config) {
+  // 1. 检查 meals 结构、长度、每餐 key 与 items 是否为数组。
+  if (
+    !plan ||
+    typeof plan !== 'object' ||
+    !Array.isArray(plan.meals) ||
+    plan.meals.length !== request.mealTargets.length
+  ) {
+    throw new ValidationError('plan', '菜单快照的餐次数量与当前设置不一致');
+  }
+
+  for (let i = 0; i < plan.meals.length; i++) {
+    const m = plan.meals[i];
+    if (
+      !m ||
+      typeof m !== 'object' ||
+      m.key !== request.mealTargets[i].key ||
+      !Array.isArray(m.items)
+    ) {
+      throw new ValidationError('plan', `菜单快照第 ${i + 1} 餐与当前餐次设置不一致`);
+    }
+  }
+
+  const dishMap = new Map();
+  for (const d of request.dishes) {
+    dishMap.set(d.id, d);
+  }
+
+  // 2 & 3. 逐餐解析菜品与份量档位（容忍 1e-9），并检查同一天是否重复出现同一道菜。
+  const seenDayDishes = new Set();
+  const mealDishSets = plan.meals.map(() => new Set());
+  const resolvedMeals = [];
+
+  for (let i = 0; i < plan.meals.length; i++) {
+    const snapMeal = plan.meals[i];
+    const resolvedItems = [];
+
+    for (const it of snapMeal.items) {
+      if (!it || typeof it !== 'object') {
+        throw new ValidationError('plan', '菜单快照里的菜品条目格式不合法');
+      }
+      const dish = dishMap.get(it.dishId);
+      if (!dish) {
+        throw new ValidationError('plan', `菜单快照里的菜品不存在：${it.dishId}`);
+      }
+      if (typeof it.portion !== 'number' || !Number.isFinite(it.portion)) {
+        throw new ValidationError('plan', `菜品 ${it.dishId} 的份量不合法`);
+      }
+
+      const options = portionOptions(dish, config);
+      const matchedPortion = options.find((opt) => Math.abs(it.portion - opt) <= PORTION_EPS);
+      if (matchedPortion === undefined) {
+        throw new ValidationError('plan', `菜品 ${it.dishId} 的份量 ${it.portion} 不在合法档位内`);
+      }
+
+      if (seenDayDishes.has(dish.id)) {
+        throw new ValidationError('plan', `同一道菜在一天里出现了两次：${dish.id}`);
+      }
+      seenDayDishes.add(dish.id);
+      mealDishSets[i].add(dish.id);
+      resolvedItems.push({ dish, portion: matchedPortion });
+    }
+
+    resolvedMeals.push(resolvedItems);
+  }
+
+  // 4. 检查是否有菜在当前不想吃名单里。
+  const dislikeSet = new Set(Array.isArray(request.dislikes) ? request.dislikes : []);
+  for (const dishId of seenDayDishes) {
+    if (dislikeSet.has(dishId)) {
+      throw new ValidationError('plan', `菜单快照包含不想吃的菜：${dishId}`);
+    }
+  }
+
+  // 5. 检查想吃名单的餐次下标与对应餐次是否包含该菜。
+  const likes = Array.isArray(request.likes) ? request.likes : [];
+  const fixedByMeal = plan.meals.map(() => []);
+  for (const like of likes) {
+    if (
+      !Number.isInteger(like.mealIndex) ||
+      like.mealIndex < 0 ||
+      like.mealIndex >= plan.meals.length ||
+      !mealDishSets[like.mealIndex].has(like.dishId)
+    ) {
+      throw new ValidationError('plan', `想吃的菜 ${like.dishId} 与菜单快照第 ${like.mealIndex} 餐对不上`);
+    }
+    fixedByMeal[like.mealIndex].push(like.dishId);
+  }
+
+  // 使用 core 的营养与评估函数重算每餐结果，保证与 planner 浮点结果逐位一致。
+  const foodIndex = indexFoods(request.foods);
+  const meals = new Array(plan.meals.length);
+
+  for (let i = 0; i < plan.meals.length; i++) {
+    const snapMeal = plan.meals[i];
+    const targetSrc = request.mealTargets[i];
+    const mealTarget = {
+      kcal: targetSrc.kcal,
+      protein: targetSrc.protein,
+      fat: targetSrc.fat,
+      carb: targetSrc.carb,
+    };
+    const total = { kcal: 0, protein: 0, fat: 0, carb: 0, fiber: 0 };
+    const resolvedItems = resolvedMeals[i];
+    const items = new Array(resolvedItems.length);
+
+    for (let j = 0; j < resolvedItems.length; j++) {
+      const { dish, portion } = resolvedItems[j];
+      const nutrition = dishNutrition(dish, portion, foodIndex, config);
+      for (const nk of NUTRIENT_KEYS) {
+        total[nk] += nutrition[nk];
+      }
+      items[j] = {
+        dishId: dish.id,
+        name: dish.name,
+        category: dish.category,
+        portion,
+        portionUnit: dish.portionUnit,
+        nutrition,
+      };
+    }
+
+    const deviation = deviations(total, mealTarget);
+    const score = scoreMeal(total, mealTarget, config);
+    const outOfTolerance = checkTolerance(deviation, snapMeal.key, config);
+
+    meals[i] = {
+      key: snapMeal.key,
+      index: i,
+      seed: snapMeal.seed,
+      target: mealTarget,
+      items,
+      total,
+      deviation,
+      score,
+      withinTolerance: outOfTolerance.length === 0,
+      outOfTolerance,
+      fixedDishIds: fixedByMeal[i],
+      unfilledSlots: [...snapMeal.unfilledSlots],
+      noAlternative: false,
+    };
+  }
+
+  return {
+    seed: plan.seed,
+    meals,
+  };
+}
+
+/** 打开配餐页：还原存下的菜单，或重新配（§9.3）。返回 {state, dayPlan}。 */
+function openPlan(state, freshSeed, data, config) {
+  const rawMember = state.members[0];
+  const validDishIds = new Set(data.dishes.map((d) => d.id));
+  const seenDislikes = new Set();
+  const cleanedDislikes = [];
+
+  for (const id of Array.isArray(rawMember.dislikes) ? rawMember.dislikes : []) {
+    if (validDishIds.has(id) && !seenDislikes.has(id)) {
+      seenDislikes.add(id);
+      cleanedDislikes.push(id);
+    }
+  }
+
+  const cleanMember = cloneMember(rawMember, { dislikes: cleanedDislikes });
+  const basis = planBasis(cleanMember);
+
+  if (
+    state.plan &&
+    typeof state.plan === 'object' &&
+    state.plan.basis === basis &&
+    Array.isArray(state.plan.meals)
+  ) {
+    // 先构建请求，确保 member 自身的校验错误照常抛出，不被下方的快照容错吞掉。
+    const req = buildPlanRequest(cleanMember, state.plan.seed, data, config);
+    try {
+      const dayPlan = restoreDayPlan(state.plan, req, config);
+      return {
+        state: withState(state, cleanMember, snapshotPlan(dayPlan, basis)),
+        dayPlan,
+      };
+    } catch (err) {
+      if (!(err instanceof ValidationError && err.field === 'plan')) {
+        throw err;
+      }
+    }
+  }
+
+  // 重新配餐时清空当前菜单的“想吃”列表；若已有旧种子则沿用旧种子。
+  const freshMember = cloneMember(cleanMember, { likes: [] });
+  const seed = state.plan && typeof state.plan === 'object' ? state.plan.seed : freshSeed;
+  const req = buildPlanRequest(freshMember, seed, data, config);
+  const dayPlan = planDay(req, config);
+  const plan = snapshotPlan(dayPlan, basis);
+
+  return {
+    state: withState(state, freshMember, plan),
+    dayPlan,
+  };
+}
+
+/** 整餐换一换（§9.4）。返回 {state, dayPlan, outcome}。 */
+function rerollMealIn(state, mealIndex, seed, data, config) {
+  const { member, req, dayPlan } = restoreCurrent(state, data, config);
+  validateMealIndex(mealIndex, dayPlan.meals.length);
+
+  const nextDayPlan = rerollMeal(dayPlan, mealIndex, seed, req, config);
+  if (nextDayPlan.meals[mealIndex].noAlternative) {
+    return {
+      state: withState(state, cloneMember(member), clonePlanSnapshot(state.plan)),
+      dayPlan,
+      outcome: 'noAlternative',
+    };
+  }
+
+  return {
+    state: withState(state, cloneMember(member), snapshotPlan(nextDayPlan, state.plan.basis)),
+    dayPlan: nextDayPlan,
+    outcome: 'ok',
+  };
+}
+
+/** 单道菜换一换（§9.4）。 */
+function swapDishIn(state, mealIndex, dishId, seed, data, config) {
+  const { member, req, dayPlan } = restoreCurrent(state, data, config);
+  validateMealIndex(mealIndex, dayPlan.meals.length);
+
+  const nextDayPlan = swapDish(dayPlan, mealIndex, dishId, seed, req, config);
+  if (nextDayPlan.meals[mealIndex].noAlternative) {
+    return {
+      state: withState(state, cloneMember(member), clonePlanSnapshot(state.plan)),
+      dayPlan,
+      outcome: 'noAlternative',
+    };
+  }
+
+  return {
+    state: withState(state, cloneMember(member), snapshotPlan(nextDayPlan, state.plan.basis)),
+    dayPlan: nextDayPlan,
+    outcome: 'ok',
+  };
+}
+
+/** 固定这一餐里已有的菜（§9.4）。 */
+function pinDish(state, mealIndex, dishId, data, config) {
+  const { member, dayPlan } = restoreCurrent(state, data, config);
+  validateMealIndex(mealIndex, dayPlan.meals.length);
+
+  const meal = dayPlan.meals[mealIndex];
+  if (!meal.items.some((it) => it.dishId === dishId)) {
+    throw new ValidationError('dishId', `菜品 ${dishId} 不在当前餐次中`);
+  }
+
+  if (meal.fixedDishIds.includes(dishId)) {
+    return {
+      state: withState(state, cloneMember(member), clonePlanSnapshot(state.plan)),
+      dayPlan,
+      outcome: 'ok',
+    };
+  }
+
+  if (meal.fixedDishIds.length >= config.planner.maxLikesPerMeal) {
+    return {
+      state: withState(state, cloneMember(member), clonePlanSnapshot(state.plan)),
+      dayPlan,
+      outcome: 'limit',
+    };
+  }
+
+  const nextLikes = [...(member.likes ?? []).map((l) => ({ dishId: l.dishId, mealIndex: l.mealIndex })), { dishId, mealIndex }];
+  const nextMember = cloneMember(member, { likes: nextLikes });
+  const nextPlan = clonePlanSnapshot(state.plan);
+  const nextDayPlan = restoreDayPlan(
+    nextPlan,
+    buildPlanRequest(nextMember, nextPlan.seed, data, config),
+    config
+  );
+
+  return {
+    state: withState(state, nextMember, nextPlan),
+    dayPlan: nextDayPlan,
+    outcome: 'ok',
+  };
+}
+
+/** 取消固定（§9.4）。 */
+function unpinDish(state, mealIndex, dishId, data, config) {
+  const { member, dayPlan } = restoreCurrent(state, data, config);
+  validateMealIndex(mealIndex, dayPlan.meals.length);
+
+  const nextLikes = (member.likes ?? [])
+    .filter((l) => !(l.mealIndex === mealIndex && l.dishId === dishId))
+    .map((l) => ({ dishId: l.dishId, mealIndex: l.mealIndex }));
+  const nextMember = cloneMember(member, { likes: nextLikes });
+  const nextPlan = clonePlanSnapshot(state.plan);
+  const nextDayPlan = restoreDayPlan(
+    nextPlan,
+    buildPlanRequest(nextMember, nextPlan.seed, data, config),
+    config
+  );
+
+  return {
+    state: withState(state, nextMember, nextPlan),
+    dayPlan: nextDayPlan,
+    outcome: 'ok',
+  };
+}
+
+/** 从全部菜里挑一道放进这一餐（§9.4）。 */
+function wishDish(state, mealIndex, dishId, seed, data, config) {
+  const { member, dayPlan } = restoreCurrent(state, data, config);
+  validateMealIndex(mealIndex, dayPlan.meals.length);
+
+  if (!data.dishes.some((d) => d.id === dishId)) {
+    throw new ValidationError('dishId', `菜品不存在：${dishId}`);
+  }
+  if (Array.isArray(member.dislikes) && member.dislikes.includes(dishId)) {
+    throw new ValidationError('dishId', `菜品在不想吃名单里：${dishId}`);
+  }
+  if (
+    dayPlan.meals.some(
+      (m, i) => i !== mealIndex && m.items.some((it) => it.dishId === dishId)
+    )
+  ) {
+    throw new ValidationError('dishId', `菜品已在其他餐次中：${dishId}`);
+  }
+
+  // 菜已在这一餐时直接走固定逻辑，不需要使用 seed。
+  if (dayPlan.meals[mealIndex].items.some((it) => it.dishId === dishId)) {
+    return pinDish(state, mealIndex, dishId, data, config);
+  }
+
+  if (dayPlan.meals[mealIndex].fixedDishIds.length >= config.planner.maxLikesPerMeal) {
+    return {
+      state: withState(state, cloneMember(member), clonePlanSnapshot(state.plan)),
+      dayPlan,
+      outcome: 'limit',
+    };
+  }
+
+  const nextLikes = [...(member.likes ?? []).map((l) => ({ dishId: l.dishId, mealIndex: l.mealIndex })), { dishId, mealIndex }];
+  const nextMember = cloneMember(member, { likes: nextLikes });
+  const nextReq = buildPlanRequest(nextMember, state.plan.seed, data, config);
+  const nextDayPlan = rerollMeal(dayPlan, mealIndex, seed, nextReq, config);
+
+  if (
+    nextDayPlan.meals[mealIndex].noAlternative ||
+    !nextDayPlan.meals[mealIndex].items.some((it) => it.dishId === dishId)
+  ) {
+    return {
+      state: withState(state, cloneMember(member), clonePlanSnapshot(state.plan)),
+      dayPlan,
+      outcome: 'noAlternative',
+    };
+  }
+
+  return {
+    state: withState(state, nextMember, snapshotPlan(nextDayPlan, state.plan.basis)),
+    dayPlan: nextDayPlan,
+    outcome: 'ok',
+  };
+}
+
+/** 标记不想吃，并从当前菜单换掉（§9.4）。 */
+function dislikeDish(state, mealIndex, dishId, seed, data, config) {
+  const { member, dayPlan } = restoreCurrent(state, data, config);
+  validateMealIndex(mealIndex, dayPlan.meals.length);
+
+  const meal = dayPlan.meals[mealIndex];
+  if (!meal.items.some((it) => it.dishId === dishId)) {
+    throw new ValidationError('dishId', `菜品 ${dishId} 不在当前餐次中`);
+  }
+  if (meal.fixedDishIds.includes(dishId)) {
+    throw new ValidationError('dishId', `固定的菜品不能标记不想吃：${dishId}`);
+  }
+
+  const prevDislikes = Array.isArray(member.dislikes) ? member.dislikes : [];
+  const nextDislikes = prevDislikes.includes(dishId) ? [...prevDislikes] : [...prevDislikes, dishId];
+  const nextMember = cloneMember(member, { dislikes: nextDislikes });
+  const nextReq = buildPlanRequest(nextMember, state.plan.seed, data, config);
+
+  // 先尝试只换这一道菜；池子为空时再退回整餐重配。
+  const swapped = swapDish(dayPlan, mealIndex, dishId, seed, nextReq, config);
+  if (!swapped.meals[mealIndex].noAlternative) {
+    return {
+      state: withState(state, nextMember, snapshotPlan(swapped, state.plan.basis)),
+      dayPlan: swapped,
+      outcome: 'ok',
+    };
+  }
+
+  const rerolled = rerollMeal(dayPlan, mealIndex, seed, nextReq, config);
+  // 只要这道菜不在这一餐里就算成功，哪怕整餐变空；若 rerollMeal 找不到别的方案会保留原餐，该菜自然仍在其中。
+  if (rerolled.meals[mealIndex].items.some((it) => it.dishId === dishId)) {
+    return {
+      state: withState(state, cloneMember(member), clonePlanSnapshot(state.plan)),
+      dayPlan,
+      outcome: 'noAlternative',
+    };
+  }
+
+  return {
+    state: withState(state, nextMember, snapshotPlan(rerolled, state.plan.basis)),
+    dayPlan: rerolled,
+    outcome: 'ok',
+  };
+}
+
+/** 从不想吃名单里去掉（§9.4）。返回 {state, outcome}。 */
+function undislikeDish(state, dishId) {
+  const member = state.members[0];
+  const nextDislikes = (Array.isArray(member.dislikes) ? member.dislikes : []).filter(
+    (id) => id !== dishId
+  );
+  const nextMember = cloneMember(member, { dislikes: nextDislikes });
+
+  return {
+    state: withState(state, nextMember, clonePlanSnapshot(state.plan)),
+    outcome: 'ok',
+  };
+}
+
+/** 换一套菜单（§9.4）。 */
+function regeneratePlan(state, seed, data, config) {
+  const member = state.members[0];
+  const nextMember = cloneMember(member, { likes: [] });
+  const req = buildPlanRequest(nextMember, seed, data, config);
+  const dayPlan = planDay(req, config);
+  const plan = snapshotPlan(dayPlan, planBasis(nextMember));
+
+  return {
+    state: withState(state, nextMember, plan),
+    dayPlan,
+    outcome: 'ok',
+  };
+}
+return { planBasis, snapshotPlan, restoreDayPlan, openPlan, rerollMealIn, swapDishIn, pinDish, unpinDish, wishDish, dislikeDish, undislikeDish, regeneratePlan };
+})();
+
+const __m18 = (() => {
+// 今日配餐页（#plan）：通过 src/app/plan.js 打开与操作菜单，支持换一换、想吃、不想吃与超标提示。
+const { openPlan, rerollMealIn, swapDishIn, pinDish, unpinDish, wishDish, dislikeDish, undislikeDish, regeneratePlan } = __m17;
+const { planView, wishOptions, dislikeList } = __m12;
+const { TEXT } = __m4;
+const { el, clear } = __m8;
+
+/**
+ * 使用密码学随机数生成 32 位无符号整数种子，保证每次操作或重配都有独立种子。
+ * @returns {number}
+ */
+function nextSeed() {
+  const buf = new Uint32Array(1);
+  crypto.getRandomValues(buf);
+  return buf[0] >>> 0;
+}
+
+/**
+ * 把 app 层返回的新状态写回页面上下文并持久化；ctx.member 也会随之更新。
+ * @param {object} ctx
+ * @param {object} nextState
+ */
+function commitState(ctx, nextState) {
+  ctx.state.members = nextState.members;
+  ctx.state.plan = nextState.plan;
+  ctx.save();
+}
+
+/**
+ * 渲染今日配餐页。
+ * @param {HTMLElement} container
+ * @param {object} ctx
+ */
+function render(container, ctx) {
+  const { data } = ctx;
+  const { config } = data;
+  const P = TEXT.plan;
+
+  const backBtn = el('button', {
+    type: 'button',
+    className: 'btn btn-secondary',
+    text: TEXT.common.back,
+    on: { click: () => ctx.go('meals') },
+  });
+
+  let opened;
+  try {
+    opened = openPlan(ctx.state, nextSeed(), data, config);
+    commitState(ctx, opened.state);
+  } catch (err) {
+    console.error(err);
+    clear(container);
+    container.append(
+      el(
+        'section',
+        { className: 'page-intro' },
+        el('h2', { className: 'page-title', text: P.title })
+      ),
+      el('div', { className: 'card notice-card' }, el('p', { className: 'field-error', text: P.planFailed })),
+      el('div', { className: 'actions-bar' }, backBtn)
+    );
+    return;
+  }
+
+  let currentDayPlan = opened.dayPlan;
+  // 操作提示只显示在对应那一餐的卡片里，下一次任何操作后清掉。
+  let mealNotice = null;
+  // 操作意外抛错时在页面顶部提示，菜单保持原样。
+  let pageError = null;
+
+  /**
+   * 执行单餐相关操作，统一处理状态写回、异常兜底与提示更新。
+   * @param {number} mealIndex
+   * @param {() => {state: object, dayPlan: object, outcome: string}} actionFn
+   * @param {{onOkNotice?: string, noAltText?: string}} [opts]
+   */
+  function runMealAction(mealIndex, actionFn, opts = {}) {
+    pageError = null;
+    mealNotice = null;
+    try {
+      const res = actionFn();
+      commitState(ctx, res.state);
+      currentDayPlan = res.dayPlan;
+      if (res.outcome === 'noAlternative') {
+        mealNotice = {
+          mealIndex,
+          text: opts.noAltText ?? P.noAlternative,
+          kind: 'warn',
+        };
+      } else if (res.outcome === 'limit') {
+        mealNotice = {
+          mealIndex,
+          text: P.wishLimit(config.planner.maxLikesPerMeal),
+          kind: 'warn',
+        };
+      } else if (res.outcome === 'ok' && opts.onOkNotice) {
+        mealNotice = {
+          mealIndex,
+          text: opts.onOkNotice,
+          kind: 'info',
+        };
+      }
+    } catch (err) {
+      console.error(err);
+      pageError = P.actionFailed;
+    }
+    draw({ preserveScroll: true });
+  }
+
+  function handleUndislike(dishId) {
+    pageError = null;
+    mealNotice = null;
+    try {
+      const res = undislikeDish(ctx.state, dishId);
+      commitState(ctx, res.state);
+    } catch (err) {
+      console.error(err);
+      pageError = P.actionFailed;
+    }
+    draw({ preserveScroll: true });
+  }
+
+  function handleRegenerate() {
+    pageError = null;
+    mealNotice = null;
+    try {
+      const res = regeneratePlan(ctx.state, nextSeed(), data, config);
+      commitState(ctx, res.state);
+      currentDayPlan = res.dayPlan;
+      draw({ resetScroll: true });
+    } catch (err) {
+      console.error(err);
+      pageError = P.actionFailed;
+      draw({ preserveScroll: true });
+    }
+  }
+
+  /**
+   * 打开“我想吃…”选菜面板，用 <dialog> 的 showModal() 盖住整页。
+   * @param {number} mealIndex
+   * @param {HTMLButtonElement} triggerBtn
+   */
+  function openWishDialog(mealIndex, triggerBtn) {
+    const savedScrollX = window.scrollX;
+    const savedScrollY = window.scrollY;
+
+    let options;
+    try {
+      options = wishOptions(currentDayPlan, mealIndex, ctx.member, data, config);
+    } catch (err) {
+      console.error(err);
+      pageError = P.actionFailed;
+      draw({ preserveScroll: true });
+      return;
+    }
+
+    let selectedDishId = null;
+    const titleId = `wish-dialog-title-${mealIndex}`;
+
+    const closeBtn = el('button', {
+      type: 'button',
+      className: 'btn btn-secondary btn-sm',
+      text: P.close,
+    });
+
+    const groupNodes = options.groups.map((group) => {
+      const suitableDishes = group.dishes.filter((d) => d.suitable);
+      const otherDishes = group.dishes.filter((d) => !d.suitable);
+
+      const renderDishBtn = (d) =>
+        el(
+          'button',
+          {
+            type: 'button',
+            className: 'wish-dish-btn',
+            disabled: !options.canAdd || d.disabledReason !== null,
+            on: {
+              click: () => {
+                selectedDishId = d.dishId;
+                dialog.close();
+              },
+            },
+          },
+          el('span', { className: 'wish-dish-name', text: d.name }),
+          d.disabledReason
+            ? el('span', { className: 'wish-dish-reason', text: d.disabledReason })
+            : null
+        );
+
+      return el(
+        'div',
+        { className: 'wish-group' },
+        el('h4', { className: 'wish-group-title', text: group.label }),
+        suitableDishes.length > 0
+          ? el('div', { className: 'wish-dish-list' }, ...suitableDishes.map(renderDishBtn))
+          : null,
+        otherDishes.length > 0
+          ? [
+              el('p', { className: 'wish-other-title', text: P.wishOther }),
+              el('div', { className: 'wish-dish-list' }, ...otherDishes.map(renderDishBtn)),
+            ]
+          : null
+      );
+    });
+
+    const dialog = el(
+      'dialog',
+      {
+        className: 'wish-dialog',
+        'aria-labelledby': titleId,
+        on: {
+          click: (e) => {
+            // 点到遮罩层（dialog 元素本身外框）时关闭面板。
+            if (e.target === dialog) {
+              dialog.close();
+            }
+          },
+        },
+      },
+      el(
+        'div',
+        { className: 'wish-dialog-head' },
+        el('h3', { id: titleId, className: 'wish-dialog-title', text: P.wishTitle(options.mealLabel) }),
+        closeBtn
+      ),
+      !options.canAdd
+        ? el('p', {
+            className: 'wish-dialog-limit',
+            text: P.wishLimit(config.planner.maxLikesPerMeal),
+          })
+        : null,
+      el('div', { className: 'wish-dialog-body' }, ...groupNodes)
+    );
+
+    closeBtn.addEventListener('click', () => dialog.close());
+
+    dialog.addEventListener('close', () => {
+      dialog.remove();
+      if (selectedDishId !== null) {
+        const pickedId = selectedDishId;
+        runMealAction(mealIndex, () =>
+          wishDish(ctx.state, mealIndex, pickedId, nextSeed(), data, config)
+        );
+        window.scrollTo(savedScrollX, savedScrollY);
+        const nextTrigger = container.querySelector(`button[data-wish-meal="${mealIndex}"]`);
+        if (nextTrigger && !nextTrigger.disabled) {
+          nextTrigger.focus({ preventScroll: true });
+        }
+      } else {
+        window.scrollTo(savedScrollX, savedScrollY);
+        triggerBtn.focus({ preventScroll: true });
+      }
+    });
+
+    container.append(dialog);
+    dialog.showModal();
+  }
+
+  /**
+   * 依据当前菜单与本地提示状态重绘页面。
+   * @param {{preserveScroll?: boolean, resetScroll?: boolean}} [opts]
+   */
+  function draw(opts = {}) {
+    const scrollX = opts.preserveScroll ? window.scrollX : 0;
+    const scrollY = opts.preserveScroll ? window.scrollY : 0;
+
+    const view = planView(currentDayPlan, data, config);
+    const dislikes = dislikeList(ctx.member, data);
+
+    const mealCards = view.meals.map((meal) => {
+      const dishItems = meal.items.map((item) => {
+        const ingText = item.ingredients
+          .map((ing) => P.ingredientGrams(ing.name, ing.grams))
+          .join(P.ingredientSeparator);
+
+        const actionsEl = item.fixed
+          ? el(
+              'div',
+              { className: 'dish-actions is-single' },
+              el('button', {
+                type: 'button',
+                className: 'btn btn-secondary btn-dish',
+                text: P.unpin,
+                on: {
+                  click: () =>
+                    runMealAction(meal.index, () =>
+                      unpinDish(ctx.state, meal.index, item.dishId, data, config)
+                    ),
+                },
+              })
+            )
+          : el(
+              'div',
+              { className: 'dish-actions' },
+              el('button', {
+                type: 'button',
+                className: 'btn btn-secondary btn-dish',
+                text: P.swapDish,
+                on: {
+                  click: () =>
+                    runMealAction(meal.index, () =>
+                      swapDishIn(ctx.state, meal.index, item.dishId, nextSeed(), data, config)
+                    ),
+                },
+              }),
+              el('button', {
+                type: 'button',
+                className: 'btn btn-secondary btn-dish',
+                text: P.pin,
+                on: {
+                  click: () =>
+                    runMealAction(meal.index, () =>
+                      pinDish(ctx.state, meal.index, item.dishId, data, config)
+                    ),
+                },
+              }),
+              el('button', {
+                type: 'button',
+                className: 'btn btn-secondary btn-dish btn-dish-danger',
+                text: P.dislike,
+                on: {
+                  click: () =>
+                    runMealAction(
+                      meal.index,
+                      () =>
+                        dislikeDish(ctx.state, meal.index, item.dishId, nextSeed(), data, config),
+                      {
+                        onOkNotice: P.dislikedNotice(item.name),
+                        noAltText: P.dislikeNoAlternative,
+                      }
+                    ),
+                },
+              })
+            );
+
+        return el(
+          'li',
+          { className: 'dish-item' },
+          el(
+            'div',
+            { className: 'dish-head' },
+            el(
+              'div',
+              { className: 'dish-title-wrap' },
+              el('span', { className: 'dish-name', text: item.name }),
+              item.fixed ? el('span', { className: 'dish-fixed-tag', text: P.fixedTag }) : null
+            ),
+            el(
+              'span',
+              { className: 'dish-meta' },
+              el('span', { className: 'dish-amount', text: item.amount }),
+              el('span', { className: 'dish-kcal', text: P.itemKcal(item.kcal) })
+            )
+          ),
+          el('p', { className: 'dish-ingredients', text: ingText }),
+          item.note ? el('p', { className: 'dish-note', text: item.note }) : null,
+          actionsEl
+        );
+      });
+
+      const wishBtn = el('button', {
+        type: 'button',
+        className: 'btn btn-secondary btn-meal-action',
+        text: P.wish,
+        disabled: !meal.canWish,
+        dataset: { wishMeal: meal.index },
+      });
+      wishBtn.addEventListener('click', () => openWishDialog(meal.index, wishBtn));
+
+      const rerollBtn = el('button', {
+        type: 'button',
+        className: 'btn btn-secondary btn-meal-action',
+        text: P.rerollMeal,
+        on: {
+          click: () =>
+            runMealAction(meal.index, () =>
+              rerollMealIn(ctx.state, meal.index, nextSeed(), data, config)
+            ),
+        },
+      });
+
+      const cardNotice =
+        mealNotice && mealNotice.mealIndex === meal.index
+          ? el('p', {
+              className: `meal-action-notice is-${mealNotice.kind}`,
+              role: 'status',
+              text: mealNotice.text,
+            })
+          : null;
+
+      return el(
+        'section',
+        { className: `card meal-plan-card${meal.flagged ? ' is-flagged' : ''}` },
+        el(
+          'div',
+          { className: 'meal-plan-head' },
+          el('h3', { className: 'meal-plan-title', text: meal.label }),
+          el('span', { className: 'meal-dev', text: P.deviation(meal.deviationPct.kcal) })
+        ),
+        meal.flagged && meal.toleranceNote
+          ? el('p', { className: 'meal-tolerance-note', text: meal.toleranceNote })
+          : null,
+        el(
+          'div',
+          { className: 'meal-kcal-line' },
+          el('span', { text: P.target(meal.target.kcal) }),
+          el('span', { className: 'dot-sep', text: '·' }),
+          el('strong', { text: P.actual(meal.total.kcal) })
+        ),
+        el('p', {
+          className: 'meal-macro-line',
+          text: P.macroLine(meal.total.protein, meal.total.fat, meal.total.carb),
+        }),
+        meal.unfilledNote
+          ? el('p', { className: 'meal-unfilled-note', text: meal.unfilledNote })
+          : null,
+        dishItems.length > 0 ? el('ul', { className: 'dish-list' }, ...dishItems) : null,
+        cardNotice,
+        el(
+          'div',
+          { className: 'meal-card-footer' },
+          el('div', { className: 'meal-card-actions' }, rerollBtn, wishBtn),
+          !meal.canWish
+            ? el('p', {
+                className: 'meal-wish-limit',
+                text: P.wishLimit(config.planner.maxLikesPerMeal),
+              })
+            : null
+        )
+      );
+    });
+
+    const daySummaryCard = el(
+      'section',
+      { className: 'card day-total-card' },
+      el('h3', { className: 'meal-plan-title', text: P.dayTotal }),
+      el(
+        'div',
+        { className: 'meal-kcal-line' },
+        el('span', { text: P.target(view.day.target.kcal) }),
+        el('span', { className: 'dot-sep', text: '·' }),
+        el('strong', { text: P.actual(view.day.total.kcal) })
+      ),
+      el('p', {
+        className: 'meal-macro-line',
+        text: P.macroLine(view.day.total.protein, view.day.total.fat, view.day.total.carb),
+      })
+    );
+
+    const dislikeCard = el(
+      'section',
+      { className: 'card dislike-card' },
+      el('h3', { className: 'section-title', text: P.dislikeTitle }),
+      dislikes.length === 0
+        ? el('p', { className: 'hint-text dislike-empty', text: P.dislikeEmpty })
+        : el(
+            'ul',
+            { className: 'dislike-list' },
+            ...dislikes.map((item) =>
+              el(
+                'li',
+                { className: 'dislike-row' },
+                el('span', { className: 'dislike-name', text: item.name }),
+                el('button', {
+                  type: 'button',
+                  className: 'btn btn-secondary btn-sm',
+                  text: P.undislike,
+                  on: { click: () => handleUndislike(item.dishId) },
+                })
+              )
+            )
+          )
+    );
+
+    const regenerateBtn = el('button', {
+      type: 'button',
+      className: 'btn btn-primary',
+      text: P.regenerate,
+      on: { click: handleRegenerate },
+    });
+
+    clear(container);
+    const nodes = [
+      el(
+        'section',
+        { className: 'page-intro' },
+        el('h2', { className: 'page-title', text: P.title })
+      ),
+    ];
+    if (pageError) {
+      nodes.push(
+        el('div', {
+          className: 'notice-banner notice-error plan-page-error',
+          role: 'alert',
+          text: pageError,
+        })
+      );
+    }
+    nodes.push(
+      el('div', { className: 'card-stack' }, ...mealCards, daySummaryCard, dislikeCard),
+      el('p', { className: 'raw-hint', text: P.rawWeightHint }),
+      el('div', { className: 'actions-bar split' }, backBtn, regenerateBtn)
+    );
+    container.append(...nodes);
+
+    if (opts.resetScroll) {
+      window.scrollTo(0, 0);
+    } else if (opts.preserveScroll) {
+      window.scrollTo(scrollX, scrollY);
+    }
+  }
+
+  draw();
+}
+return { render };
+})();
+
+const __m19 = (() => {
+// 页面入口：加载数据与存档、管理 hash 路由、步骤条与全局提示。
+const { STEPS, furthestStep, resolveStep } = __m3;
+const { TEXT } = __m4;
+const { loadData } = __m5;
+const { loadState, saveState } = __m7;
+const { el, clear } = __m8;
+const { render: renderProfile } = __m10;
+const { render: renderTargets } = __m13;
+const { render: renderMeals } = __m14;
+const { render: renderPlan } = __m18;
+
+const PAGE_RENDERERS = {
+  profile: renderProfile,
+  targets: renderTargets,
+  meals: renderMeals,
+  plan: renderPlan,
+};
+
+const titleEl = document.getElementById('app-title');
+const stepsEl = document.getElementById('app-steps');
+const noticesEl = document.getElementById('app-notices');
+const mainEl = document.getElementById('app-main');
+const disclaimerEl = document.getElementById('app-disclaimer');
+
+// 先填好静态外壳的中文文案，确保 index.html 自身不写死中文。
+document.title = TEXT.appName;
+titleEl.textContent = TEXT.appName;
+stepsEl.setAttribute('aria-label', TEXT.stepsLabel);
+disclaimerEl.textContent = TEXT.disclaimer;
+
+function showStatusMessage(text, isError = false) {
+  clear(mainEl);
+  mainEl.append(
+    el(
+      'div',
+      { className: 'card status-card' },
+      el('p', { className: isError ? 'field-error' : 'status-text', text })
+    )
+  );
+}
+
+async function boot() {
+  showStatusMessage(TEXT.common.loading);
+
+  let data;
+  try {
+    data = await loadData();
+  } catch {
+    showStatusMessage(TEXT.common.loadFailed, true);
+    return;
+  }
+
+  const loaded = loadState(data.config);
+  const state = loaded.state;
+  let storageAvailable = loaded.available;
+  let corruptNoticePending = loaded.notice === 'corrupt';
+  let renderedStep = null;
+
+  function renderNotices() {
+    clear(noticesEl);
+    if (!storageAvailable) {
+      noticesEl.append(
+        el('div', { className: 'notice-banner notice-warn', text: TEXT.common.storageUnavailable })
+      );
+    }
+    if (corruptNoticePending) {
+      noticesEl.append(
+        el('div', { className: 'notice-banner notice-error', text: TEXT.common.storageCorrupt })
+      );
+    }
+  }
+
+  function renderStepper(currentStep) {
+    const maxStep = furthestStep(state.members[0], data.config);
+    const maxIndex = STEPS.indexOf(maxStep);
+    clear(stepsEl);
+
+    STEPS.forEach((step, idx) => {
+      const label = TEXT.steps[step];
+      const isCurrent = step === currentStep;
+      const isAccessible = idx <= maxIndex;
+
+      if (isAccessible) {
+        stepsEl.append(
+          el('a', {
+            href: `#${step}`,
+            className: `stepper-item ${isCurrent ? 'is-current' : 'is-available'}`,
+            text: label,
+            'aria-current': isCurrent ? 'step' : null,
+          })
+        );
+      } else {
+        stepsEl.append(
+          el('span', {
+            className: 'stepper-item is-disabled',
+            text: label,
+            'aria-disabled': 'true',
+          })
+        );
+      }
+    });
+  }
+
+  const ctx = {
+    data,
+    state,
+    get member() {
+      return state.members[0];
+    },
+    save() {
+      const ok = saveState(state);
+      if (!ok && storageAvailable) {
+        storageAvailable = false;
+        renderNotices();
+      }
+      if (renderedStep) {
+        renderStepper(renderedStep);
+      }
+      return ok;
+    },
+    go(step) {
+      location.hash = `#${step}`;
+    },
+  };
+
+  function syncRoute() {
+    const requested = location.hash.replace(/^#/, '');
+    const step = resolveStep(requested, state.members[0], data.config);
+    const targetHash = `#${step}`;
+
+    if (location.hash !== targetHash) {
+      // 地址不合法或尚未解锁时用 replace 纠正，不污染浏览器返回栈。
+      location.replace(targetHash);
+    }
+
+    // replace 改 hash 可能触发 hashchange，同页不重复渲染以免丢失状态或提前消掉损坏提示。
+    if (step === renderedStep) {
+      return;
+    }
+
+    if (renderedStep !== null) {
+      corruptNoticePending = false;
+    }
+
+    renderedStep = step;
+    renderNotices();
+    renderStepper(step);
+    // 页面渲染兜底：防止单页抛错导致界面一直停在“正在加载…”。
+    try {
+      PAGE_RENDERERS[step](mainEl, ctx);
+    } catch (err) {
+      console.error(err);
+      showStatusMessage(TEXT.common.pageFailed, true);
+    }
+    window.scrollTo(0, 0);
+  }
+
+  window.addEventListener('hashchange', syncRoute);
+  syncRoute();
+}
+
+boot();
+return {};
+})();
+</script>
+  <script>if ('serviceWorker' in navigator && location.protocol === 'https:') { navigator.serviceWorker.register('sw.js'); }</script>
+</body>
+</html>
