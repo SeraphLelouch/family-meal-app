@@ -4,6 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>家庭配餐</title>
+  <!-- 在样式加载前同步设好 data-theme，避免深色用户打开时先闪一下浅色。 -->
+  <script>(function(){var t=null;try{t=localStorage.getItem('family-meal:theme');}catch(e){}if(t!=='light'&&t!=='dark'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.dataset.theme=t;})();</script>
   <style>/* 视觉规范（docs/design.md）：E 仿 iOS 扁平，浅色/深色变量全部定义在 :root 中。 */
 :root {
   color-scheme: light;
@@ -48,45 +50,44 @@
   --radius-pill: 999px;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    color-scheme: dark;
-    --bg: #000000;
-    --surface: #1c1c1e;
-    --surface-muted: #2c2c2e;
-    --border: #38383a;
-    --separator: #38383a;
-    --text: #ffffff;
-    --text-muted: #8d8d93;
-    --primary: #0a84ff;
-    --primary-hover: #409cff;
-    --primary-soft: #0b2b4f;
-    --danger: #ff453a;
-    --danger-bg: #3a1311;
-    --warn: #ff9f0a;
-    --warn-bg: #3a2a0f;
-    --bar: rgba(22, 22, 24, .92);
-    --segment-on: #636366;
-    --handle: #e5e5ea;
-    --scrim: rgba(0, 0, 0, .6);
-    --macro-protein: #ff375f;
-    --macro-fat: #ff9f0a;
-    --macro-carb: #30d158;
-    --cat-staple: #ff9f0a;
-    --cat-meat: #ff375f;
-    --cat-veg: #30d158;
-    --cat-soup: #64d2ff;
-    --cat-protein: #ffd60a;
-    --cat-dairy: #98989d;
-    --cat-fruit: #bf5af2;
-    --cat-nut: #ac8e68;
+/* 深色只由根元素的 data-theme 决定，确保用户在系统深色时也能切回浅色。 */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #000000;
+  --surface: #1c1c1e;
+  --surface-muted: #2c2c2e;
+  --border: #38383a;
+  --separator: #38383a;
+  --text: #ffffff;
+  --text-muted: #8d8d93;
+  --primary: #0a84ff;
+  --primary-hover: #409cff;
+  --primary-soft: #0b2b4f;
+  --danger: #ff453a;
+  --danger-bg: #3a1311;
+  --warn: #ff9f0a;
+  --warn-bg: #3a2a0f;
+  --bar: rgba(22, 22, 24, .92);
+  --segment-on: #636366;
+  --handle: #e5e5ea;
+  --scrim: rgba(0, 0, 0, .6);
+  --macro-protein: #ff375f;
+  --macro-fat: #ff9f0a;
+  --macro-carb: #30d158;
+  --cat-staple: #ff9f0a;
+  --cat-meat: #ff375f;
+  --cat-veg: #30d158;
+  --cat-soup: #64d2ff;
+  --cat-protein: #ffd60a;
+  --cat-dairy: #98989d;
+  --cat-fruit: #bf5af2;
+  --cat-nut: #ac8e68;
 
-    --on-primary: #ffffff;
-    --on-danger: #ffffff;
-    --shadow-segment: 0 2px 6px rgba(0, 0, 0, .4);
-    --shadow-dialog: none;
-    --shadow-toast: 0 6px 20px rgba(0, 0, 0, .5);
-  }
+  --on-primary: #ffffff;
+  --on-danger: #ffffff;
+  --shadow-segment: 0 2px 6px rgba(0, 0, 0, .4);
+  --shadow-dialog: none;
+  --shadow-toast: 0 6px 20px rgba(0, 0, 0, .5);
 }
 
 *,
@@ -776,6 +777,9 @@ body.has-tab-bar .app-shell {
   font-family: inherit;
   font-size: 16px;
   line-height: 1.4;
+  /* 去掉 iPhone Safari 原生输入框样式，避免盖住 0.5px 的上边线。 */
+  -webkit-appearance: none;
+  appearance: none;
 }
 
 .text-input.is-invalid {
@@ -1937,6 +1941,84 @@ body.has-tab-bar .toast-host {
   border: 0;
 }
 
+.card > .section-hint:first-child {
+  margin-top: 0;
+}
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 8px 8px 8px 0;
+  margin-bottom: 2px;
+  color: var(--primary);
+  font-size: 16px;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.back-link:active {
+  opacity: 0.6;
+}
+
+.back-link-icon {
+  flex: 0 0 auto;
+}
+
+.settings-item {
+  border-top: 0.5px solid var(--separator);
+}
+
+.settings-item:first-child {
+  border-top: 0;
+}
+
+.settings-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 44px;
+  margin-left: -16px;
+  padding: 11px 16px;
+  color: var(--text);
+  font-size: 17px;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.settings-row:active {
+  background: var(--surface-muted);
+}
+
+.settings-row-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: 0 0 auto;
+  color: var(--text-muted);
+  font-size: 15px;
+  font-weight: 400;
+}
+
+.settings-chevron {
+  flex: 0 0 auto;
+  color: var(--text-muted);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  border: 0;
+}
+
 .wish-dialog {
   width: min(448px, calc(100vw - 24px));
   max-height: 86dvh;
@@ -2557,7 +2639,7 @@ function buildPlanRequest(member, seed, data, config) {
 // M9b（spec §11.10）：以下为空函数骨架，由 Gemini 实现；名字和导出不要改。
 
 /** 不属于四个步骤、任何时候都能打开的页面。 */
-const EXTRA_PAGES = Object.freeze(['members']);
+const EXTRA_PAGES = Object.freeze(['settings', 'members', 'backup', 'appearance']);
 
 /** 决定显示哪一页：EXTRA_PAGES 原样返回，其余交给 resolveStep。 */
 function resolveRoute(requested, member, config) {
@@ -2571,14 +2653,22 @@ function resolveRoute(requested, member, config) {
 // M10a（spec §12.5）：以下为空函数骨架，由 Gemini 实现；名字和导出不要改。
 
 /** 底部标签栏的四个标签。 */
-const TABS = Object.freeze(['targets', 'meals', 'plan', 'members']);
+const TABS = Object.freeze(['targets', 'meals', 'plan', 'settings']);
+
+/** 返回路由所属的底部标签：设置及其二级页面统一归入 'settings'，其余原样返回。 */
+function tabOf(route) {
+  if (typeof route === 'string' && EXTRA_PAGES.includes(route)) {
+    return 'settings';
+  }
+  return route;
+}
 
 /** 当前成员还没填完四步 → 'guide'（显示步骤条），否则 → 'tabs'（显示底部标签栏）。 */
 function navMode(member, config) {
   // 复用 furthestStep 的判断，确保“是否填完”的口径唯一。
   return furthestStep(member, config) === 'plan' ? 'tabs' : 'guide';
 }
-return { STEPS, furthestStep, resolveStep, buildPlanRequest, EXTRA_PAGES, resolveRoute, TABS, navMode };
+return { STEPS, furthestStep, resolveStep, buildPlanRequest, EXTRA_PAGES, resolveRoute, TABS, tabOf, navMode };
 })();
 
 const __m4 = (() => {
@@ -2923,7 +3013,12 @@ const TEXT = deepFreeze({
     plan: '配餐',
     targets: '目标',
     meals: '三餐',
-    members: '设置',
+    settings: '设置',
+  },
+
+  // M11c：设置首页（spec §14.2）
+  settingsPage: {
+    title: '设置',
   },
 
   // M9：家庭成员（spec §11.6）
@@ -2948,8 +3043,7 @@ const TEXT = deepFreeze({
 
   // M9b：成员页（spec §11.10）
   membersPage: {
-    title: '设置',
-    listTitle: '家庭成员',
+    title: '成员管理',
     intro: '每位家人的信息和菜单分开保存。点名字可以切换成员。',
     current: '当前',
     kcalLine: (kcal) => `每天 ${kcal} 千卡`,
@@ -2976,7 +3070,7 @@ const TEXT = deepFreeze({
 
   // M9b：备份与恢复（spec §11.10）
   backupPage: {
-    title: '备份与恢复',
+    title: '导入与导出',
     intro: '换手机或清除浏览器数据前，先导出备份。备份里有家人的身高体重，只存给自己，不要发到群里。',
     // 键名避开 export / import：打包器（spec §10）会把行首的这两个词当成模块语句。
     exportButton: '导出备份',
@@ -3005,6 +3099,13 @@ const TEXT = deepFreeze({
       notBackup: '这不是家庭配餐的备份文件。',
       damaged: '备份文件已损坏，读不出成员信息。',
     },
+  },
+
+  // M11c：外观页（spec §14.3）
+  appearancePage: {
+    title: '外观',
+    options: { system: '跟随系统', light: '浅色', dark: '深色' },
+    saveFailed: '没能保存，关掉后会变回原来的外观。',
   },
 });
 return { TEXT };
@@ -3715,8 +3816,45 @@ return { loadData };
 })();
 
 const __m9 = (() => {
+// 外观选项的纯函数逻辑（spec §14.3）：只管键值与系统深浅色映射，不碰页面和存储。
+
+/** 外观选项在 localStorage 里单独使用的键，不进家庭存档。 */
+const THEME_KEY = 'family-meal:theme';
+
+/** 可选外观列表，顺序与界面一致。 */
+const THEMES = Object.freeze(['system', 'light', 'dark']);
+
+/**
+ * 解析存储里的外观字符串；只认 'light' 和 'dark'，其余一律当 'system'。
+ * @param {unknown} raw
+ * @returns {'system' | 'light' | 'dark'}
+ */
+function readTheme(raw) {
+  if (raw === 'light' || raw === 'dark') {
+    return raw;
+  }
+  return 'system';
+}
+
+/**
+ * 把用户选项和手机系统是否深色解析成实际生效的主题（'light' 或 'dark'）。
+ * @param {'system' | 'light' | 'dark'} theme
+ * @param {boolean} systemDark
+ * @returns {'light' | 'dark'}
+ */
+function resolveTheme(theme, systemDark) {
+  if (theme === 'light' || theme === 'dark') {
+    return theme;
+  }
+  return systemDark ? 'dark' : 'light';
+}
+return { THEME_KEY, THEMES, readTheme, resolveTheme };
+})();
+
+const __m10 = (() => {
 // 本机存档读写只放在这一个文件里，全部包在 try/catch 里以兼容无痕模式或禁写环境。
 const { STORAGE_KEY, BACKUP_KEY, CORRUPT_KEY, parseState, serializeState, defaultState } = __m6;
+const { THEME_KEY, readTheme } = __m9;
 
 const PROBE_KEY = `${STORAGE_KEY}__probe`;
 
@@ -3796,10 +3934,80 @@ function saveState(state) {
     return false;
   }
 }
-return { loadState, saveState };
+
+/**
+ * 读取本机外观选项；存储不可用或值不认识时返回 'system'。
+ * @returns {'system' | 'light' | 'dark'}
+ */
+function loadTheme() {
+  try {
+    return readTheme(localStorage.getItem(THEME_KEY));
+  } catch {
+    return 'system';
+  }
+}
+
+/**
+ * 保存本机外观选项；选 'system' 时删掉存储键，返回是否写入成功。
+ * @param {'system' | 'light' | 'dark'} theme
+ * @returns {boolean}
+ */
+function saveTheme(theme) {
+  const value = readTheme(theme);
+  try {
+    if (value === 'system') {
+      localStorage.removeItem(THEME_KEY);
+    } else {
+      localStorage.setItem(THEME_KEY, value);
+    }
+    return true;
+  } catch {
+    return false;
+  }
+}
+return { loadState, saveState, loadTheme, saveTheme };
 })();
 
-const __m10 = (() => {
+const __m11 = (() => {
+// 界面主题应用器（spec §14.3）：在内存中记住当前选项，负责更新 data-theme 与状态栏 theme-color。
+const { readTheme, resolveTheme } = __m9;
+
+let currentChoice = 'system';
+
+function isSystemDark() {
+  return typeof window.matchMedia === 'function' && window.matchMedia('(prefers-color-scheme: dark)').matches;
+}
+
+/**
+ * 返回当前内存中的外观选项（不重读存储，避免禁写环境下丢失本次选择）。
+ * @returns {'system' | 'light' | 'dark'}
+ */
+function getTheme() {
+  return currentChoice;
+}
+
+/**
+ * 应用指定外观选项：更新根元素 data-theme，并把所有 theme-color 同步为当前 --bg。
+ * @param {'system' | 'light' | 'dark'} theme
+ * @returns {'light' | 'dark'}
+ */
+function applyTheme(theme) {
+  currentChoice = readTheme(theme);
+  const resolved = resolveTheme(currentChoice, isSystemDark());
+  document.documentElement.dataset.theme = resolved;
+
+  const bg = getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();
+  if (bg) {
+    for (const meta of document.querySelectorAll('meta[name="theme-color"]')) {
+      meta.setAttribute('content', bg);
+    }
+  }
+  return resolved;
+}
+return { getTheme, applyTheme };
+})();
+
+const __m12 = (() => {
 // 轻量 DOM 构造工具，统一用 textContent 与 DOM 属性构建节点，避免拼接 HTML 字符串带来转义问题。
 
 /**
@@ -3873,7 +4081,7 @@ function clear(node) {
 return { el, clear };
 })();
 
-const __m11 = (() => {
+const __m13 = (() => {
 // 内联 SVG 图标工厂：遵循 design.md §5.11，离线零外部依赖，通过 template 解析避免手写命名空间 URL。
 
 /**
@@ -3964,14 +4172,24 @@ function iconChevronDown() {
 function iconCheck() {
   return makeSvg('<path d="M5 12.5l4.5 4.5L19 7.5"/>', { size: 18, className: 'member-menu-check' });
 }
-return { iconTabPlan, iconTabTargets, iconTabMeals, iconTabSettings, iconPin, iconRefresh, iconTrash, iconLock, iconChevronDown, iconCheck };
+
+/** 设置首页行尾向右箭头：16px。 */
+function iconChevronRight() {
+  return makeSvg('<path d="M9 6l6 6-6 6"/>', { size: 16, className: 'settings-chevron' });
+}
+
+/** 二级页面返回设置链接的向左箭头：18px。 */
+function iconChevronLeft() {
+  return makeSvg('<path d="M15 6l-6 6 6 6"/>', { size: 18, className: 'back-link-icon' });
+}
+return { iconTabPlan, iconTabTargets, iconTabMeals, iconTabSettings, iconPin, iconRefresh, iconTrash, iconLock, iconChevronDown, iconCheck, iconChevronRight, iconChevronLeft };
 })();
 
-const __m12 = (() => {
+const __m14 = (() => {
 // 右上角成员下拉菜单控制器（spec §12.8、design.md §5.1）：展开、收起、透明遮罩与键盘焦点管理。
 const { TEXT } = __m5;
-const { el, clear } = __m10;
-const { iconCheck } = __m11;
+const { el, clear } = __m12;
+const { iconCheck } = __m13;
 
 /**
  * 创建右上角成员下拉菜单控制器。
@@ -4139,7 +4357,7 @@ function createMemberMenu({ triggerEl, menuEl, getRows, onSelect }) {
 return { createMemberMenu };
 })();
 
-const __m13 = (() => {
+const __m15 = (() => {
 // M5a：读取表单。规则见 docs/spec.md §8.3；任务单见 docs/tasks/M5a-app-logic.md。
 // 纯函数：不碰 DOM、不修改入参。提示文字一律取自 ./text.js 的 TEXT。
 const { TEXT } = __m5;
@@ -4289,12 +4507,12 @@ function readMacroForm(fields, config) {
 return { readProfileForm, readMacroForm };
 })();
 
-const __m14 = (() => {
+const __m16 = (() => {
 // 个人信息页（#profile）：录入性别、年龄、身高、体重、活动量与目标。
-const { readProfileForm } = __m13;
+const { readProfileForm } = __m15;
 const { navMode } = __m3;
 const { TEXT } = __m5;
-const { el, clear } = __m10;
+const { el, clear } = __m12;
 
 const TEXT_KEYS = ['age', 'heightCm', 'weightKg'];
 const RADIO_KEYS = ['sex', 'activity', 'goal'];
@@ -4538,7 +4756,7 @@ function render(container, ctx) {
 return { render };
 })();
 
-const __m15 = (() => {
+const __m17 = (() => {
 // M3a：菜品营养计算。规则见 docs/spec.md §5.6；任务单见 docs/tasks/M3a-data-pipeline.md。
 // 纯函数：config 由调用方传入，不读文件、不碰 DOM、不修改入参。
 const { ValidationError } = __m0;
@@ -4701,7 +4919,7 @@ function dishNutrition(dish, portion, foodIndex, config) {
 return { NUTRIENT_KEYS, indexFoods, dishBasisNutrition, portionFactor, dishNutrition };
 })();
 
-const __m16 = (() => {
+const __m18 = (() => {
 // M10a：比例滑动条的计算。规则见 docs/spec.md §12.2–12.4；任务单见 docs/tasks/M10a-sliders.md。
 // 纯函数：不碰 DOM、不读写 localStorage、不修改入参。
 
@@ -5027,15 +5245,15 @@ function pickDivider(values, k, pos) {
 return { moveDivider, dragLocked, balance, limitOfDivider, limitOfLocked, pickDivider };
 })();
 
-const __m17 = (() => {
+const __m19 = (() => {
 // M5a：各页要显示的数据，数都在这里取整好。规则见 docs/spec.md §8.4；任务单见 docs/tasks/M5a-app-logic.md。
 // 纯函数：不碰 DOM、不修改入参。文字一律取自 ./text.js 的 TEXT。
 const { calcTargets } = __m1;
 const { MEAL_KEYS, validateMeals } = __m2;
-const { portionFactor } = __m15;
+const { portionFactor } = __m17;
 const { mealSlots, cleanTemplates } = __m4;
 const { ValidationError } = __m0;
-const { balance } = __m16;
+const { balance } = __m18;
 const { TEXT } = __m5;
 
 const MAIN_MEAL_SET = new Set(['breakfast', 'lunch', 'dinner']);
@@ -5667,7 +5885,7 @@ function resetDishCounts(mealTemplates, mealKey, config) {
 return { targetsView, mealLabels, mealsView, addSnack, removeSnack, foodDisplayName, planView, wishOptions, dislikeList, addSnackAfter, removeSnackAt, editOptions, dishCountView, setDishCount, resetDishCounts };
 })();
 
-const __m18 = (() => {
+const __m20 = (() => {
 // 比例细条交互工具（design.md §5.7、spec §12.7）：跟手拖动、整行热区、边界抖动与原因提示。
 const { TEXT } = __m5;
 
@@ -6043,15 +6261,15 @@ function attachBarPointer(opts) {
 return { formatLimitReason, shakeHandle, createLimitHint, attachTrackDrag, attachTriTrackPointer, attachBarPointer };
 })();
 
-const __m19 = (() => {
+const __m21 = (() => {
 // 营养目标页（#targets）：个人信息摘要、热量与营养素目标、三项单轨细条（跟手/松手对齐/边界原因）与手动输入联动。
-const { readMacroForm } = __m13;
-const { targetsView } = __m17;
-const { moveDivider, dragLocked, balance, limitOfDivider, limitOfLocked } = __m16;
+const { readMacroForm } = __m15;
+const { targetsView } = __m19;
+const { moveDivider, dragLocked, balance, limitOfDivider, limitOfLocked } = __m18;
 const { navMode } = __m3;
 const { TEXT } = __m5;
-const { el, clear } = __m10;
-const { attachTrackDrag, attachTriTrackPointer, formatLimitReason, shakeHandle, createLimitHint } = __m18;
+const { el, clear } = __m12;
+const { attachTrackDrag, attachTriTrackPointer, formatLimitReason, shakeHandle, createLimitHint } = __m20;
 
 const MACRO_KEYS = ['protein', 'fat', 'carb'];
 const INTEGER_RE = /^\d+$/;
@@ -6600,16 +6818,16 @@ function render(container, ctx) {
 return { render };
 })();
 
-const __m20 = (() => {
+const __m22 = (() => {
 // 三餐比例页（#meals）：跟手滑条、手动输入联动、拖不动原因提示、每餐下加餐入口与删除还回。
 const { defaultMeals } = __m2;
-const { mealsView, addSnackAfter, removeSnackAt, targetsView, dishCountView, setDishCount, resetDishCounts } = __m17;
-const { moveDivider, dragLocked, balance, limitOfDivider, limitOfLocked, pickDivider } = __m16;
+const { mealsView, addSnackAfter, removeSnackAt, targetsView, dishCountView, setDishCount, resetDishCounts } = __m19;
+const { moveDivider, dragLocked, balance, limitOfDivider, limitOfLocked, pickDivider } = __m18;
 const { navMode } = __m3;
 const { TEXT } = __m5;
-const { el, clear } = __m10;
-const { iconLock, iconChevronDown } = __m11;
-const { attachTrackDrag, attachTriTrackPointer, attachBarPointer, formatLimitReason, shakeHandle, createLimitHint } = __m18;
+const { el, clear } = __m12;
+const { iconLock, iconChevronDown } = __m13;
+const { attachTrackDrag, attachTriTrackPointer, attachBarPointer, formatLimitReason, shakeHandle, createLimitHint } = __m20;
 
 const INTEGER_RE = /^\d+$/;
 const MAIN_MEAL_KEYS = new Set(['breakfast', 'lunch', 'dinner']);
@@ -7589,7 +7807,7 @@ function render(container, ctx) {
 return { render };
 })();
 
-const __m21 = (() => {
+const __m23 = (() => {
 // M4：带种子的随机数。规则见 docs/spec.md §6.1；任务单见 docs/tasks/M4-planner.md。
 // 纯函数：不读文件、不碰 DOM；不用系统自带随机函数。
 const { ValidationError } = __m0;
@@ -7641,12 +7859,12 @@ function deriveSeed(seed, index) {
 return { MAX_SEED, validateSeed, createRng, deriveSeed };
 })();
 
-const __m22 = (() => {
+const __m24 = (() => {
 // M4 / M11a：配餐算法与换一换。规则见 docs/spec.md §6、§13；任务单见 docs/tasks/M4-planner.md、M11a-flexible-meals.md。
 // 纯函数：config 由调用方传入，不读文件、不碰 DOM、不修改入参；随机数只用 rng.js。
 const { ValidationError } = __m0;
-const { indexFoods, dishBasisNutrition, portionFactor } = __m15;
-const { validateSeed, createRng, deriveSeed } = __m21;
+const { indexFoods, dishBasisNutrition, portionFactor } = __m17;
+const { validateSeed, createRng, deriveSeed } = __m23;
 const { mealSlots } = __m4;
 
 const MACRO_KEYS = Object.freeze(['kcal', 'protein', 'fat', 'carb']);
@@ -8833,14 +9051,14 @@ function setMealDishes(dayPlan, mealIndex, dishIds, request, config) {
 return { portionOptions, deviations, scoreMeal, checkTolerance, planDay, rerollMeal, swapDish, matchPortion, setMealDishes };
 })();
 
-const __m23 = (() => {
+const __m25 = (() => {
 // M6a / M11a：菜单存档与配餐页的各种操作。规则见 docs/spec.md §9.2–9.4、§13；任务单见 docs/tasks/M6a-plan-actions.md、M11a-flexible-meals.md。
 // 纯函数：不碰 DOM、不读写 localStorage、不修改入参。配餐一律调用 core 的 planDay / rerollMeal / swapDish / setMealDishes。
 const { ValidationError } = __m0;
-const { indexFoods, dishNutrition } = __m15;
-const { planDay, rerollMeal, swapDish, matchPortion, setMealDishes, deviations, scoreMeal, checkTolerance } = __m22;
+const { indexFoods, dishNutrition } = __m17;
+const { planDay, rerollMeal, swapDish, matchPortion, setMealDishes, deviations, scoreMeal, checkTolerance } = __m24;
 const { buildPlanRequest } = __m3;
-const { dragLocked } = __m16;
+const { dragLocked } = __m18;
 
 const NUTRIENT_KEYS = ['kcal', 'protein', 'fat', 'carb', 'fiber'];
 
@@ -9481,9 +9699,9 @@ function restoreMealIn(state, mealIndex, data, config) {
 return { planBasis, snapshotPlan, restoreDayPlan, openPlan, rerollMealIn, swapDishIn, pinDish, unpinDish, dislikeDish, undislikeDish, regeneratePlan, addDishIn, removeDishIn, restoreMealIn };
 })();
 
-const __m24 = (() => {
+const __m26 = (() => {
 // 轻提示与可撤销提示控制器（design.md §5.10）：固定在标签栏上方，换页时随页面容器一并清除。
-const { el, clear } = __m10;
+const { el, clear } = __m12;
 
 const LIGHT_DURATION_MS = 1800;
 const UNDO_DURATION_MS = 5000;
@@ -9602,14 +9820,14 @@ function createToastController(hostEl) {
 return { createToastController };
 })();
 
-const __m25 = (() => {
+const __m27 = (() => {
 // 今日配餐页（#plan）：iOS 扁平分组列表、大头针固定、单道刷新、垃圾桶不想吃与可撤销提示。
-const { openPlan, rerollMealIn, swapDishIn, pinDish, unpinDish, addDishIn, removeDishIn, restoreMealIn, dislikeDish, undislikeDish, regeneratePlan } = __m23;
-const { planView, editOptions, dislikeList } = __m17;
+const { openPlan, rerollMealIn, swapDishIn, pinDish, unpinDish, addDishIn, removeDishIn, restoreMealIn, dislikeDish, undislikeDish, regeneratePlan } = __m25;
+const { planView, editOptions, dislikeList } = __m19;
 const { TEXT } = __m5;
-const { el, clear } = __m10;
-const { iconPin, iconRefresh, iconTrash } = __m11;
-const { createToastController } = __m24;
+const { el, clear } = __m12;
+const { iconPin, iconRefresh, iconTrash } = __m13;
+const { createToastController } = __m26;
 
 const MACRO_KEYS = ['protein', 'fat', 'carb'];
 
@@ -10313,80 +10531,62 @@ function render(container, ctx) {
 return { render };
 })();
 
-const __m26 = (() => {
-// M9a：备份导出导入。规则见 docs/spec.md §11.7；任务单见 docs/tasks/M9a-store-v2.md。
-// 纯函数：不碰 DOM、不读写 localStorage、不修改入参。
-const { parseState, serializeState } = __m6;
+const __m28 = (() => {
+// 设置首页（#settings，spec §14.2）：展示成员管理、导入与导出、外观三个一级入口。
 const { TEXT } = __m5;
+const { el, clear } = __m12;
+const { iconChevronRight } = __m13;
+const { getTheme } = __m11;
 
-function isPlainObject(val) {
-  return Boolean(val) && typeof val === 'object' && !Array.isArray(val);
-}
+/**
+ * 渲染设置首页。
+ * @param {HTMLElement} container
+ */
+function render(container) {
+  const entries = [
+    { href: '#members', title: TEXT.membersPage.title, value: null },
+    { href: '#backup', title: TEXT.backupPage.title, value: null },
+    { href: '#appearance', title: TEXT.appearancePage.title, value: TEXT.appearancePage.options[getTheme()] },
+  ];
 
-/** 把存档变成备份文本。 */
-function exportBackup(state, exportedAt) {
-  const data = JSON.parse(serializeState(state));
-  return JSON.stringify(
-    {
-      app: 'family-meal',
-      type: 'backup',
-      exportedAt,
-      data,
-    },
-    null,
-    2
+  const list = el(
+    'ul',
+    { className: 'grouped-list settings-list' },
+    ...entries.map((entry) =>
+      el(
+        'li',
+        { className: 'settings-item' },
+        el(
+          'a',
+          { href: entry.href, className: 'settings-row' },
+          el('span', { className: 'settings-row-title', text: entry.title }),
+          el(
+            'span',
+            { className: 'settings-row-right' },
+            entry.value ? el('span', { className: 'settings-row-value', text: entry.value }) : null,
+            iconChevronRight()
+          )
+        )
+      )
+    )
+  );
+
+  clear(container);
+  container.append(
+    el(
+      'section',
+      { className: 'page-intro' },
+      el('h2', { className: 'page-title', text: TEXT.settingsPage.title })
+    ),
+    list
   );
 }
-
-/** 备份文件名，如 family-meal-backup-2026-12-01.json。 */
-function backupFileName(exportedAt) {
-  return `family-meal-backup-${String(exportedAt).slice(0, 10)}.json`;
-}
-
-/** 读备份文本，返回 {ok: true, state, memberCount} 或 {ok: false, error}。 */
-function importBackup(text, config) {
-  const errors = TEXT.backup.errors;
-
-  if (typeof text !== 'string' || text.trim().length === 0) {
-    return { ok: false, error: errors.empty };
-  }
-
-  let parsed;
-  try {
-    parsed = JSON.parse(text);
-  } catch {
-    return { ok: false, error: errors.notJson };
-  }
-
-  if (
-    !isPlainObject(parsed) ||
-    parsed.app !== 'family-meal' ||
-    parsed.type !== 'backup' ||
-    !isPlainObject(parsed.data)
-  ) {
-    return { ok: false, error: errors.notBackup };
-  }
-
-  const result = parseState(JSON.stringify(parsed.data), config);
-  if (result.notice === 'corrupt') {
-    return { ok: false, error: errors.damaged };
-  }
-
-  return {
-    ok: true,
-    state: result.state,
-    memberCount: result.state.members.length,
-  };
-}
-return { exportBackup, backupFileName, importBackup };
+return { render };
 })();
 
-const __m27 = (() => {
-// 家庭成员页（#members）：查看、添加、改称呼、删除成员，以及备份导出与导入。
-const { memberList, addMember, renameMember, removeMember } = __m7;
-const { exportBackup, backupFileName, importBackup } = __m26;
-const { TEXT } = __m5;
-const { el, clear } = __m10;
+const __m29 = (() => {
+// 通用模态对话框构建器（成员管理与导入导出共用），点击遮罩层可关闭，关闭后自动从 DOM 移除。
+const { el } = __m12;
 
 /**
  * 构建统一样式的模态对话框，点击遮罩层可关闭，关闭后自动从 DOM 移除。
@@ -10425,16 +10625,49 @@ function createModalDialog(titleId, titleText, triggerBtn) {
 
   return { dialog, titleEl, bodyEl };
 }
+return { createModalDialog };
+})();
+
+const __m30 = (() => {
+// 设置二级页面共用的返回链接（spec §14.2）：指向 #settings，保持至少 44px 点击高度。
+const { TEXT } = __m5;
+const { el } = __m12;
+const { iconChevronLeft } = __m13;
 
 /**
- * 渲染家庭成员页。
+ * 构建“‹ 设置”返回链接。
+ * @returns {HTMLAnchorElement}
+ */
+function settingsBackLink() {
+  return el(
+    'a',
+    {
+      href: '#settings',
+      className: 'back-link',
+    },
+    iconChevronLeft(),
+    el('span', { text: TEXT.settingsPage.title })
+  );
+}
+return { settingsBackLink };
+})();
+
+const __m31 = (() => {
+// 成员管理页（#members）：查看、切换、添加、改称呼、删除家庭成员。
+const { memberList, addMember, renameMember, removeMember } = __m7;
+const { TEXT } = __m5;
+const { el, clear } = __m12;
+const { createModalDialog } = __m29;
+const { settingsBackLink } = __m30;
+
+/**
+ * 渲染成员管理页。
  * @param {HTMLElement} container
  * @param {object} ctx
  */
 function render(container, ctx) {
   const { config } = ctx.data;
   const M = TEXT.membersPage;
-  const B = TEXT.backupPage;
 
   let membersCardEl = null;
 
@@ -10522,7 +10755,6 @@ function render(container, ctx) {
     const nextCard = el(
       'section',
       { className: 'card members-card' },
-      el('h3', { className: 'section-title', text: M.listTitle }),
       el('p', { className: 'section-hint', text: M.intro }),
       el('ul', { className: 'member-list' }, ...rowNodes),
       footerControl
@@ -10779,6 +11011,110 @@ function render(container, ctx) {
     dialog.showModal();
   }
 
+  function draw() {
+    clear(container);
+    container.append(
+      el(
+        'section',
+        { className: 'page-intro' },
+        settingsBackLink(),
+        el('h2', { className: 'page-title', text: M.title })
+      ),
+      el('div', { className: 'card-stack' }, renderMembersCard())
+    );
+  }
+
+  draw();
+}
+return { render };
+})();
+
+const __m32 = (() => {
+// M9a：备份导出导入。规则见 docs/spec.md §11.7；任务单见 docs/tasks/M9a-store-v2.md。
+// 纯函数：不碰 DOM、不读写 localStorage、不修改入参。
+const { parseState, serializeState } = __m6;
+const { TEXT } = __m5;
+
+function isPlainObject(val) {
+  return Boolean(val) && typeof val === 'object' && !Array.isArray(val);
+}
+
+/** 把存档变成备份文本。 */
+function exportBackup(state, exportedAt) {
+  const data = JSON.parse(serializeState(state));
+  return JSON.stringify(
+    {
+      app: 'family-meal',
+      type: 'backup',
+      exportedAt,
+      data,
+    },
+    null,
+    2
+  );
+}
+
+/** 备份文件名，如 family-meal-backup-2026-12-01.json。 */
+function backupFileName(exportedAt) {
+  return `family-meal-backup-${String(exportedAt).slice(0, 10)}.json`;
+}
+
+/** 读备份文本，返回 {ok: true, state, memberCount} 或 {ok: false, error}。 */
+function importBackup(text, config) {
+  const errors = TEXT.backup.errors;
+
+  if (typeof text !== 'string' || text.trim().length === 0) {
+    return { ok: false, error: errors.empty };
+  }
+
+  let parsed;
+  try {
+    parsed = JSON.parse(text);
+  } catch {
+    return { ok: false, error: errors.notJson };
+  }
+
+  if (
+    !isPlainObject(parsed) ||
+    parsed.app !== 'family-meal' ||
+    parsed.type !== 'backup' ||
+    !isPlainObject(parsed.data)
+  ) {
+    return { ok: false, error: errors.notBackup };
+  }
+
+  const result = parseState(JSON.stringify(parsed.data), config);
+  if (result.notice === 'corrupt') {
+    return { ok: false, error: errors.damaged };
+  }
+
+  return {
+    ok: true,
+    state: result.state,
+    memberCount: result.state.members.length,
+  };
+}
+return { exportBackup, backupFileName, importBackup };
+})();
+
+const __m33 = (() => {
+// 导入与导出页（#backup）：导出家庭存档备份，以及通过文件或粘贴导入备份。
+const { exportBackup, backupFileName, importBackup } = __m32;
+const { TEXT } = __m5;
+const { el, clear } = __m12;
+const { createModalDialog } = __m29;
+const { settingsBackLink } = __m30;
+
+/**
+ * 渲染导入与导出页。
+ * @param {HTMLElement} container
+ * @param {object} ctx
+ */
+function render(container, ctx) {
+  const { config } = ctx.data;
+  const B = TEXT.backupPage;
+  const M = TEXT.membersPage;
+
   /**
    * 打开“导入备份确认”对话框。
    * @param {{state: object, memberCount: number}} result
@@ -10807,6 +11143,7 @@ function render(container, ctx) {
         click: () => {
           dialog.close();
           ctx.replaceFamily(result.state);
+          // 确认导入后留在导入与导出页，重绘以清空文本框并在顶部提示导入结果。
           draw();
           ctx.notify(B.imported(result.memberCount));
         },
@@ -10826,7 +11163,7 @@ function render(container, ctx) {
   }
 
   /**
-   * 构建“备份与恢复”卡片。
+   * 构建导入与导出卡片。
    */
   function buildBackupCard() {
     let lastExportText = '';
@@ -10984,7 +11321,6 @@ function render(container, ctx) {
     return el(
       'section',
       { className: 'card backup-card' },
-      el('h3', { className: 'section-title', text: B.title }),
       el('p', { className: 'section-hint', text: B.intro }),
       el('div', { className: 'backup-section' }, exportBtn, exportPanel),
       el(
@@ -11007,9 +11343,10 @@ function render(container, ctx) {
       el(
         'section',
         { className: 'page-intro' },
-        el('h2', { className: 'page-title', text: M.title })
+        settingsBackLink(),
+        el('h2', { className: 'page-title', text: B.title })
       ),
-      el('div', { className: 'card-stack' }, renderMembersCard(), buildBackupCard())
+      buildBackupCard()
     );
   }
 
@@ -11018,35 +11355,118 @@ function render(container, ctx) {
 return { render };
 })();
 
-const __m28 = (() => {
+const __m34 = (() => {
+// 外观设置页（#appearance，spec §14.3）：提供跟随系统、浅色、深色三个单选项，选中后立即生效并保存。
+const { THEMES } = __m9;
+const { TEXT } = __m5;
+const { el, clear } = __m12;
+const { saveTheme } = __m10;
+const { applyTheme, getTheme } = __m11;
+const { settingsBackLink } = __m30;
+
+/**
+ * 渲染外观设置页。
+ * @param {HTMLElement} container
+ */
+function render(container) {
+  const A = TEXT.appearancePage;
+  const current = getTheme();
+
+  const saveWarnEl = el('p', {
+    className: 'field-warning',
+    role: 'status',
+    text: A.saveFailed,
+    hidden: true,
+  });
+
+  const cards = THEMES.map((value) => {
+    const radio = el('input', {
+      type: 'radio',
+      name: 'theme',
+      value,
+      checked: value === current,
+      on: {
+        change: (e) => {
+          if (!e.target.checked) {
+            return;
+          }
+          // 立即切换界面主题，再尝试写入本机存储；写不进时保留当前显示并提示用户。
+          applyTheme(value);
+          saveWarnEl.hidden = saveTheme(value);
+        },
+      },
+    });
+
+    return el(
+      'label',
+      { className: 'radio-card' },
+      radio,
+      el('span', { className: 'radio-body' }, el('span', { className: 'radio-title', text: A.options[value] }))
+    );
+  });
+
+  const card = el(
+    'section',
+    { className: 'card' },
+    el(
+      'fieldset',
+      { className: 'field-group radio-fieldset' },
+      el('legend', { className: 'sr-only', text: A.title }),
+      el('div', { className: 'radio-list' }, ...cards),
+      saveWarnEl
+    )
+  );
+
+  clear(container);
+  container.append(
+    el(
+      'section',
+      { className: 'page-intro' },
+      settingsBackLink(),
+      el('h2', { className: 'page-title', text: A.title })
+    ),
+    card
+  );
+}
+return { render };
+})();
+
+const __m35 = (() => {
 // 页面入口：加载数据与存档、管理 hash 路由、引导步骤条 / 底部标签栏、顶部成员按钮与全局提示。
-const { STEPS, TABS, furthestStep, resolveRoute, navMode } = __m3;
+const { STEPS, TABS, tabOf, furthestStep, resolveRoute, navMode } = __m3;
 const { memberSlice, applySlice, memberList, switchMember } = __m7;
 const { TEXT } = __m5;
 const { loadData } = __m8;
-const { loadState, saveState } = __m9;
-const { el, clear } = __m10;
-const { createMemberMenu } = __m12;
-const { iconTabPlan, iconTabTargets, iconTabMeals, iconTabSettings, iconChevronDown } = __m11;
-const { render: renderProfile } = __m14;
-const { render: renderTargets } = __m19;
-const { render: renderMeals } = __m20;
-const { render: renderPlan } = __m25;
-const { render: renderMembers } = __m27;
+const { loadState, saveState, loadTheme } = __m10;
+const { applyTheme, getTheme } = __m11;
+const { el, clear } = __m12;
+const { createMemberMenu } = __m14;
+const { iconTabPlan, iconTabTargets, iconTabMeals, iconTabSettings, iconChevronDown } = __m13;
+const { render: renderProfile } = __m16;
+const { render: renderTargets } = __m21;
+const { render: renderMeals } = __m22;
+const { render: renderPlan } = __m27;
+const { render: renderSettings } = __m28;
+const { render: renderMembers } = __m31;
+const { render: renderBackup } = __m33;
+const { render: renderAppearance } = __m34;
 
 const PAGE_RENDERERS = {
   profile: renderProfile,
   targets: renderTargets,
   meals: renderMeals,
   plan: renderPlan,
+  settings: renderSettings,
   members: renderMembers,
+  backup: renderBackup,
+  appearance: renderAppearance,
 };
 
 const TAB_ICONS = {
   plan: iconTabPlan,
   targets: iconTabTargets,
   meals: iconTabMeals,
-  members: iconTabSettings,
+  settings: iconTabSettings,
 };
 
 const titleEl = document.getElementById('app-title');
@@ -11064,6 +11484,18 @@ titleEl.textContent = TEXT.appName;
 stepsEl.setAttribute('aria-label', TEXT.stepsLabel);
 tabsEl.setAttribute('aria-label', TEXT.tabs.label);
 disclaimerEl.textContent = TEXT.disclaimer;
+
+// 启动时立刻应用已存外观并监听系统深浅色变化；监听使用内存中的当前选项，避免禁写时丢选择。
+applyTheme(loadTheme());
+if (typeof window.matchMedia === 'function') {
+  const colorSchemeQuery = window.matchMedia('(prefers-color-scheme: dark)');
+  const onSystemSchemeChange = () => applyTheme(getTheme());
+  if (typeof colorSchemeQuery.addEventListener === 'function') {
+    colorSchemeQuery.addEventListener('change', onSystemSchemeChange);
+  } else if (typeof colorSchemeQuery.addListener === 'function') {
+    colorSchemeQuery.addListener(onSystemSchemeChange);
+  }
+}
 
 function showStatusMessage(text, isError = false) {
   clear(mainEl);
@@ -11134,9 +11566,10 @@ async function boot() {
 
   function renderTabs(currentRoute) {
     clear(tabsEl);
+    const activeTab = tabOf(currentRoute);
     const inner = el('div', { className: 'tab-bar-inner' });
     for (const tab of TABS) {
-      const isCurrent = tab === currentRoute;
+      const isCurrent = tab === activeTab;
       const makeIcon = TAB_ICONS[tab];
       inner.append(
         el(
@@ -11144,7 +11577,8 @@ async function boot() {
           {
             href: `#${tab}`,
             className: `tab-item${isCurrent ? ' is-current' : ''}`,
-            'aria-current': isCurrent ? 'page' : null,
+            // 二级页面时仍高亮所属标签，但不标记为该标签本身（spec §14.1）。
+            'aria-current': isCurrent ? (tab === currentRoute ? 'page' : 'true') : null,
           },
           makeIcon ? makeIcon() : null,
           el('span', { className: 'tab-label', text: TEXT.tabs[tab] })
