@@ -3184,6 +3184,7 @@ const TEXT = deepFreeze({
       ageInteger: '年龄请填整数',
       ageRange: (min, max) => `成人请填 ${min}–${max} 岁`,
       childAgeRange: (min, max) => `儿童青少年请填 ${min}–${max} 岁`,
+      childActivity: '请选择活动水平',
       heightRange: (min, max) => `身高请按厘米填写（${min}–${max}）`,
       weightRange: (min, max) => `体重请按公斤填写（${min}–${max}）`,
       activity: '请选择活动量',
@@ -5040,7 +5041,7 @@ function readChildForm(fields, config) {
     if (hasOwnKey(config.child.activity, src.activity)) {
       values.activity = src.activity;
     } else {
-      errors.activity = E.activity;
+      errors.activity = E.childActivity;
     }
   }
 
