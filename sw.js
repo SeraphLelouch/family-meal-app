@@ -1,4 +1,4 @@
-const CACHE_NAME = "family-meal-5ef9b4dea12e";
+const CACHE_NAME = "family-meal-cea82ea81220";
 const CACHE_PREFIX = "family-meal-";
 const ASSETS = ["./","index.html","manifest.webmanifest","icon-180.png","icon-192.png","icon-512.png"];
 
