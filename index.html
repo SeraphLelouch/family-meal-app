@@ -394,7 +394,7 @@ body.has-tab-bar .app-shell {
   max-width: 480px;
   margin: 0 auto;
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
 }
 
 .tab-item {
@@ -2798,6 +2798,294 @@ body.has-tab-bar .toast-host {
   color: var(--text);
   line-height: 1.4;
 }
+
+/* ---------- M15a：热量速查 ---------- */
+
+.stepper-lookup {
+  grid-column: 1 / -1;
+  justify-self: end;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 6px 4px;
+  background: transparent;
+  color: var(--primary);
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.stepper-lookup.is-current {
+  font-weight: 600;
+}
+
+.lookup-toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.lookup-input {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 48px;
+  padding: 0 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 17px;
+  line-height: 1.3;
+}
+
+.lookup-input::placeholder {
+  color: var(--text-muted);
+}
+
+.lookup-kinds {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.lookup-kind {
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.2;
+  cursor: pointer;
+}
+
+.lookup-kind[aria-pressed="true"] {
+  border-color: var(--primary);
+  background: var(--primary);
+  color: var(--on-primary);
+  font-weight: 600;
+}
+
+.lookup-results {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.lookup-empty,
+.lookup-more {
+  margin: 4px 0 0;
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.lookup-list {
+  padding-left: 0;
+}
+
+.lookup-item + .lookup-item {
+  border-top: 0.5px solid var(--separator);
+}
+
+.lookup-row {
+  width: 100%;
+  min-height: 52px;
+  padding: 10px 16px;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.lookup-row:active {
+  background: var(--surface-muted);
+}
+
+.lookup-row-main {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.lookup-row-name {
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.lookup-tag {
+  flex: 0 0 auto;
+  padding: 2px 7px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-muted);
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.lookup-row-kcal {
+  flex: 0 0 auto;
+  white-space: nowrap;
+  font-size: 15px;
+  color: var(--text-muted);
+}
+
+.lookup-detail {
+  padding: 12px 16px 14px;
+  background: var(--surface-muted);
+  border-top: 0.5px solid var(--separator);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.lookup-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.lookup-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  flex: 1 1 auto;
+}
+
+.lookup-preset {
+  min-height: 44px;
+  padding: 6px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.lookup-preset[aria-pressed="true"] {
+  border-color: var(--primary);
+  background: var(--primary);
+  color: var(--on-primary);
+  font-weight: 600;
+}
+
+.lookup-amount-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: 0 0 auto;
+}
+
+.lookup-amount {
+  width: 78px;
+  min-height: 44px;
+  padding: 6px 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 16px;
+  text-align: right;
+}
+
+.lookup-unit {
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.lookup-detail-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.lookup-amount-error {
+  margin: 0;
+}
+
+.lookup-kcal {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.lookup-macros {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 12px;
+}
+
+.lookup-macro-cell {
+  margin: 0;
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.lookup-macro-name {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.lookup-macro-val {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.lookup-share {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--primary);
+}
+
+.lookup-ingredients {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.lookup-ingredients-title {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.lookup-ingredients-text {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.lookup-edible {
+  margin: 0;
+  font-size: 13px;
+  color: var(--text-muted);
+}
 </style>
   <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#000000">
   <meta name="theme-color" content="#f2f2f7">
@@ -2831,7 +3119,7 @@ body.has-tab-bar .toast-host {
   <nav id="app-tabs" class="tab-bar" hidden></nav>
   <noscript>需要开启 JavaScript 才能使用本工具。</noscript>
   <script type="application/json" id="app-data">{"config":{"version":1,"_说明":"所有系数、范围、容差都在这里，代码里不许写死。pendingReview 列出的项在 M1 开工前由用户对照中国 DRIs / 膳食指南原文核对，核对后从列表删除。","pendingReview":[],"reviewLog":["2026-11-27 用户核对，按原值采用：activity.*.factor、goal.cut/bulk.factor、macroPct.range、meals.*.recommended","2026-12-05 用户核对 DRIs 2023 附表 3-1、3-2、3-3、3-4、3-5、3-7、3-9 和膳食指南 2022 表 1-38、表 2-8，采用 toddler.eer、toddler.proteinRniG、toddler.macroPct.fat；用户决定 toddler.meals、幼儿不填身高体重、幼儿年龄按岁加月填","2026-12-05 用户核对 DRIs 2023 附表 3-1、3-2、3-3、3-4、3-5、3-7、3-9 和膳食指南 2022 学龄前儿童、学龄儿童两节，采用 child.eer、child.proteinRniG；用户决定成员类型“儿童青少年”、活动水平三档、4–5 岁沿用幼儿的分餐和菜谱规则、儿童青少年不填身高体重、只填整岁"],"age":{"min":18,"max":65},"input":{"_说明":"只用于界面表单，防止单位填错（如身高填 1.75、体重填斤）；计算本身只要求 > 0","heightCm":[100,250],"weightKg":[30,250]},"members":{"max":8,"nameMaxLength":12},"ui":{"sliderStep":5},"bmr":{"formula":"mifflin-st-jeor","sexConstant":{"male":5,"female":-161}},"activity":{"sedentary":{"label":"久坐","desc":"基本不运动","factor":1.2},"light":{"label":"轻度","desc":"每周运动 1–3 次","factor":1.375},"moderate":{"label":"中度","desc":"每周 3–5 次","factor":1.55},"heavy":{"label":"重度","desc":"每周 6–7 次或体力劳动","factor":1.725}},"goal":{"cut":{"label":"减脂","factor":0.85},"maintain":{"label":"维持","factor":1},"bulk":{"label":"增肌","factor":1.1}},"kcalPerGram":{"protein":4,"fat":9,"carb":4},"dishCategories":["staple","protein","dairy","meat","veg","soup","fruit","nut"],"dishTags":{"seasons":["spring","summer","autumn","winter"],"avoidFor":["toddler"],"healthTags":["highSodium","lowSaltFriendly"]},"nutrition":{"oilFoodId":"f_oil_salad","sugarFoodId":"f_sugar_white"},"dataCheck":{"energyWarnRatio":0.35,"energyWarnMinKcal":20,"minDishesPerSlotWarn":3},"macroPct":{"default":{"protein":15,"fat":25,"carb":60},"range":{"protein":[10,20],"fat":[20,30],"carb":[50,65]}},"toddler":{"_说明":"1–3 岁幼儿（spec §15）。eer、proteinRniG 取自 DRIs 2023 附表 3-1、3-2；macroPct.fat 是附表 3-3 的 35%E（AI）；carb 在附表 3-4 的 50–65%E 内；protein 15%E 是设计值（书里 1–3 岁没有 %E 范围），保证不低于 RNI；meals 由用户 2026-12-05 决定。","age":{"min":1,"below":4},"eer":{"1":{"male":900,"female":800},"2":{"male":1100,"female":1000},"3":{"male":1250,"female":1150}},"proteinRniG":{"1":25,"2":25,"3":30},"macroPct":{"protein":15,"fat":35,"carb":50},"meals":[{"key":"breakfast","pct":25},{"key":"snack","pct":10},{"key":"lunch","pct":30},{"key":"snack","pct":10},{"key":"dinner","pct":25}],"portionMinFactor":0.5},"child":{"_说明":"4–17 岁儿童青少年（spec §16）。eer、proteinRniG 取自 DRIs 2023 附表 3-1、3-2；eer、proteinRniG 的键是年龄组起点（岁），12 管 12–14 岁，15 管 15–17 岁；4、5 岁只有中等活动水平（PAL Ⅱ）；activity 的三档对应 PAL Ⅰ/Ⅱ/Ⅲ；preschoolBelow 以下按学龄前处理（用户 2026-12-05 决定）。","age":{"min":4,"max":17},"preschoolBelow":6,"activity":{"low":{"label":"低","desc":"大多坐着，很少运动"},"mid":{"label":"中","desc":"上学、课间活动和体育课"},"high":{"label":"高","desc":"每天运动 1 小时以上或常参加训练"}},"eer":{"4":{"male":{"mid":1300},"female":{"mid":1250}},"5":{"male":{"mid":1400},"female":{"mid":1300}},"6":{"male":{"low":1400,"mid":1600,"high":1800},"female":{"low":1300,"mid":1450,"high":1650}},"7":{"male":{"low":1500,"mid":1700,"high":1900},"female":{"low":1350,"mid":1550,"high":1750}},"8":{"male":{"low":1600,"mid":1850,"high":2100},"female":{"low":1450,"mid":1700,"high":1900}},"9":{"male":{"low":1700,"mid":1950,"high":2200},"female":{"low":1550,"mid":1800,"high":2000}},"10":{"male":{"low":1800,"mid":2050,"high":2300},"female":{"low":1650,"mid":1900,"high":2100}},"11":{"male":{"low":1900,"mid":2200,"high":2450},"female":{"low":1750,"mid":2000,"high":2250}},"12":{"male":{"low":2300,"mid":2600,"high":2900},"female":{"low":1950,"mid":2200,"high":2450}},"15":{"male":{"low":2600,"mid":2950,"high":3300},"female":{"low":2100,"mid":2350,"high":2650}}},"proteinRniG":{"4":{"male":30,"female":30},"5":{"male":30,"female":30},"6":{"male":35,"female":35},"7":{"male":40,"female":40},"8":{"male":40,"female":40},"9":{"male":45,"female":45},"10":{"male":50,"female":50},"11":{"male":55,"female":55},"12":{"male":70,"female":60},"15":{"male":75,"female":60}}},"meals":{"maxSnacks":2,"breakfast":{"label":"早餐","recommended":[25,30],"hard":[0,100],"default":30},"lunch":{"label":"午餐","recommended":[30,40],"hard":[0,100],"default":40},"dinner":{"label":"晚餐","recommended":[30,35],"hard":[0,100],"default":30},"snack":{"label":"加餐","recommended":[5,10],"hard":[0,100],"default":5}},"planner":{"tolerance":{"kcal":0.1,"macro":0.2},"candidatesPerMeal":200,"stapleStepG":25,"portionStep":0.25,"scoreWeights":{"kcal":2,"protein":1,"fat":1,"carb":1},"maxGenerateMs":500,"maxLikesPerMeal":3,"pickKcalTolerance":0.05,"macroToleranceMeals":["breakfast","lunch","dinner"],"portionScales":{"up":[2,3],"down":[0.5]},"exhaustiveMaxDishes":4,"swapFallbackTop":3,"maxDishesPerMeal":8,"templateLimits":{"breakfast":{"staple":[0,2],"protein":[0,2],"dairy":[0,2]},"lunch":{"staple":[0,1],"meat":[0,3],"veg":[0,3],"soup":[0,1]},"dinner":{"staple":[0,1],"meat":[0,3],"veg":[0,3],"soup":[0,1]}},"templates":{"breakfast":[{"category":"staple","min":1,"max":1},{"category":"protein","min":1,"max":1},{"category":"dairy","min":1,"max":1}],"lunch":[{"category":"staple","min":1,"max":1},{"category":"meat","min":1,"max":1},{"category":"veg","min":1,"max":1},{"category":"soup","min":0,"max":0}],"dinner":[{"category":"staple","min":1,"max":1},{"category":"meat","min":1,"max":1},{"category":"veg","min":1,"max":1},{"category":"soup","min":0,"max":0}],"snack":[{"category":["fruit","dairy","nut"],"min":1,"max":2}]},"seasonWeight":2,"lowSaltWeight":2},"family":{"_说明":"家庭合餐（spec §17）。portionScales：合餐时每一顿把这些倍率都试一遍取最好的，2026-12-06 模拟 2–8 人、早餐只有幼儿吃、每餐 3 荤 3 素 1 汤等组合各 30 天，全部达标，一天最慢约 110 ms；templateSuggestions：没设置合餐菜数时按勾选人数建议，取 minMembers 不大于人数的最后一项，都不满足就用默认菜数（1 荤 1 素）。","minMembers":2,"mainMeals":["breakfast","lunch","dinner"],"portionScales":[0.5,1,1.5,2,2.5,3,3.5,4,4.5,5,5.5,6],"templateSuggestions":[{"minMembers":3,"templates":{"lunch":{"meat":2,"veg":2,"soup":1},"dinner":{"meat":2,"veg":2,"soup":1}}}]}},"foods":[{"id":"f_oil_salad","name":"色拉油","foodCode":"192014","category":"植物油-植物油","edible":100,"source":"sanotsu@d15675c","per100g":{"kcal":898,"protein":0,"fat":99.8,"carb":0,"fiber":null},"verified":true},{"id":"f_rice","name":"稻米（代表值）","displayName":"大米","foodCode":"012001x","category":"谷类及其制品-稻米","edible":100,"source":"sanotsu@d15675c","per100g":{"kcal":346,"protein":7.9,"fat":0.9,"carb":77.2,"fiber":0.6},"verified":true},{"id":"f_millet","name":"小米","foodCode":"015101","category":"谷类及其制品-小米黄米","edible":100,"source":"sanotsu@d15675c","per100g":{"kcal":361,"protein":9,"fat":3.1,"carb":75.1,"fiber":1.6},"verified":false},{"id":"f_noodles","name":"挂面（代表值）","foodCode":"011301x","category":"谷类及其制品-小麦","edible":100,"source":"sanotsu@d15675c","per100g":{"kcal":353,"protein":11.4,"fat":0.9,"carb":75.1,"fiber":0.9},"verified":true},{"id":"f_mantou","name":"馒头（代表值）","foodCode":"011404x","category":"谷类及其制品-小麦","edible":100,"source":"sanotsu@d15675c","per100g":{"kcal":223,"protein":7,"fat":1.1,"carb":47,"fiber":1.3},"verified":true},{"id":"f_oats","name":"燕麦","foodCode":"019012","category":"谷类及其制品-其他","edible":100,"source":"sanotsu@d15675c","per100g":{"kcal":338,"protein":10.1,"fat":0.2,"carb":77.4,"fiber":6},"verified":true},{"id":"f_sweet_potato","name":"甘薯（红心）［山芋、红薯］","displayName":"红薯","foodCode":"021205","category":"薯类淀粉及其制品-薯类","edible":90,"source":"sanotsu@d15675c","per100g":{"kcal":61,"protein":0.7,"fat":0.2,"carb":15.3,"fiber":null},"verified":false},{"id":"f_egg","name":"鸡蛋（代表值）","foodCode":"111101x","category":"蛋类及其制品-鸡蛋","edible":87,"source":"sanotsu@d15675c","per100g":{"kcal":139,"protein":13.1,"fat":8.6,"carb":2.4,"fiber":0},"verified":true},{"id":"f_tofu","name":"豆腐（代表值）","foodCode":"031301x","category":"干豆类及其制品-大豆","edible":100,"source":"sanotsu@d15675c","per100g":{"kcal":84,"protein":6.6,"fat":5.3,"carb":3.4,"fiber":null},"verified":true},{"id":"f_tofu_dried","name":"豆腐干（代表值）","displayName":"香干","foodCode":"031510x","category":"干豆类及其制品-大豆","edible":100,"source":"sanotsu@d15675c","per100g":{"kcal":197,"protein":14.9,"fat":11.3,"carb":9.6,"fiber":null},"verified":false},{"id":"f_milk","name":"纯牛奶（代表值，全脂）","foodCode":"101101x","category":"乳类及其制品-液态乳","edible":100,"source":"sanotsu@d15675c","per100g":{"kcal":65,"protein":3.3,"fat":3.6,"carb":4.9,"fiber":0},"verified":true},{"id":"f_yogurt","name":"酸奶（代表值，全脂）","foodCode":"103001x","category":"乳类及其制品-酸奶","edible":100,"source":"sanotsu@d15675c","per100g":{"kcal":86,"protein":2.8,"fat":2.6,"carb":12.9,"fiber":null},"verified":false},{"id":"f_soy_milk","name":"豆浆","foodCode":"031405","category":"干豆类及其制品-大豆","edible":100,"source":"sanotsu@d15675c","per100g":{"kcal":31,"protein":3,"fat":1.6,"carb":1.2,"fiber":null},"verified":true},{"id":"f_chicken_breast","name":"鸡胸脯肉","displayName":"鸡胸肉","foodCode":"091112","category":"禽肉类及其制品-鸡","edible":100,"source":"sanotsu@d15675c","per100g":{"kcal":118,"protein":24.6,"fat":1.9,"carb":0.6,"fiber":0},"verified":true},{"id":"f_chicken_leg","name":"鸡腿","foodCode":"091113","category":"禽肉类及其制品-鸡","edible":74,"source":"sanotsu@d15675c","per100g":{"kcal":146,"protein":20.2,"fat":7.2,"carb":0,"fiber":0},"verified":true},{"id":"f_pork_lean","name":"猪肉（瘦，fat8g）","displayName":"瘦猪肉","foodCode":"081110x","category":"畜肉类及其制品-猪","edible":100,"source":"sanotsu@d15675c","per100g":{"kcal":153,"protein":20.7,"fat":7.8,"carb":0,"fiber":0},"verified":true},{"id":"f_beef_lean","name":"牛肉（代表值，瘦，fat3g）","displayName":"瘦牛肉","foodCode":"082108x","category":"畜肉类及其制品-牛","edible":100,"source":"sanotsu@d15675c","per100g":{"kcal":113,"protein":21.3,"fat":2.5,"carb":1.3,"fiber":0},"verified":true},{"id":"f_bass","name":"鲈鱼［鲈花］","foodCode":"121226","category":"鱼虾蟹贝类-鱼","edible":58,"source":"sanotsu@d15675c","per100g":{"kcal":105,"protein":18.6,"fat":3.4,"carb":0,"fiber":0},"verified":true},{"id":"f_shrimp","name":"对虾","displayName":"虾仁","foodCode":"122106","category":"鱼虾蟹贝类-虾","edible":61,"source":"sanotsu@d15675c","per100g":{"kcal":93,"protein":18.6,"fat":0.8,"carb":2.8,"fiber":0},"verified":true},{"id":"f_shrimp_dried","name":"虾皮","foodCode":"122205","category":"鱼虾蟹贝类-虾","edible":100,"source":"sanotsu@d15675c","per100g":{"kcal":153,"protein":30.7,"fat":2.2,"carb":2.5,"fiber":0},"verified":false},{"id":"f_spinach","name":"菠菜（鲜）［赤根菜］","foodCode":"045301","category":"蔬菜类及其制品-嫩茎叶花菜类","edible":89,"source":"sanotsu@d15675c","per100g":{"kcal":28,"protein":2.6,"fat":0.3,"carb":4.5,"fiber":1.7},"verified":true},{"id":"f_youmaicai","name":"油麦菜","foodCode":"045334","category":"蔬菜类及其制品-嫩茎叶花菜类","edible":81,"source":"sanotsu@d15675c","per100g":{"kcal":12,"protein":1.1,"fat":0.4,"carb":2.1,"fiber":null},"verified":false},{"id":"f_pakchoi","name":"小白菜［青菜］","foodCode":"045120","category":"蔬菜类及其制品-嫩茎叶花菜类","edible":94,"source":"sanotsu@d15675c","per100g":{"kcal":14,"protein":1.4,"fat":0.3,"carb":2.4,"fiber":null},"verified":false},{"id":"f_lettuce","name":"生菜［叶用莴苣］","foodCode":"045333","category":"蔬菜类及其制品-嫩茎叶花菜类","edible":94,"source":"sanotsu@d15675c","per100g":{"kcal":12,"protein":1.6,"fat":0.4,"carb":1.1,"fiber":null},"verified":false},{"id":"f_water_spinach","name":"蕹菜［空心菜、藤藤菜］","displayName":"空心菜","foodCode":"045337","category":"蔬菜类及其制品-嫩茎叶花菜类","edible":100,"source":"sanotsu@d15675c","per100g":{"kcal":19,"protein":2.2,"fat":0.2,"carb":4,"fiber":null},"verified":false},{"id":"f_choy_sum","name":"白菜薹［菜薹，菜心］","displayName":"菜心","foodCode":"045108","category":"蔬菜类及其制品-嫩茎叶花菜类","edible":84,"source":"sanotsu@d15675c","per100g":{"kcal":28,"protein":2.8,"fat":0.5,"carb":4,"fiber":1.7},"verified":false},{"id":"f_broccoli","name":"西兰花［绿菜花］","foodCode":"045217","category":"蔬菜类及其制品-嫩茎叶花菜类","edible":83,"source":"sanotsu@d15675c","per100g":{"kcal":27,"protein":3.5,"fat":0.6,"carb":3.7,"fiber":null},"verified":true},{"id":"f_chinese_cabbage","name":"大白菜（代表值）","foodCode":"045101x","category":"蔬菜类及其制品-嫩茎叶花菜类","edible":89,"source":"sanotsu@d15675c","per100g":{"kcal":20,"protein":1.6,"fat":0.2,"carb":3.4,"fiber":0.9},"verified":false},{"id":"f_cabbage","name":"结球甘蓝（绿）［圆白菜］","displayName":"圆白菜","foodCode":"045210","category":"蔬菜类及其制品-嫩茎叶花菜类","edible":86,"source":"sanotsu@d15675c","per100g":{"kcal":17,"protein":0.9,"fat":0.2,"carb":4,"fiber":null},"verified":true},{"id":"f_tomato","name":"番茄［西红柿］","foodCode":"043119","category":"蔬菜类及其制品-茄果瓜菜类","edible":97,"source":"sanotsu@d15675c","per100g":{"kcal":15,"protein":0.9,"fat":0.2,"carb":3.3,"fiber":null},"verified":false},{"id":"f_cucumber","name":"黄瓜（鲜）［胡瓜］","foodCode":"043208","category":"蔬菜类及其制品-茄果瓜菜类","edible":92,"source":"sanotsu@d15675c","per100g":{"kcal":16,"protein":0.8,"fat":0.2,"carb":2.9,"fiber":0.5},"verified":false},{"id":"f_eggplant","name":"茄子（代表值）","foodCode":"043101x","category":"蔬菜类及其制品-茄果瓜菜类","edible":93,"source":"sanotsu@d15675c","per100g":{"kcal":23,"protein":1.1,"fat":0.2,"carb":4.9,"fiber":1.3},"verified":false},{"id":"f_zucchini","name":"西葫芦","foodCode":"043218","category":"蔬菜类及其制品-茄果瓜菜类","edible":73,"source":"sanotsu@d15675c","per100g":{"kcal":19,"protein":0.8,"fat":0.2,"carb":3.8,"fiber":0.6},"verified":false},{"id":"f_potato","name":"马铃薯［土豆、洋芋］","displayName":"土豆","foodCode":"021101","category":"薯类淀粉及其制品-薯类","edible":94,"source":"sanotsu@d15675c","per100g":{"kcal":81,"protein":2.6,"fat":0.2,"carb":17.8,"fiber":1.1},"verified":true},{"id":"f_carrot","name":"胡萝卜（红）［金笋，丁香萝卜］","foodCode":"041201","category":"蔬菜类及其制品-根菜类","edible":96,"source":"sanotsu@d15675c","per100g":{"kcal":39,"protein":1,"fat":0.2,"carb":8.8,"fiber":1.1},"verified":false},{"id":"f_bell_pepper","name":"甜椒［灯笼椒、柿子椒］","displayName":"青椒","foodCode":"043124","category":"蔬菜类及其制品-茄果瓜菜类","edible":82,"source":"sanotsu@d15675c","per100g":{"kcal":18,"protein":1,"fat":0.2,"carb":3.8,"fiber":null},"verified":false},{"id":"f_celery","name":"芹菜茎","displayName":"芹菜","foodCode":"045312","category":"蔬菜类及其制品-嫩茎叶花菜类","edible":67,"source":"sanotsu@d15675c","per100g":{"kcal":22,"protein":1.2,"fat":0.2,"carb":4.5,"fiber":1.2},"verified":false},{"id":"f_winter_melon","name":"冬瓜","foodCode":"043221","category":"蔬菜类及其制品-茄果瓜菜类","edible":80,"source":"sanotsu@d15675c","per100g":{"kcal":10,"protein":0.3,"fat":0.2,"carb":2.4,"fiber":null},"verified":false},{"id":"f_white_radish","name":"白萝卜（圆）","foodCode":"041112","category":"蔬菜类及其制品-根菜类","edible":94,"source":"sanotsu@d15675c","per100g":{"kcal":16,"protein":0.7,"fat":0.2,"carb":3.6,"fiber":1},"verified":false},{"id":"f_shiitake","name":"香菇（鲜）［香蕈，冬菇］","foodCode":"051019","category":"菌藻类-菌类","edible":100,"source":"sanotsu@d15675c","per100g":{"kcal":26,"protein":2.2,"fat":0.3,"carb":5.2,"fiber":3.3},"verified":false},{"id":"f_wood_ear","name":"木耳（水发）［黑木耳，云耳］","displayName":"水发木耳","foodCode":"051014","category":"菌藻类-菌类","edible":100,"source":"sanotsu@d15675c","per100g":{"kcal":27,"protein":1.5,"fat":0.2,"carb":6,"fiber":2.6},"verified":false},{"id":"f_enoki","name":"金针菇（鲜）［智力菇］","foodCode":"051008","category":"菌藻类-菌类","edible":100,"source":"sanotsu@d15675c","per100g":{"kcal":32,"protein":2.4,"fat":0.4,"carb":6,"fiber":2.7},"verified":false},{"id":"f_seaweed","name":"紫菜（干）","displayName":"干紫菜","foodCode":"052008","category":"菌藻类-藻类","edible":100,"source":"sanotsu@d15675c","per100g":{"kcal":250,"protein":26.7,"fat":1.1,"carb":44.1,"fiber":21.6},"verified":false},{"id":"f_apple","name":"苹果（代表值）","foodCode":"061101x","category":"水果类及其制品-仁果类","edible":85,"source":"sanotsu@d15675c","per100g":{"kcal":53,"protein":0.4,"fat":0.2,"carb":13.7,"fiber":1.7},"verified":false},{"id":"f_banana","name":"香蕉［甘蕉］","foodCode":"065033","category":"水果类及其制品-热带亚热带水果","edible":59,"source":"sanotsu@d15675c","per100g":{"kcal":93,"protein":1.4,"fat":0.2,"carb":22,"fiber":1.2},"verified":false},{"id":"f_walnut","name":"核桃（干）［胡桃］","displayName":"核桃仁","foodCode":"071004","category":"坚果种子类-树坚果","edible":43,"source":"sanotsu@d15675c","per100g":{"kcal":646,"protein":14.9,"fat":58.8,"carb":19.1,"fiber":9.5},"verified":false},{"id":"f_almond","name":"杏仁（原味）","foodCode":"071017","category":"坚果种子类-树坚果","edible":100,"source":"sanotsu@d15675c","per100g":{"kcal":596,"protein":21.3,"fat":50.6,"carb":19.7,"fiber":11.8},"verified":false},{"id":"f_peanut","name":"花生仁（生）","displayName":"花生米","foodCode":"072004","category":"坚果种子类-种子","edible":100,"source":"sanotsu@d15675c","per100g":{"kcal":574,"protein":24.8,"fat":44.3,"carb":21.7,"fiber":5.5},"verified":true},{"id":"f_corn_fresh","name":"玉米（鲜）","displayName":"鲜玉米","foodCode":"013101","category":"谷类及其制品-玉米","edible":46,"source":"sanotsu@d15675c","per100g":{"kcal":112,"protein":4,"fat":1.2,"carb":22.8,"fiber":2.9},"verified":false},{"id":"f_huajuan","name":"花卷","foodCode":"011401","category":"谷类及其制品-小麦","edible":100,"source":"sanotsu@d15675c","per100g":{"kcal":214,"protein":6.4,"fat":1,"carb":45.6,"fiber":1.5},"verified":false},{"id":"f_buckwheat_noodles","name":"荞麦面","foodCode":"019010","category":"谷类及其制品-其他","edible":100,"source":"sanotsu@d15675c","per100g":{"kcal":340,"protein":11.3,"fat":2.8,"carb":70.2,"fiber":null},"verified":false},{"id":"f_brown_rice","name":"糙米","foodCode":"012216","category":"谷类及其制品-稻米","edible":100,"source":"sanotsu@d15675c","per100g":{"kcal":348,"protein":7.7,"fat":2.7,"carb":75,"fiber":3.4},"verified":false},{"id":"f_black_rice","name":"黑米","foodCode":"012212","category":"谷类及其制品-稻米","edible":100,"source":"sanotsu@d15675c","per100g":{"kcal":341,"protein":9.4,"fat":2.5,"carb":72.2,"fiber":3.9},"verified":false},{"id":"f_yam","name":"山药（鲜）［薯蓣，大薯］","foodCode":"047104","category":"蔬菜类及其制品-薯芋类","edible":83,"source":"sanotsu@d15675c","per100g":{"kcal":57,"protein":1.9,"fat":0.2,"carb":12.4,"fiber":0.8},"verified":false},{"id":"f_pumpkin","name":"南瓜（栗面）","displayName":"栗面南瓜","foodCode":"043227","category":"蔬菜类及其制品-茄果瓜菜类","edible":74,"source":"sanotsu@d15675c","per100g":{"kcal":36,"protein":1.4,"fat":0.1,"carb":8.8,"fiber":2.6},"verified":false},{"id":"f_cornmeal","name":"玉米面（黄）","foodCode":"013109","category":"谷类及其制品-玉米","edible":100,"source":"sanotsu@d15675c","per100g":{"kcal":350,"protein":8.5,"fat":1.5,"carb":78.4,"fiber":null},"verified":false},{"id":"f_grass_carp","name":"草鱼","foodCode":"121102","category":"鱼虾蟹贝类-鱼","edible":58,"source":"sanotsu@d15675c","per100g":{"kcal":113,"protein":16.6,"fat":5.2,"carb":0,"fiber":0},"verified":false},{"id":"f_salmon","name":"鲑鱼［大马哈鱼、三文鱼］","displayName":"三文鱼","foodCode":"121228","category":"鱼虾蟹贝类-鱼","edible":72,"source":"sanotsu@d15675c","per100g":{"kcal":139,"protein":17.2,"fat":7.8,"carb":0,"fiber":0},"verified":false},{"id":"f_hairtail","name":"带鱼［白带鱼、刀鱼］","foodCode":"121203","category":"鱼虾蟹贝类-鱼","edible":76,"source":"sanotsu@d15675c","per100g":{"kcal":127,"protein":17.7,"fat":4.9,"carb":3.1,"fiber":0},"verified":false},{"id":"f_scallop","name":"扇贝（鲜）","displayName":"扇贝肉","foodCode":"124111","category":"鱼虾蟹贝类-贝","edible":35,"source":"sanotsu@d15675c","per100g":{"kcal":60,"protein":11.1,"fat":0.6,"carb":2.6,"fiber":0},"verified":false},{"id":"f_squid","name":"鱿鱼（鲜，中国枪乌贼）［枪乌贼］","displayName":"鲜鱿鱼","foodCode":"129008","category":"鱼虾蟹贝类-其他","edible":97,"source":"sanotsu@d15675c","per100g":{"kcal":84,"protein":17.4,"fat":1.6,"carb":0,"fiber":0},"verified":false},{"id":"f_clam","name":"蛤蜊（代表值）","displayName":"蛤蜊肉","foodCode":"124201x","category":"鱼虾蟹贝类-贝","edible":39,"source":"sanotsu@d15675c","per100g":{"kcal":62,"protein":10.1,"fat":1.1,"carb":2.8,"fiber":0},"verified":false},{"id":"f_crucian","name":"鲫鱼［喜头鱼、海附鱼］","foodCode":"121123","category":"鱼虾蟹贝类-鱼","edible":54,"source":"sanotsu@d15675c","per100g":{"kcal":108,"protein":17.1,"fat":2.7,"carb":3.8,"fiber":0},"verified":false},{"id":"f_chicken","name":"鸡（代表值）","displayName":"鸡肉","foodCode":"091101x","category":"禽肉类及其制品-鸡","edible":63,"source":"sanotsu@d15675c","per100g":{"kcal":145,"protein":20.3,"fat":6.7,"carb":0.9,"fiber":0},"verified":false},{"id":"f_duck","name":"鸭（代表值）","displayName":"鸭肉","foodCode":"092101x","category":"禽肉类及其制品-鸭","edible":68,"source":"sanotsu@d15675c","per100g":{"kcal":240,"protein":15.5,"fat":19.7,"carb":0.2,"fiber":0},"verified":false},{"id":"f_duck_breast","name":"鸭胸脯肉","displayName":"鸭胸肉","foodCode":"092104","category":"禽肉类及其制品-鸭","edible":100,"source":"sanotsu@d15675c","per100g":{"kcal":90,"protein":15,"fat":1.5,"carb":4,"fiber":0},"verified":false},{"id":"f_pork_ribs","name":"猪小排（杜长大猪）","foodCode":"081131","category":"畜肉类及其制品-猪","edible":70,"source":"sanotsu@d15675c","per100g":{"kcal":295,"protein":16.8,"fat":25.3,"carb":0,"fiber":0},"verified":false},{"id":"f_spiced_beef","name":"酱牛肉","foodCode":"082301","category":"畜肉类及其制品-牛","edible":100,"source":"sanotsu@d15675c","per100g":{"kcal":246,"protein":31.4,"fat":11.9,"carb":3.2,"fiber":0},"verified":false},{"id":"f_lamb","name":"羊肉（代表值，fat7g）","foodCode":"083101x","category":"畜肉类及其制品-羊","edible":100,"source":"sanotsu@d15675c","per100g":{"kcal":139,"protein":18.5,"fat":6.5,"carb":1.6,"fiber":0},"verified":false},{"id":"f_quail_egg","name":"鹌鹑蛋","foodCode":"114101","category":"蛋类及其制品-鹌鹑蛋","edible":86,"source":"sanotsu@d15675c","per100g":{"kcal":160,"protein":12.8,"fat":11.1,"carb":2.1,"fiber":0},"verified":false},{"id":"f_century_egg","name":"松花蛋（鸭蛋）［皮蛋］","displayName":"皮蛋","foodCode":"112201","category":"蛋类及其制品-鸭蛋","edible":90,"source":"sanotsu@d15675c","per100g":{"kcal":171,"protein":14.2,"fat":10.7,"carb":4.5,"fiber":0},"verified":false},{"id":"f_tofu_lactone","name":"豆腐（内酯）","displayName":"内酯豆腐","foodCode":"031304","category":"干豆类及其制品-大豆","edible":100,"source":"sanotsu@d15675c","per100g":{"kcal":50,"protein":5,"fat":1.9,"carb":3.3,"fiber":0.4},"verified":false},{"id":"f_qianzhang","name":"千张［百页］","foodCode":"031509","category":"干豆类及其制品-大豆","edible":100,"source":"sanotsu@d15675c","per100g":{"kcal":262,"protein":24.5,"fat":16,"carb":5.5,"fiber":1},"verified":false},{"id":"f_yuba","name":"腐竹","foodCode":"031507","category":"干豆类及其制品-大豆","edible":100,"source":"sanotsu@d15675c","per100g":{"kcal":461,"protein":44.6,"fat":21.7,"carb":22.3,"fiber":1},"verified":false},{"id":"f_tofu_dried_soy","name":"豆腐干（酱油干）","displayName":"卤豆干","foodCode":"031513","category":"干豆类及其制品-大豆","edible":100,"source":"sanotsu@d15675c","per100g":{"kcal":157,"protein":14.9,"fat":9.1,"carb":4,"fiber":0.3},"verified":false},{"id":"f_milk_lowfat","name":"纯牛奶（代表值，低脂）","displayName":"低脂牛奶","foodCode":"101152x","category":"乳类及其制品-液态乳","edible":100,"source":"sanotsu@d15675c","per100g":{"kcal":47,"protein":3.5,"fat":1.5,"carb":4.8,"fiber":0},"verified":false},{"id":"f_milk_skim","name":"纯牛奶（代表值，脱脂）","displayName":"脱脂牛奶","foodCode":"101161x","category":"乳类及其制品-液态乳","edible":100,"source":"sanotsu@d15675c","per100g":{"kcal":34,"protein":3.5,"fat":0.3,"carb":4.6,"fiber":0},"verified":false},{"id":"f_black_bean","name":"黑豆（干）［黑大豆］","displayName":"干黑豆","foodCode":"031102","category":"干豆类及其制品-大豆","edible":100,"source":"sanotsu@d15675c","per100g":{"kcal":401,"protein":36,"fat":15.9,"carb":33.6,"fiber":10.2},"verified":false},{"id":"f_asparagus","name":"芦笋（绿）［石刁柏、龙须菜］","foodCode":"045415","category":"蔬菜类及其制品-嫩茎叶花菜类","edible":90,"source":"sanotsu@d15675c","per100g":{"kcal":19,"protein":2.6,"fat":0.1,"carb":3.3,"fiber":null},"verified":false},{"id":"f_color_pepper","name":"彩椒","foodCode":"043125","category":"蔬菜类及其制品-茄果瓜菜类","edible":83,"source":"sanotsu@d15675c","per100g":{"kcal":26,"protein":1.3,"fat":0.2,"carb":6.4,"fiber":null},"verified":false},{"id":"f_garlic_bolt","name":"蒜薹（圆）","displayName":"蒜苔","foodCode":"044107","category":"蔬菜类及其制品-葱蒜类","edible":90,"source":"sanotsu@d15675c","per100g":{"kcal":66,"protein":2,"fat":0.1,"carb":15.4,"fiber":2.5},"verified":false},{"id":"f_green_bean","name":"四季豆（菜豆）","foodCode":"042110","category":"蔬菜类及其制品-鲜豆类","edible":96,"source":"sanotsu@d15675c","per100g":{"kcal":31,"protein":2,"fat":0.4,"carb":5.7,"fiber":1.5},"verified":false},{"id":"f_bamboo_shoot","name":"竹笋（鲜）","displayName":"鲜竹笋","foodCode":"045401","category":"蔬菜类及其制品-嫩茎叶花菜类","edible":63,"source":"sanotsu@d15675c","per100g":{"kcal":23,"protein":2.6,"fat":0.2,"carb":3.6,"fiber":1.8},"verified":false},{"id":"f_onion","name":"洋葱（鲜）［葱头］","foodCode":"044301","category":"蔬菜类及其制品-葱蒜类","edible":90,"source":"sanotsu@d15675c","per100g":{"kcal":40,"protein":1.1,"fat":0.2,"carb":9,"fiber":0.9},"verified":false},{"id":"f_chive","name":"韭菜","foodCode":"044404","category":"蔬菜类及其制品-葱蒜类","edible":90,"source":"sanotsu@d15675c","per100g":{"kcal":25,"protein":2.4,"fat":0.4,"carb":4.5,"fiber":null},"verified":false},{"id":"f_bitter_melon","name":"苦瓜（鲜）［凉瓜，癞瓜］","foodCode":"043212","category":"蔬菜类及其制品-茄果瓜菜类","edible":81,"source":"sanotsu@d15675c","per100g":{"kcal":22,"protein":1,"fat":0.1,"carb":4.9,"fiber":1.4},"verified":false},{"id":"f_tonghao","name":"茼蒿（鲜）［蓬蒿菜，艾菜］","foodCode":"045321","category":"蔬菜类及其制品-嫩茎叶花菜类","edible":82,"source":"sanotsu@d15675c","per100g":{"kcal":24,"protein":1.9,"fat":0.3,"carb":3.9,"fiber":1.2},"verified":false},{"id":"f_amaranth","name":"苋菜（绿，鲜）","foodCode":"045319","category":"蔬菜类及其制品-嫩茎叶花菜类","edible":74,"source":"sanotsu@d15675c","per100g":{"kcal":30,"protein":2.8,"fat":0.3,"carb":5,"fiber":2.2},"verified":false},{"id":"f_youcai","name":"油菜","foodCode":"045125","category":"蔬菜类及其制品-嫩茎叶花菜类","edible":96,"source":"sanotsu@d15675c","per100g":{"kcal":14,"protein":1.3,"fat":0.5,"carb":2,"fiber":null},"verified":false},{"id":"f_kailan","name":"芥蓝［甘蓝菜、盖蓝菜］","foodCode":"045215","category":"蔬菜类及其制品-嫩茎叶花菜类","edible":98,"source":"sanotsu@d15675c","per100g":{"kcal":24,"protein":3.1,"fat":0.3,"carb":4.1,"fiber":null},"verified":false},{"id":"f_baby_cabbage","name":"娃娃菜","foodCode":"045123","category":"蔬菜类及其制品-嫩茎叶花菜类","edible":97,"source":"sanotsu@d15675c","per100g":{"kcal":13,"protein":1.9,"fat":0.2,"carb":2.4,"fiber":null},"verified":false},{"id":"f_sweet_potato_leaves","name":"红薯叶","foodCode":"045420","category":"蔬菜类及其制品-嫩茎叶花菜类","edible":100,"source":"sanotsu@d15675c","per100g":{"kcal":27,"protein":3.1,"fat":0,"carb":5.1,"fiber":2.8},"verified":false},{"id":"f_pea_shoots","name":"豌豆苗","foodCode":"042208","category":"蔬菜类及其制品-鲜豆类","edible":100,"source":"sanotsu@d15675c","per100g":{"kcal":32,"protein":4.8,"fat":0.8,"carb":2.6,"fiber":null},"verified":false},{"id":"f_king_oyster","name":"杏鲍菇","foodCode":"051051","category":"菌藻类-菌类","edible":100,"source":"sanotsu@d15675c","per100g":{"kcal":35,"protein":1.3,"fat":0.1,"carb":8.3,"fiber":2.1},"verified":false},{"id":"f_oyster_mushroom","name":"平菇［糙皮侧耳，青蘑］","foodCode":"051015","category":"菌藻类-菌类","edible":93,"source":"sanotsu@d15675c","per100g":{"kcal":24,"protein":1.9,"fat":0.3,"carb":4.6,"fiber":2.3},"verified":false},{"id":"f_button_mushroom","name":"双孢蘑菇［洋蘑菇］","displayName":"鲜口蘑","foodCode":"051017","category":"菌藻类-菌类","edible":97,"source":"sanotsu@d15675c","per100g":{"kcal":26,"protein":4.2,"fat":0.1,"carb":2.7,"fiber":1.5},"verified":false},{"id":"f_snow_pea","name":"荷兰豆","foodCode":"042106","category":"蔬菜类及其制品-鲜豆类","edible":88,"source":"sanotsu@d15675c","per100g":{"kcal":30,"protein":2.5,"fat":0.3,"carb":4.9,"fiber":1.4},"verified":false},{"id":"f_cowpea","name":"豇豆（长）","foodCode":"042117","category":"蔬菜类及其制品-鲜豆类","edible":98,"source":"sanotsu@d15675c","per100g":{"kcal":32,"protein":2.7,"fat":0.2,"carb":5.8,"fiber":1.8},"verified":false},{"id":"f_mung_sprout","name":"绿豆芽","foodCode":"042206","category":"蔬菜类及其制品-鲜豆类","edible":100,"source":"sanotsu@d15675c","per100g":{"kcal":16,"protein":1.7,"fat":0.1,"carb":2.6,"fiber":1.2},"verified":false},{"id":"f_soy_sprout","name":"黄豆芽","foodCode":"042202","category":"蔬菜类及其制品-鲜豆类","edible":100,"source":"sanotsu@d15675c","per100g":{"kcal":47,"protein":4.5,"fat":1.6,"carb":4.5,"fiber":1.5},"verified":false},{"id":"f_edamame","name":"毛豆（鲜）［青豆，菜用大豆］","displayName":"毛豆仁","foodCode":"042109","category":"蔬菜类及其制品-鲜豆类","edible":53,"source":"sanotsu@d15675c","per100g":{"kcal":131,"protein":13.1,"fat":5,"carb":10.5,"fiber":4},"verified":false},{"id":"f_loofah","name":"丝瓜","foodCode":"043228","category":"蔬菜类及其制品-茄果瓜菜类","edible":83,"source":"sanotsu@d15675c","per100g":{"kcal":20,"protein":1.3,"fat":0.2,"carb":4,"fiber":null},"verified":false},{"id":"f_celtuce","name":"莴笋（鲜）［莴苣］","foodCode":"045324","category":"蔬菜类及其制品-嫩茎叶花菜类","edible":62,"source":"sanotsu@d15675c","per100g":{"kcal":15,"protein":1,"fat":0.1,"carb":2.8,"fiber":0.6},"verified":false},{"id":"f_lotus_root","name":"藕［莲藕］","displayName":"莲藕","foodCode":"046010","category":"蔬菜类及其制品-水生蔬菜类","edible":88,"source":"sanotsu@d15675c","per100g":{"kcal":47,"protein":1.2,"fat":0.2,"carb":11.5,"fiber":2.2},"verified":false},{"id":"f_jiaobai","name":"茭白（鲜）［茭笋，茭粑］","foodCode":"046007","category":"蔬菜类及其制品-水生蔬菜类","edible":74,"source":"sanotsu@d15675c","per100g":{"kcal":26,"protein":1.2,"fat":0.2,"carb":5.9,"fiber":1.9},"verified":false},{"id":"f_kelp","name":"海带（鲜）［江白菜］","displayName":"鲜海带","foodCode":"052002","category":"菌藻类-藻类","edible":100,"source":"sanotsu@d15675c","per100g":{"kcal":13,"protein":1.2,"fat":0.1,"carb":2.1,"fiber":0.5},"verified":false},{"id":"f_malabar_spinach","name":"落葵［木耳菜，软浆菜］","displayName":"木耳菜","foodCode":"045310","category":"蔬菜类及其制品-嫩茎叶花菜类","edible":76,"source":"sanotsu@d15675c","per100g":{"kcal":23,"protein":1.6,"fat":0.3,"carb":4.3,"fiber":1.5},"verified":false},{"id":"f_orange","name":"橙","displayName":"橙子","foodCode":"064101","category":"水果类及其制品-柑橘类","edible":74,"source":"sanotsu@d15675c","per100g":{"kcal":48,"protein":0.8,"fat":0.2,"carb":11.1,"fiber":0.6},"verified":false},{"id":"f_pear","name":"梨（代表值）","foodCode":"061201x","category":"水果类及其制品-仁果类","edible":82,"source":"sanotsu@d15675c","per100g":{"kcal":51,"protein":0.3,"fat":0.1,"carb":13.1,"fiber":2.6},"verified":false},{"id":"f_grape","name":"葡萄（代表值）","foodCode":"063101x","category":"水果类及其制品-浆果类","edible":86,"source":"sanotsu@d15675c","per100g":{"kcal":45,"protein":0.4,"fat":0.3,"carb":10.3,"fiber":1},"verified":false},{"id":"f_kiwi","name":"中华猕猴桃［毛叶猕猴桃］","displayName":"猕猴桃","foodCode":"063909","category":"水果类及其制品-浆果类","edible":83,"source":"sanotsu@d15675c","per100g":{"kcal":61,"protein":0.8,"fat":0.6,"carb":14.5,"fiber":2.6},"verified":false},{"id":"f_strawberry","name":"草莓［洋莓，凤阳草莓］","foodCode":"063910","category":"水果类及其制品-浆果类","edible":97,"source":"sanotsu@d15675c","per100g":{"kcal":32,"protein":1,"fat":0.2,"carb":7.1,"fiber":1.1},"verified":false},{"id":"f_watermelon","name":"西瓜（代表值）","foodCode":"066201x","category":"水果类及其制品-瓜果类","edible":59,"source":"sanotsu@d15675c","per100g":{"kcal":31,"protein":0.5,"fat":0.3,"carb":6.8,"fiber":0.2},"verified":false},{"id":"f_pomelo","name":"柚［文旦］","displayName":"柚子","foodCode":"064301","category":"水果类及其制品-柑橘类","edible":69,"source":"sanotsu@d15675c","per100g":{"kcal":42,"protein":0.8,"fat":0.2,"carb":9.5,"fiber":0.4},"verified":false},{"id":"f_peach","name":"桃（代表值）","displayName":"桃子","foodCode":"062101x","category":"水果类及其制品-核果类","edible":89,"source":"sanotsu@d15675c","per100g":{"kcal":42,"protein":0.6,"fat":0.1,"carb":10.1,"fiber":1},"verified":false},{"id":"f_tangerine","name":"蜜橘","foodCode":"064206","category":"水果类及其制品-柑橘类","edible":76,"source":"sanotsu@d15675c","per100g":{"kcal":45,"protein":0.8,"fat":0.4,"carb":10.3,"fiber":1.4},"verified":false},{"id":"f_cashew","name":"腰果（熟）","displayName":"腰果仁","foodCode":"071036","category":"坚果种子类-树坚果","edible":100,"source":"sanotsu@d15675c","per100g":{"kcal":615,"protein":24,"fat":50.9,"carb":20.4,"fiber":10.4},"verified":false},{"id":"f_peanut_roasted","name":"花生仁（炒）","displayName":"熟花生仁","foodCode":"072005","category":"坚果种子类-种子","edible":100,"source":"sanotsu@d15675c","per100g":{"kcal":589,"protein":23.9,"fat":44.4,"carb":25.7,"fiber":4.3},"verified":false},{"id":"f_pistachio","name":"开心果（熟）","displayName":"开心果仁","foodCode":"071039","category":"坚果种子类-树坚果","edible":82,"source":"sanotsu@d15675c","per100g":{"kcal":631,"protein":20.6,"fat":53,"carb":21.9,"fiber":8.2},"verified":false},{"id":"f_hazelnut","name":"榛子仁（熟）","foodCode":"071038","category":"坚果种子类-树坚果","edible":100,"source":"sanotsu@d15675c","per100g":{"kcal":628,"protein":15.6,"fat":52.9,"carb":26.7,"fiber":null},"verified":false},{"id":"f_pumpkin_seed","name":"南瓜子仁","foodCode":"072012","category":"坚果种子类-种子","edible":100,"source":"sanotsu@d15675c","per100g":{"kcal":576,"protein":33.2,"fat":48.1,"carb":4.9,"fiber":4.9},"verified":false},{"id":"f_scallion","name":"大葱","displayName":"大葱","foodCode":"044206","category":"蔬菜类及其制品-葱蒜类","edible":82,"source":"sanotsu@d15675c","per100g":{"kcal":28,"protein":1.6,"fat":0.3,"carb":5.8,"fiber":2.2},"verified":false},{"id":"f_pasta","name":"通心面［通心粉］","displayName":"意大利面","foodCode":"011312","category":"谷类及其制品-小麦","edible":100,"source":"sanotsu@d15675c","per100g":{"kcal":351,"protein":11.9,"fat":0.1,"carb":75.8,"fiber":0.4},"verified":true},{"id":"f_rice_noodles","name":"籼米粉（干，细）","displayName":"干米粉","foodCode":"012406","category":"谷类及其制品-稻米","edible":100,"source":"sanotsu@d15675c","per100g":{"kcal":346,"protein":8,"fat":0.1,"carb":78.3,"fiber":0.1},"verified":true},{"id":"f_taro","name":"芋头［芋艿、毛芋］","foodCode":"047203","category":"蔬菜类及其制品-薯芋类","edible":88,"source":"sanotsu@d15675c","per100g":{"kcal":56,"protein":1.3,"fat":0.2,"carb":12.7,"fiber":1},"verified":true},{"id":"f_red_bean","name":"赤小豆（干）［小豆，红小豆］","displayName":"红豆","foodCode":"033101","category":"干豆类及其制品-赤豆","edible":100,"source":"sanotsu@d15675c","per100g":{"kcal":324,"protein":20.2,"fat":0.6,"carb":63.4,"fiber":7.7},"verified":true},{"id":"f_laobing","name":"烙饼（标准粉）","foodCode":"011403","category":"谷类及其制品-小麦","edible":100,"source":"sanotsu@d15675c","per100g":{"kcal":258,"protein":7.5,"fat":2.3,"carb":52.9,"fiber":1.9},"verified":true},{"id":"f_glass_noodles","name":"粉丝","foodCode":"022201","category":"薯类淀粉及其制品-淀粉类","edible":100,"source":"sanotsu@d15675c","per100g":{"kcal":338,"protein":0.8,"fat":0.2,"carb":83.7,"fiber":1.1},"verified":true},{"id":"f_starch_noodles","name":"粉条","foodCode":"022203","category":"薯类淀粉及其制品-淀粉类","edible":100,"source":"sanotsu@d15675c","per100g":{"kcal":338,"protein":0.5,"fat":0.1,"carb":84.2,"fiber":0.6},"verified":true},{"id":"f_chicken_wing","name":"鸡翅","foodCode":"091114","category":"禽肉类及其制品-鸡","edible":69,"source":"sanotsu@d15675c","per100g":{"kcal":202,"protein":19,"fat":11.5,"carb":5.5,"fiber":0},"verified":true},{"id":"f_mandarin_fish","name":"鳜鱼［桂鱼、花鲫鱼］","foodCode":"121129","category":"鱼虾蟹贝类-鱼","edible":61,"source":"sanotsu@d15675c","per100g":{"kcal":117,"protein":19.9,"fat":4.2,"carb":0,"fiber":0},"verified":true},{"id":"f_carp","name":"鲤鱼［鲤拐子］","foodCode":"121111","category":"鱼虾蟹贝类-鱼","edible":54,"source":"sanotsu@d15675c","per100g":{"kcal":109,"protein":17.6,"fat":4.1,"carb":0.5,"fiber":0},"verified":true},{"id":"f_eel","name":"黄鳝丝","foodCode":"121108","category":"鱼虾蟹贝类-鱼","edible":88,"source":"sanotsu@d15675c","per100g":{"kcal":69,"protein":15.4,"fat":0.8,"carb":0,"fiber":0},"verified":true},{"id":"f_yellow_catfish","name":"黄颡鱼［戈牙鱼、黄鳍鱼］","foodCode":"121106","category":"鱼虾蟹贝类-鱼","edible":52,"source":"sanotsu@d15675c","per100g":{"kcal":124,"protein":17.8,"fat":2.7,"carb":7.1,"fiber":0},"verified":true},{"id":"f_cauliflower","name":"菜花（白色）［花椰菜］","displayName":"菜花","foodCode":"045216","category":"蔬菜类及其制品-嫩茎叶花菜类","edible":82,"source":"sanotsu@d15675c","per100g":{"kcal":20,"protein":1.7,"fat":0.2,"carb":4.2,"fiber":2.1},"verified":true},{"id":"f_green_chili","name":"辣椒（青、尖）","displayName":"青尖椒","foodCode":"043123","category":"蔬菜类及其制品-茄果瓜菜类","edible":91,"source":"sanotsu@d15675c","per100g":{"kcal":22,"protein":0.8,"fat":0.3,"carb":5.2,"fiber":null},"verified":true},{"id":"f_pine_nut","name":"松子仁","foodCode":"071013","category":"坚果种子类-树坚果","edible":100,"source":"sanotsu@d15675c","per100g":{"kcal":718,"protein":13.4,"fat":70.6,"carb":12.2,"fiber":10},"verified":true},{"id":"f_tofu_pudding","name":"豆腐脑［老豆腐］","foodCode":"031305","category":"干豆类及其制品-大豆","edible":100,"source":"sanotsu@d15675c","per100g":{"kcal":15,"protein":1.9,"fat":0.8,"carb":0,"fiber":0},"verified":true},{"id":"f_cherry","name":"樱桃","foodCode":"062902","category":"水果类及其制品-核果类","edible":80,"source":"sanotsu@d15675c","per100g":{"kcal":46,"protein":1.1,"fat":0.2,"carb":10.2,"fiber":0.3},"verified":true},{"id":"f_dragon_fruit","name":"火龙果［仙蜜果、红龙果］","foodCode":"065023","category":"水果类及其制品-热带亚热带水果","edible":69,"source":"sanotsu@d15675c","per100g":{"kcal":55,"protein":1.1,"fat":0.2,"carb":13.3,"fiber":1.6},"verified":true},{"id":"f_mango","name":"芒果［抹猛果，望果］","foodCode":"065011","category":"水果类及其制品-热带亚热带水果","edible":60,"source":"sanotsu@d15675c","per100g":{"kcal":35,"protein":0.6,"fat":0.2,"carb":8.3,"fiber":1.3},"verified":true},{"id":"f_hami_melon","name":"哈密瓜","foodCode":"066103","category":"水果类及其制品-瓜果类","edible":71,"source":"sanotsu@d15675c","per100g":{"kcal":34,"protein":0.5,"fat":0.1,"carb":7.9,"fiber":0.2},"verified":true},{"id":"f_sugar_white","name":"白砂糖","foodCode":null,"category":"糖、蜜饯类-糖","edible":100,"source":"《中国食物成分表（第 2 版）第一册》，编码 18-1-001","per100g":{"kcal":400,"protein":0,"fat":0,"carb":99.9,"fiber":0},"verified":true}],"dishes":[{"id":"d_rice","name":"米饭","category":"staple","meals":["breakfast","lunch","dinner"],"portionUnit":"g","ingredients":[{"foodId":"f_rice","grams":100}],"oilG":0,"sugarG":0,"portionMin":50,"portionMax":200,"seasons":["all"],"avoidFor":[],"healthTags":["lowSaltFriendly"],"verified":true,"note":"按生米称重"},{"id":"d_multigrain_rice","name":"杂粮饭","category":"staple","meals":["lunch","dinner"],"portionUnit":"g","ingredients":[{"foodId":"f_rice","grams":70},{"foodId":"f_millet","grams":30}],"oilG":0,"sugarG":0,"portionMin":50,"portionMax":200,"seasons":["all"],"avoidFor":[],"healthTags":["lowSaltFriendly"],"verified":true,"note":"按生米杂粮总重称重，稻米与小米 7:3"},{"id":"d_noodles","name":"清汤挂面","category":"staple","meals":["breakfast","lunch","dinner"],"portionUnit":"g","ingredients":[{"foodId":"f_noodles","grams":100}],"oilG":0,"sugarG":0,"portionMin":50,"portionMax":150,"seasons":["all"],"avoidFor":[],"healthTags":[],"verified":true,"note":"按干挂面称重"},{"id":"d_mantou","name":"馒头","category":"staple","meals":["breakfast","lunch","dinner"],"portionUnit":"g","ingredients":[{"foodId":"f_mantou","grams":100}],"oilG":0,"sugarG":0,"portionMin":50,"portionMax":175,"seasons":["all"],"avoidFor":[],"healthTags":["lowSaltFriendly"],"verified":true,"note":"按成品称重"},{"id":"d_oatmeal","name":"燕麦粥","category":"staple","meals":["breakfast"],"portionUnit":"g","ingredients":[{"foodId":"f_oats","grams":100}],"oilG":0,"sugarG":0,"portionMin":25,"portionMax":100,"seasons":["all"],"avoidFor":[],"healthTags":["lowSaltFriendly"],"verified":true,"note":"按干燕麦称重，加水煮粥"},{"id":"d_steamed_sweet_potato","name":"蒸红薯","category":"staple","meals":["breakfast","lunch","dinner"],"portionUnit":"g","ingredients":[{"foodId":"f_sweet_potato","grams":100}],"oilG":0,"sugarG":0,"portionMin":100,"portionMax":300,"seasons":["autumn","winter"],"avoidFor":[],"healthTags":["lowSaltFriendly"],"verified":true,"note":"按去皮生重称重，蒸熟食用"},{"id":"d_kungpao_chicken","name":"宫保鸡丁","category":"meat","meals":["lunch","dinner"],"portionUnit":"serving","ingredients":[{"foodId":"f_chicken_breast","grams":120},{"foodId":"f_carrot","grams":40},{"foodId":"f_cucumber","grams":40},{"foodId":"f_peanut","grams":15}],"oilG":8,"sugarG":5,"portionMin":0.5,"portionMax":1.5,"seasons":["all"],"avoidFor":["toddler"],"healthTags":[],"verified":true,"note":"家常少油少糖做法，配花生仁"},{"id":"d_mushroom_chicken","name":"香菇滑鸡","category":"meat","meals":["lunch","dinner"],"portionUnit":"serving","ingredients":[{"foodId":"f_chicken_leg","grams":130},{"foodId":"f_shiitake","grams":60},{"foodId":"f_bell_pepper","grams":40}],"oilG":6,"sugarG":0,"portionMin":0.5,"portionMax":1.5,"seasons":["all"],"avoidFor":[],"healthTags":[],"verified":true,"note":"鸡腿去骨、带皮，按可食部生重称重（原表鸡腿数据含皮）"},{"id":"d_pepper_pork","name":"青椒肉丝","category":"meat","meals":["lunch","dinner"],"portionUnit":"serving","ingredients":[{"foodId":"f_pork_lean","grams":100},{"foodId":"f_bell_pepper","grams":100}],"oilG":7,"sugarG":0,"portionMin":0.5,"portionMax":1.5,"seasons":["summer","autumn"],"avoidFor":[],"healthTags":[],"verified":true},{"id":"d_pork_woodear","name":"木耳胡萝卜炒肉片","category":"meat","meals":["lunch","dinner"],"portionUnit":"serving","ingredients":[{"foodId":"f_pork_lean","grams":100},{"foodId":"f_wood_ear","grams":50},{"foodId":"f_carrot","grams":60},{"foodId":"f_cucumber","grams":50}],"oilG":7,"sugarG":0,"portionMin":0.5,"portionMax":1.5,"seasons":["all"],"avoidFor":[],"healthTags":[],"verified":true,"note":"木耳按水发后重量称重"},{"id":"d_beef_potato","name":"土豆炖牛肉","category":"meat","meals":["lunch","dinner"],"portionUnit":"serving","ingredients":[{"foodId":"f_beef_lean","grams":120},{"foodId":"f_potato","grams":120},{"foodId":"f_carrot","grams":50}],"oilG":6,"sugarG":2,"portionMin":0.5,"portionMax":1.5,"seasons":["all"],"avoidFor":[],"healthTags":[],"verified":true},{"id":"d_beef_broccoli","name":"西兰花炒牛肉","category":"meat","meals":["lunch","dinner"],"portionUnit":"serving","ingredients":[{"foodId":"f_beef_lean","grams":120},{"foodId":"f_broccoli","grams":150}],"oilG":7,"sugarG":0,"portionMin":0.5,"portionMax":1.5,"seasons":["autumn","winter"],"avoidFor":[],"healthTags":[],"verified":true},{"id":"d_steamed_bass","name":"清蒸鲈鱼","category":"meat","meals":["lunch","dinner"],"portionUnit":"serving","ingredients":[{"foodId":"f_bass","grams":150}],"oilG":3,"sugarG":0,"portionMin":0.5,"portionMax":1.5,"seasons":["all"],"avoidFor":[],"healthTags":["lowSaltFriendly"],"verified":true,"note":"去内脏和鱼骨后的鱼肉可食部生重，蒸后淋少量热油"},{"id":"d_boiled_shrimp","name":"白灼虾","category":"meat","meals":["lunch","dinner"],"portionUnit":"serving","ingredients":[{"foodId":"f_shrimp","grams":150}],"oilG":0,"sugarG":0,"portionMin":0.5,"portionMax":1.5,"seasons":["all"],"avoidFor":[],"healthTags":["lowSaltFriendly"],"verified":true,"note":"去头去壳后的虾肉可食部生重，清煮蘸酱油"},{"id":"d_shrimp_egg","name":"滑蛋虾仁","category":"meat","meals":["lunch","dinner"],"portionUnit":"serving","ingredients":[{"foodId":"f_shrimp","grams":80},{"foodId":"f_egg","grams":100}],"oilG":6,"sugarG":0,"portionMin":0.5,"portionMax":1.5,"seasons":["all"],"avoidFor":[],"healthTags":[],"verified":true,"note":"虾仁为去壳生重，鸡蛋为去壳蛋液重"},{"id":"d_tomato_egg","name":"番茄炒蛋","category":"meat","meals":["lunch","dinner"],"portionUnit":"serving","ingredients":[{"foodId":"f_egg","grams":100},{"foodId":"f_tomato","grams":200}],"oilG":7,"sugarG":5,"portionMin":0.5,"portionMax":1.5,"seasons":["summer","autumn"],"avoidFor":[],"healthTags":[],"verified":true,"note":"鸡蛋按去壳蛋液重，约 2 个中等鸡蛋"},{"id":"d_minced_pork_tofu","name":"肉末烧豆腐","category":"meat","meals":["lunch","dinner"],"portionUnit":"serving","ingredients":[{"foodId":"f_tofu","grams":200},{"foodId":"f_pork_lean","grams":60}],"oilG":7,"sugarG":2,"portionMin":0.5,"portionMax":1.5,"seasons":["all"],"avoidFor":[],"healthTags":[],"verified":true},{"id":"d_celery_tofu_pork","name":"芹菜香干炒肉丝","category":"meat","meals":["lunch","dinner"],"portionUnit":"serving","ingredients":[{"foodId":"f_tofu_dried","grams":80},{"foodId":"f_pork_lean","grams":60},{"foodId":"f_celery","grams":100}],"oilG":7,"sugarG":0,"portionMin":0.5,"portionMax":1.5,"seasons":["all"],"avoidFor":[],"healthTags":[],"verified":true},{"id":"d_spinach","name":"清炒菠菜","category":"veg","meals":["lunch","dinner"],"portionUnit":"serving","ingredients":[{"foodId":"f_spinach","grams":250}],"oilG":5,"sugarG":0,"portionMin":0.5,"portionMax":1.5,"seasons":["spring","winter"],"avoidFor":[],"healthTags":[],"verified":true},{"id":"d_youmaicai","name":"蒜蓉油麦菜","category":"veg","meals":["lunch","dinner"],"portionUnit":"serving","ingredients":[{"foodId":"f_youmaicai","grams":250}],"oilG":5,"sugarG":0,"portionMin":0.5,"portionMax":1.5,"seasons":["all"],"avoidFor":[],"healthTags":[],"verified":true},{"id":"d_pakchoi","name":"清炒小白菜","category":"veg","meals":["lunch","dinner"],"portionUnit":"serving","ingredients":[{"foodId":"f_pakchoi","grams":250}],"oilG":5,"sugarG":0,"portionMin":0.5,"portionMax":1.5,"seasons":["all"],"avoidFor":[],"healthTags":[],"verified":true},{"id":"d_lettuce","name":"蚝油生菜","category":"veg","meals":["lunch","dinner"],"portionUnit":"serving","ingredients":[{"foodId":"f_lettuce","grams":250}],"oilG":3,"sugarG":0,"portionMin":0.5,"portionMax":1.5,"seasons":["all"],"avoidFor":[],"healthTags":["highSodium"],"verified":true,"note":"焯水后淋少量热油和蚝油"},{"id":"d_water_spinach","name":"蒜蓉空心菜","category":"veg","meals":["lunch","dinner"],"portionUnit":"serving","ingredients":[{"foodId":"f_water_spinach","grams":250}],"oilG":5,"sugarG":0,"portionMin":0.5,"portionMax":1.5,"seasons":["summer"],"avoidFor":[],"healthTags":[],"verified":true},{"id":"d_choy_sum","name":"白灼菜心","category":"veg","meals":["lunch","dinner"],"portionUnit":"serving","ingredients":[{"foodId":"f_choy_sum","grams":250}],"oilG":3,"sugarG":0,"portionMin":0.5,"portionMax":1.5,"seasons":["all"],"avoidFor":[],"healthTags":["lowSaltFriendly"],"verified":true,"note":"焯水后淋少量热油"},{"id":"d_broccoli","name":"蒜蓉西兰花","category":"veg","meals":["lunch","dinner"],"portionUnit":"serving","ingredients":[{"foodId":"f_broccoli","grams":220}],"oilG":5,"sugarG":0,"portionMin":0.5,"portionMax":1.5,"seasons":["autumn","winter"],"avoidFor":[],"healthTags":[],"verified":true},{"id":"d_vinegar_cabbage","name":"醋溜白菜","category":"veg","meals":["lunch","dinner"],"portionUnit":"serving","ingredients":[{"foodId":"f_chinese_cabbage","grams":250}],"oilG":5,"sugarG":3,"portionMin":0.5,"portionMax":1.5,"seasons":["autumn","winter"],"avoidFor":[],"healthTags":[],"verified":true},{"id":"d_cabbage_stirfry","name":"手撕包菜","category":"veg","meals":["lunch","dinner"],"portionUnit":"serving","ingredients":[{"foodId":"f_cabbage","grams":250}],"oilG":6,"sugarG":0,"portionMin":0.5,"portionMax":1.5,"seasons":["all"],"avoidFor":[],"healthTags":[],"verified":true},{"id":"d_cucumber_salad","name":"凉拌黄瓜","category":"veg","meals":["lunch","dinner"],"portionUnit":"serving","ingredients":[{"foodId":"f_cucumber","grams":220}],"oilG":3,"sugarG":2,"portionMin":0.5,"portionMax":1.5,"seasons":["summer"],"avoidFor":["toddler"],"healthTags":[],"verified":true,"note":"凉拌用少量油和白糖调味"},{"id":"d_eggplant","name":"红烧茄子","category":"veg","meals":["lunch","dinner"],"portionUnit":"serving","ingredients":[{"foodId":"f_eggplant","grams":220},{"foodId":"f_bell_pepper","grams":40}],"oilG":6,"sugarG":2,"portionMin":0.5,"portionMax":1.5,"seasons":["summer","autumn"],"avoidFor":[],"healthTags":["highSodium"],"verified":true,"note":"少油蒸后再炒的做法"},{"id":"d_zucchini","name":"清炒西葫芦","category":"veg","meals":["lunch","dinner"],"portionUnit":"serving","ingredients":[{"foodId":"f_zucchini","grams":250}],"oilG":5,"sugarG":0,"portionMin":0.5,"portionMax":1.5,"seasons":["summer"],"avoidFor":[],"healthTags":[],"verified":true},{"id":"d_seaweed_egg_soup","name":"紫菜蛋花汤","category":"soup","meals":["lunch","dinner"],"portionUnit":"serving","ingredients":[{"foodId":"f_seaweed","grams":5},{"foodId":"f_egg","grams":50}],"oilG":1,"sugarG":0,"portionMin":0.5,"portionMax":1.5,"seasons":["all"],"avoidFor":[],"healthTags":[],"verified":true,"note":"紫菜按干重称重，鸡蛋约 1 个"},{"id":"d_tomato_egg_soup","name":"番茄鸡蛋汤","category":"soup","meals":["lunch","dinner"],"portionUnit":"serving","ingredients":[{"foodId":"f_tomato","grams":120},{"foodId":"f_egg","grams":50}],"oilG":2,"sugarG":0,"portionMin":0.5,"portionMax":1.5,"seasons":["summer","autumn"],"avoidFor":[],"healthTags":[],"verified":true},{"id":"d_wintermelon_shrimp_soup","name":"冬瓜虾皮汤","category":"soup","meals":["lunch","dinner"],"portionUnit":"serving","ingredients":[{"foodId":"f_winter_melon","grams":180},{"foodId":"f_shrimp_dried","grams":10}],"oilG":1,"sugarG":0,"portionMin":0.5,"portionMax":1.5,"seasons":["summer","autumn"],"avoidFor":[],"healthTags":["highSodium"],"verified":true},{"id":"d_radish_tofu_soup","name":"白萝卜豆腐汤","category":"soup","meals":["lunch","dinner"],"portionUnit":"serving","ingredients":[{"foodId":"f_white_radish","grams":150},{"foodId":"f_tofu","grams":100}],"oilG":1,"sugarG":0,"portionMin":0.5,"portionMax":1.5,"seasons":["autumn","winter"],"avoidFor":[],"healthTags":[],"verified":true},{"id":"d_mushroom_tofu_soup","name":"菌菇豆腐汤","category":"soup","meals":["lunch","dinner"],"portionUnit":"serving","ingredients":[{"foodId":"f_shiitake","grams":50},{"foodId":"f_enoki","grams":60},{"foodId":"f_tofu","grams":100}],"oilG":2,"sugarG":0,"portionMin":0.5,"portionMax":1.5,"seasons":["all"],"avoidFor":[],"healthTags":[],"verified":true},{"id":"d_spinach_tofu_soup","name":"菠菜豆腐汤","category":"soup","meals":["lunch","dinner"],"portionUnit":"serving","ingredients":[{"foodId":"f_spinach","grams":100},{"foodId":"f_tofu","grams":100}],"oilG":1,"sugarG":0,"portionMin":0.5,"portionMax":1.5,"seasons":["spring","winter"],"avoidFor":[],"healthTags":[],"verified":true},{"id":"d_boiled_egg","name":"煮鸡蛋","category":"protein","meals":["breakfast"],"portionUnit":"serving","ingredients":[{"foodId":"f_egg","grams":50}],"oilG":0,"sugarG":0,"portionMin":1,"portionMax":2,"seasons":["all"],"avoidFor":[],"healthTags":["lowSaltFriendly"],"verified":true,"note":"1 份为 1 个去壳鸡蛋（约 50 g）"},{"id":"d_steamed_egg","name":"蒸蛋羹","category":"protein","meals":["breakfast"],"portionUnit":"serving","ingredients":[{"foodId":"f_egg","grams":100}],"oilG":2,"sugarG":0,"portionMin":0.5,"portionMax":1.5,"seasons":["all"],"avoidFor":[],"healthTags":["lowSaltFriendly"],"verified":true,"note":"约 2 个鸡蛋加水蒸制，出锅滴少量油"},{"id":"d_tea_egg","name":"茶叶蛋","category":"protein","meals":["breakfast"],"portionUnit":"serving","ingredients":[{"foodId":"f_egg","grams":50}],"oilG":0,"sugarG":0,"portionMin":1,"portionMax":2,"seasons":["all"],"avoidFor":[],"healthTags":["highSodium"],"verified":true,"note":"1 份为 1 个去壳鸡蛋（约 50 g）；卤汁不计入"},{"id":"d_milk","name":"纯牛奶","category":"dairy","meals":["breakfast","snack"],"portionUnit":"serving","ingredients":[{"foodId":"f_milk","grams":250}],"oilG":0,"sugarG":0,"portionMin":0.5,"portionMax":1.5,"seasons":["all"],"avoidFor":[],"healthTags":["lowSaltFriendly"],"verified":true,"note":"1 份约 250 mL 全脂纯牛奶"},{"id":"d_yogurt","name":"原味酸奶","category":"dairy","meals":["breakfast","snack"],"portionUnit":"serving","ingredients":[{"foodId":"f_yogurt","grams":150}],"oilG":0,"sugarG":0,"portionMin":0.5,"portionMax":1.5,"seasons":["all"],"avoidFor":[],"healthTags":["lowSaltFriendly"],"verified":true,"note":"成分表取全脂酸奶代表值（含一定碳水），若饮用无糖酸奶可后续核对替换"},{"id":"d_soy_milk","name":"无糖豆浆","category":"dairy","meals":["breakfast","snack"],"portionUnit":"serving","ingredients":[{"foodId":"f_soy_milk","grams":250}],"oilG":0,"sugarG":0,"portionMin":0.5,"portionMax":1.5,"seasons":["all"],"avoidFor":[],"healthTags":["lowSaltFriendly"],"verified":true,"note":"1 份约 250 mL 不加糖豆浆"},{"id":"d_apple","name":"苹果","category":"fruit","meals":["snack"],"portionUnit":"serving","ingredients":[{"foodId":"f_apple","grams":200}],"oilG":0,"sugarG":0,"portionMin":0.5,"portionMax":1.5,"seasons":["all"],"avoidFor":[],"healthTags":["lowSaltFriendly"],"verified":true,"note":"去核可食部重，约 1 个中等苹果"},{"id":"d_banana","name":"香蕉","category":"fruit","meals":["snack"],"portionUnit":"serving","ingredients":[{"foodId":"f_banana","grams":120}],"oilG":0,"sugarG":0,"portionMin":0.5,"portionMax":1.5,"seasons":["all"],"avoidFor":[],"healthTags":["lowSaltFriendly"],"verified":true,"note":"去皮可食部重，约 1 根中等香蕉"},{"id":"d_walnut","name":"核桃仁","category":"nut","meals":["snack"],"portionUnit":"serving","ingredients":[{"foodId":"f_walnut","grams":15}],"oilG":0,"sugarG":0,"portionMin":0.5,"portionMax":1.5,"seasons":["all"],"avoidFor":["toddler"],"healthTags":["lowSaltFriendly"],"verified":true,"note":"去壳核桃仁净重，约 2–3 个核桃"},{"id":"d_almond","name":"原味杏仁","category":"nut","meals":["snack"],"portionUnit":"serving","ingredients":[{"foodId":"f_almond","grams":15}],"oilG":0,"sugarG":0,"portionMin":0.5,"portionMax":1.5,"seasons":["all"],"avoidFor":["toddler"],"healthTags":["lowSaltFriendly"],"verified":true,"note":"原味杏仁仁净重，约一小把"},{"id":"d_millet_porridge","name":"小米粥","category":"staple","meals":["breakfast","dinner"],"portionUnit":"g","ingredients":[{"foodId":"f_millet","grams":100}],"oilG":0,"sugarG":0,"portionMin":25,"portionMax":100,"seasons":["all"],"avoidFor":[],"healthTags":["lowSaltFriendly"],"verified":false,"note":"按生小米称重，加水煮粥"},{"id":"d_boiled_corn","name":"煮玉米","category":"staple","meals":["breakfast","lunch","dinner"],"portionUnit":"g","ingredients":[{"foodId":"f_corn_fresh","grams":100}],"oilG":0,"sugarG":0,"portionMin":100,"portionMax":300,"seasons":["summer","autumn"],"avoidFor":[],"healthTags":["lowSaltFriendly"],"verified":false,"note":"按去芯鲜玉米粒生重称重，水煮或蒸熟食用"},{"id":"d_huajuan","name":"花卷","category":"staple","meals":["breakfast","lunch","dinner"],"portionUnit":"g","ingredients":[{"foodId":"f_huajuan","grams":100}],"oilG":0,"sugarG":0,"portionMin":50,"portionMax":175,"seasons":["all"],"avoidFor":[],"healthTags":["lowSaltFriendly"],"verified":false,"note":"按成品称重"},{"id":"d_buckwheat_noodles","name":"荞麦面","category":"staple","meals":["lunch","dinner"],"portionUnit":"g","ingredients":[{"foodId":"f_buckwheat_noodles","grams":100}],"oilG":0,"sugarG":0,"portionMin":50,"portionMax":150,"seasons":["all"],"avoidFor":[],"healthTags":["lowSaltFriendly"],"verified":false,"note":"按干面称重"},{"id":"d_brown_rice","name":"糙米饭","category":"staple","meals":["lunch","dinner"],"portionUnit":"g","ingredients":[{"foodId":"f_brown_rice","grams":100}],"oilG":0,"sugarG":0,"portionMin":50,"portionMax":200,"seasons":["all"],"avoidFor":[],"healthTags":["lowSaltFriendly"],"verified":false,"note":"按生米称重"},{"id":"d_black_rice","name":"黑米饭","category":"staple","meals":["lunch","dinner"],"portionUnit":"g","ingredients":[{"foodId":"f_rice","grams":70},{"foodId":"f_black_rice","grams":30}],"oilG":0,"sugarG":0,"portionMin":50,"portionMax":200,"seasons":["all"],"avoidFor":[],"healthTags":["lowSaltFriendly"],"verified":false,"note":"按生米总重称重，大米与黑米 7:3"},{"id":"d_steamed_yam","name":"蒸山药","category":"staple","meals":["breakfast","lunch","dinner"],"portionUnit":"g","ingredients":[{"foodId":"f_yam","grams":100}],"oilG":0,"sugarG":0,"portionMin":100,"portionMax":350,"seasons":["autumn","winter"],"avoidFor":[],"healthTags":["lowSaltFriendly"],"verified":false,"note":"按去皮生重称重，蒸熟食用"},{"id":"d_steamed_pumpkin","name":"蒸南瓜","category":"staple","meals":["breakfast","lunch","dinner"],"portionUnit":"g","ingredients":[{"foodId":"f_pumpkin","grams":100}],"oilG":0,"sugarG":0,"portionMin":150,"portionMax":450,"seasons":["autumn"],"avoidFor":[],"healthTags":["lowSaltFriendly"],"verified":false,"note":"按去皮去籽生重称重，蒸熟食用"},{"id":"d_cornmeal_wotou","name":"玉米面窝头","category":"staple","meals":["breakfast","lunch","dinner"],"portionUnit":"g","ingredients":[{"foodId":"f_cornmeal","grams":100}],"oilG":0,"sugarG":0,"portionMin":50,"portionMax":150,"seasons":["all"],"avoidFor":[],"healthTags":["lowSaltFriendly"],"verified":false,"note":"按干玉米面称重，加水揉制蒸熟"},{"id":"d_braised_grass_carp","name":"红烧草鱼块","category":"meat","meals":["lunch","dinner"],"portionUnit":"serving","ingredients":[{"foodId":"f_grass_carp","grams":150}],"oilG":6,"sugarG":3,"portionMin":0.5,"portionMax":1.5,"seasons":["all"],"avoidFor":["toddler"],"healthTags":["highSodium"],"verified":false,"note":"去鳞去内脏和鱼骨后的鱼肉可食部生重"},{"id":"d_pan_seared_salmon","name":"香煎三文鱼","category":"meat","meals":["lunch","dinner"],"portionUnit":"serving","ingredients":[{"foodId":"f_salmon","grams":130}],"oilG":5,"sugarG":0,"portionMin":0.5,"portionMax":1.5,"seasons":["all"],"avoidFor":[],"healthTags":[],"verified":false,"note":"去刺鱼肉可食部生重，不粘锅少油双面煎熟"},{"id":"d_braised_hairtail","name":"红烧带鱼","category":"meat","meals":["lunch","dinner"],"portionUnit":"serving","ingredients":[{"foodId":"f_hairtail","grams":150}],"oilG":7,"sugarG":3,"portionMin":0.5,"portionMax":1.5,"seasons":["all"],"avoidFor":["toddler"],"healthTags":["highSodium"],"verified":false,"note":"去头尾内脏和主骨后的鱼肉可食部生重，少油煎后红烧"},{"id":"d_steamed_scallop","name":"蒜蓉蒸扇贝","category":"meat","meals":["lunch","dinner"],"portionUnit":"serving","ingredients":[{"foodId":"f_scallop","grams":150}],"oilG":3,"sugarG":0,"portionMin":0.5,"portionMax":1.5,"seasons":["all"],"avoidFor":[],"healthTags":["lowSaltFriendly"],"verified":false,"note":"去壳后的扇贝肉可食部生重，蒜蓉少油清蒸"},{"id":"d_celery_squid","name":"芹菜炒鱿鱼","category":"meat","meals":["lunch","dinner"],"portionUnit":"serving","ingredients":[{"foodId":"f_squid","grams":130},{"foodId":"f_celery","grams":100}],"oilG":6,"sugarG":0,"portionMin":0.5,"portionMax":1.5,"seasons":["all"],"avoidFor":[],"healthTags":[],"verified":false,"note":"鱿鱼去内脏洗净后的可食部生重"},{"id":"d_steamed_clam_egg","name":"蛤蜊蒸蛋","category":"meat","meals":["lunch","dinner"],"portionUnit":"serving","ingredients":[{"foodId":"f_clam","grams":100},{"foodId":"f_egg","grams":100}],"oilG":2,"sugarG":0,"portionMin":0.5,"portionMax":1.5,"seasons":["all"],"avoidFor":[],"healthTags":["lowSaltFriendly"],"verified":false,"note":"蛤蜊按去壳肉重，鸡蛋按去壳蛋液重，清蒸出锅淋少量油"},{"id":"d_asparagus_shrimp","name":"芦笋炒虾仁","category":"meat","meals":["lunch","dinner"],"portionUnit":"serving","ingredients":[{"foodId":"f_shrimp","grams":110},{"foodId":"f_asparagus","grams":120}],"oilG":5,"sugarG":0,"portionMin":0.5,"portionMax":1.5,"seasons":["spring"],"avoidFor":[],"healthTags":[],"verified":false,"note":"虾仁按去壳生重，芦笋去老根"},{"id":"d_white_cut_chicken","name":"白切鸡","category":"meat","meals":["lunch","dinner"],"portionUnit":"serving","ingredients":[{"foodId":"f_chicken","grams":140}],"oilG":2,"sugarG":0,"portionMin":0.5,"portionMax":1.5,"seasons":["all"],"avoidFor":[],"healthTags":["lowSaltFriendly"],"verified":false,"note":"去骨可食部生重，清水煮熟配姜葱蘸料"},{"id":"d_shredded_chicken_salad","name":"凉拌鸡丝","category":"meat","meals":["lunch","dinner"],"portionUnit":"serving","ingredients":[{"foodId":"f_chicken_breast","grams":120},{"foodId":"f_cucumber","grams":80},{"foodId":"f_carrot","grams":40}],"oilG":3,"sugarG":0,"portionMin":0.5,"portionMax":1.5,"seasons":["summer"],"avoidFor":["toddler"],"healthTags":[],"verified":false,"note":"鸡胸肉煮熟撕丝，配黄瓜胡萝卜丝凉拌"},{"id":"d_bell_pepper_chicken","name":"彩椒炒鸡胸肉","category":"meat","meals":["lunch","dinner"],"portionUnit":"serving","ingredients":[{"foodId":"f_chicken_breast","grams":130},{"foodId":"f_color_pepper","grams":100}],"oilG":5,"sugarG":0,"portionMin":0.5,"portionMax":1.5,"seasons":["summer","autumn"],"avoidFor":[],"healthTags":[],"verified":false},{"id":"d_stewed_duck_wintermelon","name":"冬瓜炖老鸭","category":"meat","meals":["lunch","dinner"],"portionUnit":"serving","ingredients":[{"foodId":"f_duck","grams":120},{"foodId":"f_winter_melon","grams":180}],"oilG":0,"sugarG":0,"portionMin":0.5,"portionMax":1.5,"seasons":["summer","autumn"],"avoidFor":[],"healthTags":[],"verified":false,"note":"鸭肉去骨可食部生重，本身含油脂，焯水后不另放油清炖"},{"id":"d_stirfry_duck_breast","name":"青椒炒鸭胸","category":"meat","meals":["lunch","dinner"],"portionUnit":"serving","ingredients":[{"foodId":"f_duck_breast","grams":120},{"foodId":"f_bell_pepper","grams":100}],"oilG":6,"sugarG":0,"portionMin":0.5,"portionMax":1.5,"seasons":["summer","autumn"],"avoidFor":[],"healthTags":[],"verified":false},{"id":"d_garlic_bolt_pork","name":"蒜苔炒肉丝","category":"meat","meals":["lunch","dinner"],"portionUnit":"serving","ingredients":[{"foodId":"f_pork_lean","grams":100},{"foodId":"f_garlic_bolt","grams":120}],"oilG":6,"sugarG":0,"portionMin":0.5,"portionMax":1.5,"seasons":["spring"],"avoidFor":[],"healthTags":[],"verified":false},{"id":"d_stringbean_pork","name":"四季豆炒肉末","category":"meat","meals":["lunch","dinner"],"portionUnit":"serving","ingredients":[{"foodId":"f_pork_lean","grams":90},{"foodId":"f_green_bean","grams":150}],"oilG":7,"sugarG":0,"portionMin":0.5,"portionMax":1.5,"seasons":["summer","autumn"],"avoidFor":[],"healthTags":[],"verified":false},{"id":"d_steamed_pork_patty","name":"清蒸肉饼","category":"meat","meals":["lunch","dinner"],"portionUnit":"serving","ingredients":[{"foodId":"f_pork_lean","grams":120},{"foodId":"f_egg","grams":50}],"oilG":1,"sugarG":0,"portionMin":0.5,"portionMax":1.5,"seasons":["all"],"avoidFor":[],"healthTags":["lowSaltFriendly"],"verified":false,"note":"瘦猪肉剁末加 1 个鸡蛋清蒸，出锅滴少量油"},{"id":"d_steamed_ribs","name":"蒜蓉蒸排骨","category":"meat","meals":["lunch","dinner"],"portionUnit":"serving","ingredients":[{"foodId":"f_pork_ribs","grams":100}],"oilG":2,"sugarG":0,"portionMin":0.5,"portionMax":1.5,"seasons":["all"],"avoidFor":[],"healthTags":["lowSaltFriendly"],"verified":false,"note":"按去骨可食部生重称重，少油蒜蓉清蒸"},{"id":"d_pork_bamboo_shoot","name":"竹笋炒肉片","category":"meat","meals":["lunch","dinner"],"portionUnit":"serving","ingredients":[{"foodId":"f_pork_lean","grams":100},{"foodId":"f_bamboo_shoot","grams":140}],"oilG":6,"sugarG":0,"portionMin":0.5,"portionMax":1.5,"seasons":["spring","winter"],"avoidFor":[],"healthTags":[],"verified":false},{"id":"d_onion_beef","name":"洋葱炒牛肉","category":"meat","meals":["lunch","dinner"],"portionUnit":"serving","ingredients":[{"foodId":"f_beef_lean","grams":120},{"foodId":"f_onion","grams":120}],"oilG":6,"sugarG":0,"portionMin":0.5,"portionMax":1.5,"seasons":["all"],"avoidFor":[],"healthTags":[],"verified":false},{"id":"d_spiced_beef","name":"凉拌酱牛肉","category":"meat","meals":["lunch","dinner"],"portionUnit":"serving","ingredients":[{"foodId":"f_spiced_beef","grams":100},{"foodId":"f_cucumber","grams":80}],"oilG":2,"sugarG":0,"portionMin":0.5,"portionMax":1.5,"seasons":["summer"],"avoidFor":["toddler"],"healthTags":["highSodium"],"verified":false,"note":"酱牛肉按成品称重，切片配黄瓜凉拌"},{"id":"d_scallion_lamb","name":"葱爆羊肉","category":"meat","meals":["lunch","dinner"],"portionUnit":"serving","ingredients":[{"foodId":"f_lamb","grams":120},{"foodId":"f_scallion","grams":80}],"oilG":6,"sugarG":0,"portionMin":0.5,"portionMax":1.5,"seasons":["all"],"avoidFor":[],"healthTags":[],"verified":false},{"id":"d_chive_egg","name":"韭菜炒鸡蛋","category":"meat","meals":["lunch","dinner"],"portionUnit":"serving","ingredients":[{"foodId":"f_egg","grams":100},{"foodId":"f_chive","grams":120}],"oilG":6,"sugarG":0,"portionMin":0.5,"portionMax":1.5,"seasons":["spring"],"avoidFor":[],"healthTags":[],"verified":false,"note":"鸡蛋按去壳蛋液重，约 2 个中等鸡蛋"},{"id":"d_bitter_melon_egg","name":"苦瓜炒鸡蛋","category":"meat","meals":["lunch","dinner"],"portionUnit":"serving","ingredients":[{"foodId":"f_egg","grams":100},{"foodId":"f_bitter_melon","grams":150}],"oilG":6,"sugarG":2,"portionMin":0.5,"portionMax":1.5,"seasons":["summer"],"avoidFor":[],"healthTags":[],"verified":false,"note":"鸡蛋按去壳蛋液重，约 2 个中等鸡蛋"},{"id":"d_woodear_egg","name":"木耳炒鸡蛋","category":"meat","meals":["lunch","dinner"],"portionUnit":"serving","ingredients":[{"foodId":"f_egg","grams":100},{"foodId":"f_wood_ear","grams":80},{"foodId":"f_cucumber","grams":80}],"oilG":6,"sugarG":0,"portionMin":0.5,"portionMax":1.5,"seasons":["summer"],"avoidFor":[],"healthTags":[],"verified":false,"note":"木耳按水发后重量称重，鸡蛋按去壳蛋液重"},{"id":"d_century_egg_tofu","name":"皮蛋拌豆腐","category":"meat","meals":["lunch","dinner"],"portionUnit":"serving","ingredients":[{"foodId":"f_tofu_lactone","grams":200},{"foodId":"f_century_egg","grams":60}],"oilG":2,"sugarG":0,"portionMin":0.5,"portionMax":1.5,"seasons":["all"],"avoidFor":["toddler"],"healthTags":["highSodium"],"verified":false,"note":"皮蛋约 1 个去壳重，淋少量油和生抽凉拌"},{"id":"d_pepper_qianzhang","name":"青椒炒千张","category":"meat","meals":["lunch","dinner"],"portionUnit":"serving","ingredients":[{"foodId":"f_qianzhang","grams":70},{"foodId":"f_bell_pepper","grams":100}],"oilG":6,"sugarG":0,"portionMin":0.5,"portionMax":1.5,"seasons":["summer","autumn"],"avoidFor":[],"healthTags":[],"verified":false},{"id":"d_cold_yuba_woodear","name":"凉拌腐竹木耳","category":"meat","meals":["lunch","dinner"],"portionUnit":"serving","ingredients":[{"foodId":"f_yuba","grams":40},{"foodId":"f_wood_ear","grams":60},{"foodId":"f_cucumber","grams":60}],"oilG":3,"sugarG":0,"portionMin":0.5,"portionMax":1.5,"seasons":["summer"],"avoidFor":["toddler"],"healthTags":[],"verified":false,"note":"腐竹按干重称重（约 40 g 干腐竹泡发），木耳按水发后称重"},{"id":"d_tonghao","name":"蒜蓉茼蒿","category":"veg","meals":["lunch","dinner"],"portionUnit":"serving","ingredients":[{"foodId":"f_tonghao","grams":250}],"oilG":5,"sugarG":0,"portionMin":0.5,"portionMax":1.5,"seasons":["spring","winter"],"avoidFor":[],"healthTags":[],"verified":false},{"id":"d_amaranth","name":"蒜蓉苋菜","category":"veg","meals":["lunch","dinner"],"portionUnit":"serving","ingredients":[{"foodId":"f_amaranth","grams":250}],"oilG":5,"sugarG":0,"portionMin":0.5,"portionMax":1.5,"seasons":["summer"],"avoidFor":[],"healthTags":[],"verified":false},{"id":"d_youcai","name":"清炒油菜","category":"veg","meals":["lunch","dinner"],"portionUnit":"serving","ingredients":[{"foodId":"f_youcai","grams":250}],"oilG":5,"sugarG":0,"portionMin":0.5,"portionMax":1.5,"seasons":["all"],"avoidFor":[],"healthTags":[],"verified":false},{"id":"d_kailan","name":"白灼芥蓝","category":"veg","meals":["lunch","dinner"],"portionUnit":"serving","ingredients":[{"foodId":"f_kailan","grams":250}],"oilG":3,"sugarG":0,"portionMin":0.5,"portionMax":1.5,"seasons":["spring","winter"],"avoidFor":[],"healthTags":["lowSaltFriendly"],"verified":false,"note":"焯水后淋少量热油和生抽"},{"id":"d_baby_cabbage","name":"上汤娃娃菜","category":"veg","meals":["lunch","dinner"],"portionUnit":"serving","ingredients":[{"foodId":"f_baby_cabbage","grams":250}],"oilG":4,"sugarG":0,"portionMin":0.5,"portionMax":1.5,"seasons":["all"],"avoidFor":[],"healthTags":[],"verified":false,"note":"蒜瓣少油煸香后加水焖煮"},{"id":"d_sweet_potato_leaves","name":"蒜蓉红薯叶","category":"veg","meals":["lunch","dinner"],"portionUnit":"serving","ingredients":[{"foodId":"f_sweet_potato_leaves","grams":250}],"oilG":5,"sugarG":0,"portionMin":0.5,"portionMax":1.5,"seasons":["summer"],"avoidFor":[],"healthTags":[],"verified":false},{"id":"d_pea_shoots","name":"清炒豌豆苗","category":"veg","meals":["lunch","dinner"],"portionUnit":"serving","ingredients":[{"foodId":"f_pea_shoots","grams":220}],"oilG":4,"sugarG":0,"portionMin":0.5,"portionMax":1.5,"seasons":["spring","winter"],"avoidFor":[],"healthTags":[],"verified":false},{"id":"d_king_oyster_mushroom","name":"蚝油杏鲍菇","category":"veg","meals":["lunch","dinner"],"portionUnit":"serving","ingredients":[{"foodId":"f_king_oyster","grams":220}],"oilG":5,"sugarG":0,"portionMin":0.5,"portionMax":1.5,"seasons":["all"],"avoidFor":[],"healthTags":["highSodium"],"verified":false},{"id":"d_oyster_mushroom","name":"清炒平菇","category":"veg","meals":["lunch","dinner"],"portionUnit":"serving","ingredients":[{"foodId":"f_oyster_mushroom","grams":240}],"oilG":5,"sugarG":0,"portionMin":0.5,"portionMax":1.5,"seasons":["all"],"avoidFor":[],"healthTags":[],"verified":false},{"id":"d_button_mushroom","name":"蒜蓉口蘑","category":"veg","meals":["lunch","dinner"],"portionUnit":"serving","ingredients":[{"foodId":"f_button_mushroom","grams":220}],"oilG":5,"sugarG":0,"portionMin":0.5,"portionMax":1.5,"seasons":["all"],"avoidFor":[],"healthTags":[],"verified":false},{"id":"d_steamed_enoki","name":"蒜蓉蒸金针菇","category":"veg","meals":["lunch","dinner"],"portionUnit":"serving","ingredients":[{"foodId":"f_enoki","grams":220}],"oilG":3,"sugarG":0,"portionMin":0.5,"portionMax":1.5,"seasons":["all"],"avoidFor":[],"healthTags":["lowSaltFriendly"],"verified":false,"note":"清蒸后淋少量蒜蓉热油"},{"id":"d_stirfry_green_bean","name":"少油煸四季豆","category":"veg","meals":["lunch","dinner"],"portionUnit":"serving","ingredients":[{"foodId":"f_green_bean","grams":220}],"oilG":6,"sugarG":0,"portionMin":0.5,"portionMax":1.5,"seasons":["summer","autumn"],"avoidFor":[],"healthTags":[],"verified":false,"note":"先焯水再少油煸炒熟透"},{"id":"d_snow_pea","name":"清炒荷兰豆","category":"veg","meals":["lunch","dinner"],"portionUnit":"serving","ingredients":[{"foodId":"f_snow_pea","grams":200},{"foodId":"f_carrot","grams":40}],"oilG":5,"sugarG":0,"portionMin":0.5,"portionMax":1.5,"seasons":["spring"],"avoidFor":[],"healthTags":[],"verified":false},{"id":"d_garlic_cowpea","name":"蒜蓉豇豆","category":"veg","meals":["lunch","dinner"],"portionUnit":"serving","ingredients":[{"foodId":"f_cowpea","grams":220}],"oilG":5,"sugarG":0,"portionMin":0.5,"portionMax":1.5,"seasons":["summer"],"avoidFor":[],"healthTags":[],"verified":false},{"id":"d_mung_bean_sprouts","name":"醋溜绿豆芽","category":"veg","meals":["lunch","dinner"],"portionUnit":"serving","ingredients":[{"foodId":"f_mung_sprout","grams":250}],"oilG":4,"sugarG":0,"portionMin":0.5,"portionMax":1.5,"seasons":["all"],"avoidFor":[],"healthTags":[],"verified":false},{"id":"d_loofah","name":"清炒丝瓜","category":"veg","meals":["lunch","dinner"],"portionUnit":"serving","ingredients":[{"foodId":"f_loofah","grams":250}],"oilG":4,"sugarG":0,"portionMin":0.5,"portionMax":1.5,"seasons":["summer"],"avoidFor":[],"healthTags":[],"verified":false},{"id":"d_braised_winter_melon","name":"红烧冬瓜","category":"veg","meals":["lunch","dinner"],"portionUnit":"serving","ingredients":[{"foodId":"f_winter_melon","grams":280}],"oilG":5,"sugarG":2,"portionMin":0.5,"portionMax":1.5,"seasons":["summer","autumn"],"avoidFor":[],"healthTags":["highSodium"],"verified":false},{"id":"d_stirfry_celtuce","name":"清炒莴笋片","category":"veg","meals":["lunch","dinner"],"portionUnit":"serving","ingredients":[{"foodId":"f_celtuce","grams":240}],"oilG":5,"sugarG":0,"portionMin":0.5,"portionMax":1.5,"seasons":["spring","autumn"],"avoidFor":[],"healthTags":[],"verified":false},{"id":"d_stirfry_lotus_root","name":"炝炒藕片","category":"veg","meals":["lunch","dinner"],"portionUnit":"serving","ingredients":[{"foodId":"f_lotus_root","grams":220}],"oilG":5,"sugarG":2,"portionMin":0.5,"portionMax":1.5,"seasons":["summer","autumn"],"avoidFor":["toddler"],"healthTags":[],"verified":false},{"id":"d_stirfry_jiaobai","name":"油焖茭白","category":"veg","meals":["lunch","dinner"],"portionUnit":"serving","ingredients":[{"foodId":"f_jiaobai","grams":220}],"oilG":5,"sugarG":2,"portionMin":0.5,"portionMax":1.5,"seasons":["summer","autumn"],"avoidFor":[],"healthTags":[],"verified":false,"note":"家常少油焖烧做法"},{"id":"d_woodear_yam","name":"木耳炒山药","category":"veg","meals":["lunch","dinner"],"portionUnit":"serving","ingredients":[{"foodId":"f_yam","grams":180},{"foodId":"f_wood_ear","grams":50}],"oilG":5,"sugarG":0,"portionMin":0.5,"portionMax":1.5,"seasons":["autumn","winter"],"avoidFor":[],"healthTags":[],"verified":false,"note":"木耳按水发后重量称重"},{"id":"d_cold_woodear","name":"凉拌木耳","category":"veg","meals":["lunch","dinner"],"portionUnit":"serving","ingredients":[{"foodId":"f_wood_ear","grams":160},{"foodId":"f_cucumber","grams":60}],"oilG":3,"sugarG":1,"portionMin":0.5,"portionMax":1.5,"seasons":["summer"],"avoidFor":["toddler"],"healthTags":[],"verified":false,"note":"木耳按水发后重量称重，焯水凉拌"},{"id":"d_cold_kelp","name":"凉拌海带丝","category":"veg","meals":["lunch","dinner"],"portionUnit":"serving","ingredients":[{"foodId":"f_kelp","grams":220}],"oilG":3,"sugarG":1,"portionMin":0.5,"portionMax":1.5,"seasons":["all"],"avoidFor":["toddler"],"healthTags":[],"verified":false,"note":"鲜海带焯水切丝凉拌"},{"id":"d_cold_radish","name":"凉拌白萝卜丝","category":"veg","meals":["lunch","dinner"],"portionUnit":"serving","ingredients":[{"foodId":"f_white_radish","grams":220}],"oilG":2,"sugarG":2,"portionMin":0.5,"portionMax":1.5,"seasons":["autumn","winter"],"avoidFor":["toddler"],"healthTags":[],"verified":false,"note":"白萝卜切丝盐腌挤水后加醋、糖和少量油凉拌"},{"id":"d_cold_soy_sprout","name":"凉拌黄豆芽","category":"veg","meals":["lunch","dinner"],"portionUnit":"serving","ingredients":[{"foodId":"f_soy_sprout","grams":220}],"oilG":3,"sugarG":0,"portionMin":0.5,"portionMax":1.5,"seasons":["all"],"avoidFor":["toddler"],"healthTags":[],"verified":false,"note":"黄豆芽焯水熟透后凉拌"},{"id":"d_cold_malabar_spinach","name":"凉拌木耳菜","category":"veg","meals":["lunch","dinner"],"portionUnit":"serving","ingredients":[{"foodId":"f_malabar_spinach","grams":250}],"oilG":3,"sugarG":0,"portionMin":0.5,"portionMax":1.5,"seasons":["summer"],"avoidFor":["toddler"],"healthTags":[],"verified":false,"note":"焯水后配蒜泥和少量油凉拌"},{"id":"d_loofah_egg_soup","name":"丝瓜蛋汤","category":"soup","meals":["lunch","dinner"],"portionUnit":"serving","ingredients":[{"foodId":"f_loofah","grams":120},{"foodId":"f_egg","grams":50}],"oilG":1,"sugarG":0,"portionMin":0.5,"portionMax":1.5,"seasons":["summer"],"avoidFor":[],"healthTags":[],"verified":false},{"id":"d_kelp_tofu_soup","name":"海带豆腐汤","category":"soup","meals":["lunch","dinner"],"portionUnit":"serving","ingredients":[{"foodId":"f_kelp","grams":100},{"foodId":"f_tofu","grams":100}],"oilG":1,"sugarG":0,"portionMin":0.5,"portionMax":1.5,"seasons":["all"],"avoidFor":[],"healthTags":[],"verified":false},{"id":"d_corn_ribs_soup","name":"玉米排骨汤","category":"soup","meals":["lunch","dinner"],"portionUnit":"serving","ingredients":[{"foodId":"f_pork_ribs","grams":70},{"foodId":"f_corn_fresh","grams":80},{"foodId":"f_carrot","grams":40}],"oilG":0,"sugarG":0,"portionMin":0.5,"portionMax":1.5,"seasons":["summer","autumn"],"avoidFor":[],"healthTags":[],"verified":false,"note":"排骨按去骨可食部生重称重，玉米按鲜玉米粒生重称重，清炖不另放油"},{"id":"d_radish_lamb_soup","name":"萝卜羊肉汤","category":"soup","meals":["lunch","dinner"],"portionUnit":"serving","ingredients":[{"foodId":"f_lamb","grams":80},{"foodId":"f_white_radish","grams":150}],"oilG":0,"sugarG":0,"portionMin":0.5,"portionMax":1.5,"seasons":["autumn","winter"],"avoidFor":[],"healthTags":[],"verified":false,"note":"清炖不另放油"},{"id":"d_hot_sour_soup","name":"酸辣汤","category":"soup","meals":["lunch","dinner"],"portionUnit":"serving","ingredients":[{"foodId":"f_tofu","grams":80},{"foodId":"f_wood_ear","grams":40},{"foodId":"f_egg","grams":50},{"foodId":"f_bamboo_shoot","grams":40}],"oilG":1,"sugarG":0,"portionMin":0.5,"portionMax":1.5,"seasons":["all"],"avoidFor":["toddler"],"healthTags":[],"verified":false,"note":"木耳按水发后重量称重，醋和胡椒粉调味不计热量"},{"id":"d_crucian_tofu_soup","name":"鲫鱼豆腐汤","category":"soup","meals":["lunch","dinner"],"portionUnit":"serving","ingredients":[{"foodId":"f_crucian","grams":100},{"foodId":"f_tofu","grams":100}],"oilG":2,"sugarG":0,"portionMin":0.5,"portionMax":1.5,"seasons":["all"],"avoidFor":["toddler"],"healthTags":[],"verified":false,"note":"鲫鱼按去内脏和鱼骨后的鱼肉可食部生重称重，少油略煎后炖汤"},{"id":"d_lotus_ribs_soup","name":"莲藕排骨汤","category":"soup","meals":["lunch","dinner"],"portionUnit":"serving","ingredients":[{"foodId":"f_pork_ribs","grams":70},{"foodId":"f_lotus_root","grams":120}],"oilG":0,"sugarG":0,"portionMin":0.5,"portionMax":1.5,"seasons":["summer","autumn"],"avoidFor":[],"healthTags":[],"verified":false,"note":"排骨按去骨可食部生重称重，清炖不另放油"},{"id":"d_yam_chicken_soup","name":"山药炖鸡汤","category":"soup","meals":["lunch","dinner"],"portionUnit":"serving","ingredients":[{"foodId":"f_chicken","grams":80},{"foodId":"f_yam","grams":100}],"oilG":0,"sugarG":0,"portionMin":0.5,"portionMax":1.5,"seasons":["autumn","winter"],"avoidFor":[],"healthTags":[],"verified":false,"note":"鸡肉按去骨可食部生重称重，清炖不另放油"},{"id":"d_clam_wintermelon_soup","name":"蛤蜊冬瓜汤","category":"soup","meals":["lunch","dinner"],"portionUnit":"serving","ingredients":[{"foodId":"f_clam","grams":80},{"foodId":"f_winter_melon","grams":160}],"oilG":1,"sugarG":0,"portionMin":0.5,"portionMax":1.5,"seasons":["summer","autumn"],"avoidFor":[],"healthTags":[],"verified":false,"note":"蛤蜊按去壳肉重称重"},{"id":"d_poached_egg","name":"少油荷包蛋","category":"protein","meals":["breakfast"],"portionUnit":"serving","ingredients":[{"foodId":"f_egg","grams":50}],"oilG":3,"sugarG":0,"portionMin":1,"portionMax":2,"seasons":["all"],"avoidFor":[],"healthTags":[],"verified":false,"note":"1 份为 1 个去壳鸡蛋（约 50 g），不粘锅少油煎制"},{"id":"d_quail_egg","name":"水煮鹌鹑蛋","category":"protein","meals":["breakfast"],"portionUnit":"serving","ingredients":[{"foodId":"f_quail_egg","grams":50}],"oilG":0,"sugarG":0,"portionMin":0.5,"portionMax":2,"seasons":["all"],"avoidFor":[],"healthTags":["lowSaltFriendly"],"verified":false,"note":"1 份约 5 个去壳鹌鹑蛋（约 50 g）"},{"id":"d_spiced_tofu_dried","name":"卤豆干","category":"protein","meals":["breakfast"],"portionUnit":"serving","ingredients":[{"foodId":"f_tofu_dried_soy","grams":60}],"oilG":0,"sugarG":0,"portionMin":0.5,"portionMax":1.5,"seasons":["all"],"avoidFor":[],"healthTags":["highSodium"],"verified":false,"note":"按成品卤豆干称重，约 2 片"},{"id":"d_boiled_edamame","name":"水煮毛豆","category":"protein","meals":["breakfast"],"portionUnit":"serving","ingredients":[{"foodId":"f_edamame","grams":80}],"oilG":0,"sugarG":0,"portionMin":0.5,"portionMax":1.5,"seasons":["summer","autumn"],"avoidFor":[],"healthTags":["lowSaltFriendly"],"verified":false,"note":"按去荚后的毛豆仁可食部生重称重，清水加盐煮熟"},{"id":"d_lowfat_milk","name":"低脂牛奶","category":"dairy","meals":["breakfast","snack"],"portionUnit":"serving","ingredients":[{"foodId":"f_milk_lowfat","grams":250}],"oilG":0,"sugarG":0,"portionMin":0.5,"portionMax":1.5,"seasons":["all"],"avoidFor":[],"healthTags":["lowSaltFriendly"],"verified":false,"note":"1 份约 250 mL 低脂纯牛奶"},{"id":"d_skim_milk","name":"脱脂牛奶","category":"dairy","meals":["breakfast","snack"],"portionUnit":"serving","ingredients":[{"foodId":"f_milk_skim","grams":250}],"oilG":0,"sugarG":0,"portionMin":0.5,"portionMax":1.5,"seasons":["all"],"avoidFor":[],"healthTags":["lowSaltFriendly"],"verified":false,"note":"1 份约 250 mL 脱脂纯牛奶"},{"id":"d_black_soy_milk","name":"无糖黑豆浆","category":"dairy","meals":["breakfast","snack"],"portionUnit":"serving","ingredients":[{"foodId":"f_black_bean","grams":25}],"oilG":0,"sugarG":0,"portionMin":0.5,"portionMax":1.5,"seasons":["all"],"avoidFor":[],"healthTags":["lowSaltFriendly"],"verified":false,"note":"1 份为 25 g 干黑豆加水约 250 mL 现打不滤渣无糖黑豆浆"},{"id":"d_orange","name":"橙子","category":"fruit","meals":["snack"],"portionUnit":"serving","ingredients":[{"foodId":"f_orange","grams":180}],"oilG":0,"sugarG":0,"portionMin":0.5,"portionMax":1.5,"seasons":["winter"],"avoidFor":[],"healthTags":["lowSaltFriendly"],"verified":false,"note":"去皮可食部重，约 1 个中等橙子"},{"id":"d_pear","name":"梨","category":"fruit","meals":["snack"],"portionUnit":"serving","ingredients":[{"foodId":"f_pear","grams":200}],"oilG":0,"sugarG":0,"portionMin":0.5,"portionMax":1.5,"seasons":["autumn","winter"],"avoidFor":[],"healthTags":["lowSaltFriendly"],"verified":false,"note":"去核可食部重，约 1 个中等梨"},{"id":"d_grape","name":"葡萄","category":"fruit","meals":["snack"],"portionUnit":"serving","ingredients":[{"foodId":"f_grape","grams":180}],"oilG":0,"sugarG":0,"portionMin":0.5,"portionMax":1.5,"seasons":["summer","autumn"],"avoidFor":[],"healthTags":["lowSaltFriendly"],"verified":false,"note":"去梗可食部重，约一小串"},{"id":"d_kiwi","name":"猕猴桃","category":"fruit","meals":["snack"],"portionUnit":"serving","ingredients":[{"foodId":"f_kiwi","grams":150}],"oilG":0,"sugarG":0,"portionMin":0.5,"portionMax":1.5,"seasons":["autumn","winter"],"avoidFor":[],"healthTags":["lowSaltFriendly"],"verified":false,"note":"去皮可食部重，约 2 个中等猕猴桃"},{"id":"d_strawberry","name":"草莓","category":"fruit","meals":["snack"],"portionUnit":"serving","ingredients":[{"foodId":"f_strawberry","grams":200}],"oilG":0,"sugarG":0,"portionMin":0.5,"portionMax":1.5,"seasons":["spring","winter"],"avoidFor":[],"healthTags":["lowSaltFriendly"],"verified":false,"note":"去蒂可食部重，约 10–12 颗"},{"id":"d_watermelon","name":"西瓜","category":"fruit","meals":["snack"],"portionUnit":"serving","ingredients":[{"foodId":"f_watermelon","grams":250}],"oilG":0,"sugarG":0,"portionMin":0.5,"portionMax":1.5,"seasons":["summer"],"avoidFor":[],"healthTags":["lowSaltFriendly"],"verified":false,"note":"去皮可食部重，约 1 块"},{"id":"d_pomelo","name":"柚子","category":"fruit","meals":["snack"],"portionUnit":"serving","ingredients":[{"foodId":"f_pomelo","grams":200}],"oilG":0,"sugarG":0,"portionMin":0.5,"portionMax":1.5,"seasons":["autumn","winter"],"avoidFor":[],"healthTags":["lowSaltFriendly"],"verified":false,"note":"去皮去络果肉可食部重，约 2–3 瓣"},{"id":"d_peach","name":"桃子","category":"fruit","meals":["snack"],"portionUnit":"serving","ingredients":[{"foodId":"f_peach","grams":200}],"oilG":0,"sugarG":0,"portionMin":0.5,"portionMax":1.5,"seasons":["summer"],"avoidFor":[],"healthTags":["lowSaltFriendly"],"verified":false,"note":"去核可食部重，约 1 个中等桃子"},{"id":"d_tangerine","name":"蜜橘","category":"fruit","meals":["snack"],"portionUnit":"serving","ingredients":[{"foodId":"f_tangerine","grams":180}],"oilG":0,"sugarG":0,"portionMin":0.5,"portionMax":1.5,"seasons":["autumn","winter"],"avoidFor":[],"healthTags":["lowSaltFriendly"],"verified":false,"note":"去皮可食部重，约 2 个中等橘子"},{"id":"d_cashew","name":"原味腰果","category":"nut","meals":["snack"],"portionUnit":"serving","ingredients":[{"foodId":"f_cashew","grams":15}],"oilG":0,"sugarG":0,"portionMin":0.5,"portionMax":1.5,"seasons":["all"],"avoidFor":["toddler"],"healthTags":["lowSaltFriendly"],"verified":false,"note":"原味腰果仁净重，约 8–10 颗"},{"id":"d_peanut","name":"原味花生","category":"nut","meals":["snack"],"portionUnit":"serving","ingredients":[{"foodId":"f_peanut_roasted","grams":15}],"oilG":0,"sugarG":0,"portionMin":0.5,"portionMax":1.5,"seasons":["all"],"avoidFor":["toddler"],"healthTags":["lowSaltFriendly"],"verified":false,"note":"原味去壳熟花生仁净重，约一小把"},{"id":"d_pistachio","name":"原味开心果","category":"nut","meals":["snack"],"portionUnit":"serving","ingredients":[{"foodId":"f_pistachio","grams":15}],"oilG":0,"sugarG":0,"portionMin":0.5,"portionMax":1.5,"seasons":["all"],"avoidFor":["toddler"],"healthTags":["lowSaltFriendly"],"verified":false,"note":"原味去壳开心果仁净重，约 15–20 颗"},{"id":"d_hazelnut","name":"原味榛子","category":"nut","meals":["snack"],"portionUnit":"serving","ingredients":[{"foodId":"f_hazelnut","grams":15}],"oilG":0,"sugarG":0,"portionMin":0.5,"portionMax":1.5,"seasons":["all"],"avoidFor":["toddler"],"healthTags":["lowSaltFriendly"],"verified":false,"note":"原味去壳榛子仁净重，约 10–12 颗"},{"id":"d_pumpkin_seed","name":"原味南瓜子","category":"nut","meals":["snack"],"portionUnit":"serving","ingredients":[{"foodId":"f_pumpkin_seed","grams":15}],"oilG":0,"sugarG":0,"portionMin":0.5,"portionMax":1.5,"seasons":["all"],"avoidFor":["toddler"],"healthTags":["lowSaltFriendly"],"verified":false,"note":"原味去壳南瓜子仁净重，约一小把"},{"id":"d_yuxiang_pork","name":"鱼香肉丝","category":"meat","meals":["lunch","dinner"],"portionUnit":"serving","ingredients":[{"foodId":"f_pork_lean","grams":100},{"foodId":"f_wood_ear","grams":50},{"foodId":"f_carrot","grams":50},{"foodId":"f_bamboo_shoot","grams":50}],"oilG":7,"sugarG":4,"portionMin":0.5,"portionMax":1.5,"seasons":["all"],"avoidFor":[],"healthTags":["highSodium"],"verified":true,"note":"木耳按水发后重量称重，少油少糖家常做法"},{"id":"d_cucumber_pork","name":"黄瓜炒肉片","category":"meat","meals":["lunch","dinner"],"portionUnit":"serving","ingredients":[{"foodId":"f_pork_lean","grams":100},{"foodId":"f_cucumber","grams":150}],"oilG":6,"sugarG":0,"portionMin":0.5,"portionMax":1.5,"seasons":["summer"],"avoidFor":[],"healthTags":[],"verified":true},{"id":"d_jiaobai_pork","name":"茭白炒肉丝","category":"meat","meals":["lunch","dinner"],"portionUnit":"serving","ingredients":[{"foodId":"f_pork_lean","grams":100},{"foodId":"f_jiaobai","grams":140}],"oilG":6,"sugarG":0,"portionMin":0.5,"portionMax":1.5,"seasons":["summer","autumn"],"avoidFor":[],"healthTags":[],"verified":true},{"id":"d_potato_pork","name":"土豆炒肉片","category":"meat","meals":["lunch","dinner"],"portionUnit":"serving","ingredients":[{"foodId":"f_pork_lean","grams":90},{"foodId":"f_potato","grams":120},{"foodId":"f_bell_pepper","grams":40}],"oilG":6,"sugarG":0,"portionMin":0.5,"portionMax":1.5,"seasons":["all"],"avoidFor":[],"healthTags":[],"verified":true},{"id":"d_steamed_rice_pork","name":"粉蒸肉","category":"meat","meals":["lunch","dinner"],"portionUnit":"serving","ingredients":[{"foodId":"f_pork_lean","grams":100},{"foodId":"f_rice","grams":20},{"foodId":"f_potato","grams":80}],"oilG":2,"sugarG":0,"portionMin":0.5,"portionMax":1.5,"seasons":["all"],"avoidFor":[],"healthTags":["highSodium"],"verified":true,"note":"瘦猪肉裹磨碎的生米（蒸肉米粉）配土豆块同蒸"},{"id":"d_cabbage_pork_noodles","name":"白菜猪肉炖粉条","category":"meat","meals":["lunch","dinner"],"portionUnit":"serving","ingredients":[{"foodId":"f_pork_lean","grams":100},{"foodId":"f_chinese_cabbage","grams":180},{"foodId":"f_starch_noodles","grams":30}],"oilG":3,"sugarG":0,"portionMin":0.5,"portionMax":1.5,"seasons":["autumn","winter"],"avoidFor":[],"healthTags":[],"verified":true,"note":"粉条按干重称重，泡软后同炖"},{"id":"d_potato_ribs","name":"土豆炖排骨","category":"meat","meals":["lunch","dinner"],"portionUnit":"serving","ingredients":[{"foodId":"f_pork_ribs","grams":70},{"foodId":"f_potato","grams":120}],"oilG":3,"sugarG":0,"portionMin":0.5,"portionMax":1.5,"seasons":["all"],"avoidFor":[],"healthTags":[],"verified":true,"note":"排骨按去骨可食部生重称重，少油焖炖"},{"id":"d_sweet_sour_ribs","name":"糖醋排骨","category":"meat","meals":["lunch","dinner"],"portionUnit":"serving","ingredients":[{"foodId":"f_pork_ribs","grams":70}],"oilG":5,"sugarG":8,"portionMin":0.5,"portionMax":1.5,"seasons":["all"],"avoidFor":[],"healthTags":[],"verified":true,"note":"排骨按去骨可食部生重称重，家常少油少糖做法"},{"id":"d_tomato_beef","name":"番茄炖牛肉","category":"meat","meals":["lunch","dinner"],"portionUnit":"serving","ingredients":[{"foodId":"f_beef_lean","grams":120},{"foodId":"f_tomato","grams":180}],"oilG":3,"sugarG":0,"portionMin":0.5,"portionMax":1.5,"seasons":["summer","autumn"],"avoidFor":[],"healthTags":[],"verified":true,"note":"瘦牛肉切块少油清炖"},{"id":"d_radish_beef","name":"白萝卜炖牛肉","category":"meat","meals":["lunch","dinner"],"portionUnit":"serving","ingredients":[{"foodId":"f_beef_lean","grams":120},{"foodId":"f_white_radish","grams":180}],"oilG":3,"sugarG":0,"portionMin":0.5,"portionMax":1.5,"seasons":["autumn","winter"],"avoidFor":[],"healthTags":[],"verified":true,"note":"瘦牛肉切块少油清炖"},{"id":"d_black_pepper_beef","name":"黑椒牛柳","category":"meat","meals":["lunch","dinner"],"portionUnit":"serving","ingredients":[{"foodId":"f_beef_lean","grams":120},{"foodId":"f_onion","grams":80},{"foodId":"f_color_pepper","grams":60}],"oilG":6,"sugarG":0,"portionMin":0.5,"portionMax":1.5,"seasons":["summer","autumn"],"avoidFor":[],"healthTags":[],"verified":true},{"id":"d_chili_beef","name":"尖椒炒牛肉","category":"meat","meals":["lunch","dinner"],"portionUnit":"serving","ingredients":[{"foodId":"f_beef_lean","grams":120},{"foodId":"f_green_chili","grams":100}],"oilG":6,"sugarG":0,"portionMin":0.5,"portionMax":1.5,"seasons":["summer","autumn"],"avoidFor":["toddler"],"healthTags":[],"verified":true},{"id":"d_braised_chicken","name":"黄焖鸡","category":"meat","meals":["lunch","dinner"],"portionUnit":"serving","ingredients":[{"foodId":"f_chicken_leg","grams":120},{"foodId":"f_shiitake","grams":50},{"foodId":"f_potato","grams":60},{"foodId":"f_bell_pepper","grams":40}],"oilG":3,"sugarG":0,"portionMin":0.5,"portionMax":1.5,"seasons":["all"],"avoidFor":[],"healthTags":["highSodium"],"verified":true,"note":"鸡腿去骨、带皮，按可食部生重称重，少油焖炖"},{"id":"d_braised_chicken_wings","name":"红烧鸡翅","category":"meat","meals":["lunch","dinner"],"portionUnit":"serving","ingredients":[{"foodId":"f_chicken_wing","grams":120}],"oilG":5,"sugarG":4,"portionMin":0.5,"portionMax":1.5,"seasons":["all"],"avoidFor":[],"healthTags":["highSodium"],"verified":true,"note":"鸡翅按去骨可食部生重称重，家常少油红烧"},{"id":"d_beer_duck","name":"啤酒鸭","category":"meat","meals":["lunch","dinner"],"portionUnit":"serving","ingredients":[{"foodId":"f_duck","grams":100},{"foodId":"f_bell_pepper","grams":60}],"oilG":2,"sugarG":0,"portionMin":0.5,"portionMax":1.5,"seasons":["summer","autumn"],"avoidFor":[],"healthTags":["highSodium"],"verified":true,"note":"鸭肉去骨可食部生重，煸出部分鸭油后加啤酒焖炖，酒精挥发不计入"},{"id":"d_cumin_lamb","name":"孜然羊肉","category":"meat","meals":["lunch","dinner"],"portionUnit":"serving","ingredients":[{"foodId":"f_lamb","grams":120},{"foodId":"f_onion","grams":80},{"foodId":"f_green_chili","grams":60}],"oilG":6,"sugarG":0,"portionMin":0.5,"portionMax":1.5,"seasons":["summer","autumn"],"avoidFor":["toddler"],"healthTags":[],"verified":true,"note":"羊肉按瘦肉可食部生重称重，少油快炒"},{"id":"d_steamed_mandarin_fish","name":"清蒸鳜鱼","category":"meat","meals":["lunch","dinner"],"portionUnit":"serving","ingredients":[{"foodId":"f_mandarin_fish","grams":150}],"oilG":3,"sugarG":0,"portionMin":0.5,"portionMax":1.5,"seasons":["all"],"avoidFor":[],"healthTags":["lowSaltFriendly"],"verified":true,"note":"去鳞去内脏和鱼骨后的鱼肉可食部生重，蒸后淋少量热油"},{"id":"d_carp_cabbage","name":"鲤鱼炖白菜","category":"meat","meals":["lunch","dinner"],"portionUnit":"serving","ingredients":[{"foodId":"f_carp","grams":140},{"foodId":"f_chinese_cabbage","grams":180}],"oilG":3,"sugarG":0,"portionMin":0.5,"portionMax":1.5,"seasons":["autumn","winter"],"avoidFor":["toddler"],"healthTags":[],"verified":true,"note":"去鳞去内脏和鱼骨后的鱼肉可食部生重，少油焖炖"},{"id":"d_braised_shrimp","name":"油焖大虾","category":"meat","meals":["lunch","dinner"],"portionUnit":"serving","ingredients":[{"foodId":"f_shrimp","grams":150}],"oilG":6,"sugarG":4,"portionMin":0.5,"portionMax":1.5,"seasons":["all"],"avoidFor":[],"healthTags":[],"verified":true,"note":"去头去壳后的虾肉可食部生重，少油焖烧"},{"id":"d_steamed_garlic_shrimp","name":"蒜蓉蒸虾","category":"meat","meals":["lunch","dinner"],"portionUnit":"serving","ingredients":[{"foodId":"f_shrimp","grams":150}],"oilG":3,"sugarG":0,"portionMin":0.5,"portionMax":1.5,"seasons":["all"],"avoidFor":[],"healthTags":["lowSaltFriendly"],"verified":true,"note":"去头去壳后的虾肉可食部生重，蒜蓉少油清蒸"},{"id":"d_sizzling_eel","name":"响油鳝丝","category":"meat","meals":["lunch","dinner"],"portionUnit":"serving","ingredients":[{"foodId":"f_eel","grams":150}],"oilG":7,"sugarG":0,"portionMin":0.5,"portionMax":1.5,"seasons":["all"],"avoidFor":[],"healthTags":[],"verified":true,"note":"去骨黄鳝丝可食部生重，家常少油做法"},{"id":"d_onion_egg","name":"洋葱炒鸡蛋","category":"meat","meals":["lunch","dinner"],"portionUnit":"serving","ingredients":[{"foodId":"f_egg","grams":100},{"foodId":"f_onion","grams":140}],"oilG":6,"sugarG":0,"portionMin":0.5,"portionMax":1.5,"seasons":["all"],"avoidFor":[],"healthTags":[],"verified":true,"note":"鸡蛋按去壳蛋液重，约 2 个中等鸡蛋"},{"id":"d_zucchini_egg","name":"西葫芦炒鸡蛋","category":"meat","meals":["lunch","dinner"],"portionUnit":"serving","ingredients":[{"foodId":"f_egg","grams":100},{"foodId":"f_zucchini","grams":160}],"oilG":6,"sugarG":0,"portionMin":0.5,"portionMax":1.5,"seasons":["summer"],"avoidFor":[],"healthTags":[],"verified":true,"note":"鸡蛋按去壳蛋液重，约 2 个中等鸡蛋"},{"id":"d_spinach_egg","name":"菠菜炒鸡蛋","category":"meat","meals":["lunch","dinner"],"portionUnit":"serving","ingredients":[{"foodId":"f_egg","grams":100},{"foodId":"f_spinach","grams":160}],"oilG":6,"sugarG":0,"portionMin":0.5,"portionMax":1.5,"seasons":["spring","winter"],"avoidFor":[],"healthTags":[],"verified":true,"note":"鸡蛋按去壳蛋液重，约 2 个中等鸡蛋"},{"id":"d_cabbage_egg_vermicelli","name":"包菜鸡蛋炒粉丝","category":"meat","meals":["lunch","dinner"],"portionUnit":"serving","ingredients":[{"foodId":"f_egg","grams":100},{"foodId":"f_cabbage","grams":150},{"foodId":"f_glass_noodles","grams":30}],"oilG":6,"sugarG":0,"portionMin":0.5,"portionMax":1.5,"seasons":["all"],"avoidFor":[],"healthTags":[],"verified":true,"note":"粉丝按干重称重泡发，鸡蛋按去壳蛋液重"},{"id":"d_scallion_tofu","name":"葱煎豆腐","category":"meat","meals":["lunch","dinner"],"portionUnit":"serving","ingredients":[{"foodId":"f_tofu","grams":200},{"foodId":"f_scallion","grams":40}],"oilG":6,"sugarG":2,"portionMin":0.5,"portionMax":1.5,"seasons":["all"],"avoidFor":[],"healthTags":[],"verified":true,"note":"不粘锅少油双面煎制"},{"id":"d_sour_spicy_potato","name":"酸辣土豆丝","category":"veg","meals":["lunch","dinner"],"portionUnit":"serving","ingredients":[{"foodId":"f_potato","grams":160},{"foodId":"f_green_chili","grams":20}],"oilG":5,"sugarG":0,"portionMin":0.5,"portionMax":1.5,"seasons":["all"],"avoidFor":["toddler"],"healthTags":[],"verified":true},{"id":"d_disanxian","name":"地三鲜","category":"veg","meals":["lunch","dinner"],"portionUnit":"serving","ingredients":[{"foodId":"f_eggplant","grams":100},{"foodId":"f_potato","grams":100},{"foodId":"f_bell_pepper","grams":50}],"oilG":6,"sugarG":2,"portionMin":0.5,"portionMax":1.5,"seasons":["summer","autumn"],"avoidFor":[],"healthTags":[],"verified":true,"note":"少油煎炒或空气炸锅预处理做法"},{"id":"d_tiger_pepper","name":"虎皮青椒","category":"veg","meals":["lunch","dinner"],"portionUnit":"serving","ingredients":[{"foodId":"f_green_chili","grams":200}],"oilG":6,"sugarG":2,"portionMin":0.5,"portionMax":1.5,"seasons":["summer","autumn"],"avoidFor":["toddler"],"healthTags":[],"verified":true,"note":"不粘锅少油干煸出虎皮做法"},{"id":"d_drypot_cauliflower","name":"干锅花菜","category":"veg","meals":["lunch","dinner"],"portionUnit":"serving","ingredients":[{"foodId":"f_cauliflower","grams":250}],"oilG":6,"sugarG":0,"portionMin":0.5,"portionMax":1.5,"seasons":["autumn","winter"],"avoidFor":["toddler"],"healthTags":["highSodium"],"verified":true,"note":"素干锅少油煸炒做法"},{"id":"d_stirfry_cauliflower","name":"清炒花菜","category":"veg","meals":["lunch","dinner"],"portionUnit":"serving","ingredients":[{"foodId":"f_cauliflower","grams":250}],"oilG":5,"sugarG":0,"portionMin":0.5,"portionMax":1.5,"seasons":["autumn","winter"],"avoidFor":[],"healthTags":[],"verified":true},{"id":"d_cold_celtuce","name":"凉拌莴笋丝","category":"veg","meals":["lunch","dinner"],"portionUnit":"serving","ingredients":[{"foodId":"f_celtuce","grams":250}],"oilG":3,"sugarG":0,"portionMin":0.5,"portionMax":1.5,"seasons":["spring","autumn"],"avoidFor":["toddler"],"healthTags":[],"verified":true,"note":"莴笋去皮切丝凉拌"},{"id":"d_cold_enoki","name":"凉拌金针菇","category":"veg","meals":["lunch","dinner"],"portionUnit":"serving","ingredients":[{"foodId":"f_enoki","grams":200}],"oilG":3,"sugarG":0,"portionMin":0.5,"portionMax":1.5,"seasons":["all"],"avoidFor":["toddler"],"healthTags":[],"verified":true,"note":"金针菇焯水后凉拌"},{"id":"d_cold_youmaicai","name":"凉拌油麦菜","category":"veg","meals":["lunch","dinner"],"portionUnit":"serving","ingredients":[{"foodId":"f_youmaicai","grams":250}],"oilG":3,"sugarG":0,"portionMin":0.5,"portionMax":1.5,"seasons":["all"],"avoidFor":["toddler"],"healthTags":[],"verified":true,"note":"油麦菜焯水后凉拌"},{"id":"d_pine_nut_corn","name":"松仁玉米","category":"veg","meals":["lunch","dinner"],"portionUnit":"serving","ingredients":[{"foodId":"f_corn_fresh","grams":80},{"foodId":"f_pine_nut","grams":6},{"foodId":"f_carrot","grams":25},{"foodId":"f_cucumber","grams":25}],"oilG":4,"sugarG":3,"portionMin":0.5,"portionMax":1.5,"seasons":["summer","autumn"],"avoidFor":["toddler"],"healthTags":[],"verified":true,"note":"玉米粒按鲜玉米可食部称重"},{"id":"d_eggplant_potato","name":"茄子炖土豆","category":"veg","meals":["lunch","dinner"],"portionUnit":"serving","ingredients":[{"foodId":"f_eggplant","grams":140},{"foodId":"f_potato","grams":100}],"oilG":5,"sugarG":0,"portionMin":0.5,"portionMax":1.5,"seasons":["summer","autumn"],"avoidFor":[],"healthTags":[],"verified":true},{"id":"d_garlic_celery","name":"蒜蓉炒芹菜","category":"veg","meals":["lunch","dinner"],"portionUnit":"serving","ingredients":[{"foodId":"f_celery","grams":220}],"oilG":5,"sugarG":0,"portionMin":0.5,"portionMax":1.5,"seasons":["all"],"avoidFor":[],"healthTags":[],"verified":true},{"id":"d_yuxiang_eggplant","name":"鱼香茄子","category":"veg","meals":["lunch","dinner"],"portionUnit":"serving","ingredients":[{"foodId":"f_eggplant","grams":220},{"foodId":"f_bell_pepper","grams":40}],"oilG":6,"sugarG":4,"portionMin":0.5,"portionMax":1.5,"seasons":["summer","autumn"],"avoidFor":[],"healthTags":["highSodium"],"verified":true,"note":"少油蒸后再炒，少糖鱼香汁做法"},{"id":"d_steamed_eggplant","name":"蒜蓉蒸茄子","category":"veg","meals":["lunch","dinner"],"portionUnit":"serving","ingredients":[{"foodId":"f_eggplant","grams":240}],"oilG":3,"sugarG":0,"portionMin":0.5,"portionMax":1.5,"seasons":["summer","autumn"],"avoidFor":[],"healthTags":["lowSaltFriendly"],"verified":true,"note":"茄子蒸熟撕条，淋蒜蓉热油和生抽"},{"id":"d_potato_carrot","name":"土豆炒胡萝卜","category":"veg","meals":["lunch","dinner"],"portionUnit":"serving","ingredients":[{"foodId":"f_potato","grams":110},{"foodId":"f_carrot","grams":90}],"oilG":5,"sugarG":0,"portionMin":0.5,"portionMax":1.5,"seasons":["all"],"avoidFor":[],"healthTags":[],"verified":true},{"id":"d_oyster_three_mushrooms","name":"蚝油三鲜菇","category":"veg","meals":["lunch","dinner"],"portionUnit":"serving","ingredients":[{"foodId":"f_shiitake","grams":80},{"foodId":"f_oyster_mushroom","grams":80},{"foodId":"f_king_oyster","grams":80}],"oilG":5,"sugarG":0,"portionMin":0.5,"portionMax":1.5,"seasons":["all"],"avoidFor":[],"healthTags":["highSodium"],"verified":true},{"id":"d_chive_mung_sprouts","name":"韭菜炒绿豆芽","category":"veg","meals":["lunch","dinner"],"portionUnit":"serving","ingredients":[{"foodId":"f_chive","grams":80},{"foodId":"f_mung_sprout","grams":180}],"oilG":5,"sugarG":0,"portionMin":0.5,"portionMax":1.5,"seasons":["spring"],"avoidFor":[],"healthTags":[],"verified":true},{"id":"d_bittermelon_ribs_soup","name":"苦瓜排骨汤","category":"soup","meals":["lunch","dinner"],"portionUnit":"serving","ingredients":[{"foodId":"f_pork_ribs","grams":70},{"foodId":"f_bitter_melon","grams":120}],"oilG":0,"sugarG":0,"portionMin":0.5,"portionMax":1.5,"seasons":["summer"],"avoidFor":[],"healthTags":[],"verified":true,"note":"排骨按去骨可食部生重称重，清炖不另放油"},{"id":"d_tomato_beef_egg_soup","name":"番茄牛肉蛋花汤","category":"soup","meals":["lunch","dinner"],"portionUnit":"serving","ingredients":[{"foodId":"f_tomato","grams":100},{"foodId":"f_beef_lean","grams":60},{"foodId":"f_egg","grams":50}],"oilG":1,"sugarG":0,"portionMin":0.5,"portionMax":1.5,"seasons":["summer","autumn"],"avoidFor":[],"healthTags":[],"verified":true,"note":"鸡蛋约 1 个去壳蛋液重"},{"id":"d_cucumber_century_egg_soup","name":"黄瓜皮蛋汤","category":"soup","meals":["lunch","dinner"],"portionUnit":"serving","ingredients":[{"foodId":"f_cucumber","grams":150},{"foodId":"f_century_egg","grams":60}],"oilG":1,"sugarG":0,"portionMin":0.5,"portionMax":1.5,"seasons":["summer"],"avoidFor":["toddler"],"healthTags":["highSodium"],"verified":true,"note":"皮蛋约 1 个去壳重"},{"id":"d_meatball_soup","name":"生汆丸子汤","category":"soup","meals":["lunch","dinner"],"portionUnit":"serving","ingredients":[{"foodId":"f_pork_lean","grams":70},{"foodId":"f_chinese_cabbage","grams":100}],"oilG":1,"sugarG":0,"portionMin":0.5,"portionMax":1.5,"seasons":["autumn","winter"],"avoidFor":[],"healthTags":[],"verified":true,"note":"瘦猪肉剁馅汆丸子，配大白菜清煮"},{"id":"d_borscht","name":"罗宋汤","category":"soup","meals":["lunch","dinner"],"portionUnit":"serving","ingredients":[{"foodId":"f_beef_lean","grams":70},{"foodId":"f_tomato","grams":100},{"foodId":"f_potato","grams":60},{"foodId":"f_carrot","grams":40},{"foodId":"f_cabbage","grams":60},{"foodId":"f_onion","grams":30}],"oilG":2,"sugarG":0,"portionMin":0.5,"portionMax":1.5,"seasons":["summer","autumn"],"avoidFor":[],"healthTags":[],"verified":true,"note":"家常少油瘦牛肉炖煮做法"},{"id":"d_enoki_soup","name":"金针菇汤","category":"soup","meals":["lunch","dinner"],"portionUnit":"serving","ingredients":[{"foodId":"f_enoki","grams":120}],"oilG":1,"sugarG":0,"portionMin":0.5,"portionMax":1.5,"seasons":["all"],"avoidFor":[],"healthTags":[],"verified":true},{"id":"d_yellow_catfish_tofu_soup","name":"黄颡鱼豆腐汤","category":"soup","meals":["lunch","dinner"],"portionUnit":"serving","ingredients":[{"foodId":"f_yellow_catfish","grams":100},{"foodId":"f_tofu","grams":100}],"oilG":2,"sugarG":0,"portionMin":0.5,"portionMax":1.5,"seasons":["all"],"avoidFor":[],"healthTags":[],"verified":true,"note":"黄颡鱼按去内脏鱼骨后的可食部生重称重"},{"id":"d_white_radish_soup","name":"白萝卜丝汤","category":"soup","meals":["lunch","dinner"],"portionUnit":"serving","ingredients":[{"foodId":"f_white_radish","grams":180}],"oilG":1,"sugarG":0,"portionMin":0.5,"portionMax":1.5,"seasons":["autumn","winter"],"avoidFor":[],"healthTags":[],"verified":true},{"id":"d_rice_porridge","name":"白米粥","category":"staple","meals":["breakfast","dinner"],"portionUnit":"g","ingredients":[{"foodId":"f_rice","grams":100}],"oilG":0,"sugarG":0,"portionMin":25,"portionMax":100,"seasons":["all"],"avoidFor":[],"healthTags":["lowSaltFriendly"],"verified":true,"note":"按生米称重，加水煮粥"},{"id":"d_red_bean_rice","name":"红豆饭","category":"staple","meals":["lunch","dinner"],"portionUnit":"g","ingredients":[{"foodId":"f_rice","grams":70},{"foodId":"f_red_bean","grams":30}],"oilG":0,"sugarG":0,"portionMin":50,"portionMax":200,"seasons":["all"],"avoidFor":[],"healthTags":["lowSaltFriendly"],"verified":true,"note":"按生米和干红豆总重称重，大米与红豆 7:3"},{"id":"d_pasta","name":"意大利面","category":"staple","meals":["lunch","dinner"],"portionUnit":"g","ingredients":[{"foodId":"f_pasta","grams":100}],"oilG":0,"sugarG":0,"portionMin":50,"portionMax":150,"seasons":["all"],"avoidFor":[],"healthTags":["lowSaltFriendly"],"verified":true,"note":"按干意大利面称重"},{"id":"d_rice_noodle_soup","name":"汤米粉","category":"staple","meals":["breakfast","lunch","dinner"],"portionUnit":"g","ingredients":[{"foodId":"f_rice_noodles","grams":100}],"oilG":0,"sugarG":0,"portionMin":50,"portionMax":150,"seasons":["all"],"avoidFor":[],"healthTags":[],"verified":true,"note":"按干米粉称重"},{"id":"d_steamed_taro","name":"蒸芋头","category":"staple","meals":["breakfast","lunch","dinner"],"portionUnit":"g","ingredients":[{"foodId":"f_taro","grams":100}],"oilG":0,"sugarG":0,"portionMin":100,"portionMax":350,"seasons":["autumn","winter"],"avoidFor":[],"healthTags":["lowSaltFriendly"],"verified":true,"note":"按去皮生重称重，蒸熟食用"},{"id":"d_laobing","name":"烙饼","category":"staple","meals":["breakfast","lunch","dinner"],"portionUnit":"g","ingredients":[{"foodId":"f_laobing","grams":100}],"oilG":0,"sugarG":0,"portionMin":50,"portionMax":150,"seasons":["all"],"avoidFor":[],"healthTags":[],"verified":true,"note":"按成品称重"},{"id":"d_scrambled_egg","name":"滑炒鸡蛋","category":"protein","meals":["breakfast"],"portionUnit":"serving","ingredients":[{"foodId":"f_egg","grams":100}],"oilG":3,"sugarG":0,"portionMin":0.5,"portionMax":1.5,"seasons":["all"],"avoidFor":[],"healthTags":[],"verified":true,"note":"约 2 个去壳鸡蛋（100 g），不粘锅少油滑炒"},{"id":"d_tofu_pudding","name":"豆腐脑","category":"protein","meals":["breakfast"],"portionUnit":"serving","ingredients":[{"foodId":"f_tofu_pudding","grams":250}],"oilG":0,"sugarG":0,"portionMin":0.5,"portionMax":1.5,"seasons":["all"],"avoidFor":[],"healthTags":[],"verified":true,"note":"1 份约 1 碗（250 g），卤汁不计入"},{"id":"d_boiled_chicken_breast","name":"水煮鸡胸肉","category":"protein","meals":["breakfast"],"portionUnit":"serving","ingredients":[{"foodId":"f_chicken_breast","grams":80}],"oilG":0,"sugarG":0,"portionMin":0.5,"portionMax":1.5,"seasons":["all"],"avoidFor":[],"healthTags":["lowSaltFriendly"],"verified":true,"note":"按鸡胸肉生重称重，清水煮熟切片"},{"id":"d_cherry","name":"樱桃","category":"fruit","meals":["snack"],"portionUnit":"serving","ingredients":[{"foodId":"f_cherry","grams":150}],"oilG":0,"sugarG":0,"portionMin":0.5,"portionMax":1.5,"seasons":["spring"],"avoidFor":[],"healthTags":["lowSaltFriendly"],"verified":true,"note":"去核可食部重，约 15–20 颗"},{"id":"d_dragon_fruit","name":"火龙果","category":"fruit","meals":["snack"],"portionUnit":"serving","ingredients":[{"foodId":"f_dragon_fruit","grams":180}],"oilG":0,"sugarG":0,"portionMin":0.5,"portionMax":1.5,"seasons":["all"],"avoidFor":[],"healthTags":["lowSaltFriendly"],"verified":true,"note":"去皮可食部重，约半个火龙果"},{"id":"d_mango","name":"芒果","category":"fruit","meals":["snack"],"portionUnit":"serving","ingredients":[{"foodId":"f_mango","grams":180}],"oilG":0,"sugarG":0,"portionMin":0.5,"portionMax":1.5,"seasons":["summer"],"avoidFor":[],"healthTags":["lowSaltFriendly"],"verified":true,"note":"去皮去核果肉可食部重，约 1 个中等芒果"},{"id":"d_hami_melon","name":"哈密瓜","category":"fruit","meals":["snack"],"portionUnit":"serving","ingredients":[{"foodId":"f_hami_melon","grams":220}],"oilG":0,"sugarG":0,"portionMin":0.5,"portionMax":1.5,"seasons":["summer","autumn"],"avoidFor":[],"healthTags":["lowSaltFriendly"],"verified":true,"note":"去皮去籽可食部重，约 2 块"}]}</script>
-  <script type="application/json" id="app-changelog">[{"id":"2026-12-08-recipes","date":"2026-12-08","title":"能看做法了","items":["点配餐页的菜名，可以看这道菜怎么做：用料按这一餐的克数列出，还有调味、步骤和小贴士，断网也能看。","做法参考开源菜谱 HowToCook 整理，来源写在“设置 → 参考文献”里。"]},{"id":"2026-12-07-v0.2","date":"2026-12-07","title":"v0.2 更新","items":["配餐页可以切换“家庭合餐”：勾选一起吃饭的家人，每道菜给出全家总克数和每人参考克数。","支持幼儿、儿童青少年和高血压家人，配餐会避开不适合的菜，并给出饮食提示。","配餐优先推荐当季菜，可以在配餐页顶部切换季节。","每餐可以跳过、调菜数；配餐页能加减菜、固定想吃的菜、标记不想吃的菜。","以后有新版本时，左上角会出现“更新”，点一下就能用上。"]}]</script>
+  <script type="application/json" id="app-changelog">[{"id":"2026-12-09-lookup","date":"2026-12-09","title":"热量速查","items":["底部多了“速查”：输入食材或菜名，就能看热量和营养素，可以改克数或份数。","填好个人信息后，还会显示约占今天热量目标的百分比；还没填完也能用，在步骤条下面点“查热量”。"]},{"id":"2026-12-08-recipes","date":"2026-12-08","title":"能看做法了","items":["点配餐页的菜名，可以看这道菜怎么做：用料按这一餐的克数列出，还有调味、步骤和小贴士，断网也能看。","做法参考开源菜谱 HowToCook 整理，来源写在“设置 → 参考文献”里。"]},{"id":"2026-12-07-v0.2","date":"2026-12-07","title":"v0.2 更新","items":["配餐页可以切换“家庭合餐”：勾选一起吃饭的家人，每道菜给出全家总克数和每人参考克数。","支持幼儿、儿童青少年和高血压家人，配餐会避开不适合的菜，并给出饮食提示。","配餐优先推荐当季菜，可以在配餐页顶部切换季节。","每餐可以跳过、调菜数；配餐页能加减菜、固定想吃的菜、标记不想吃的菜。","以后有新版本时，左上角会出现“更新”，点一下就能用上。"]}]</script>
   <script type="application/json" id="app-recipes">[{"dishId":"d_rice","seasonings":[],"steps":["大米淘洗两遍，轻轻搓洗后倒掉淘米水。","加入清水，水面高出米面约一指节。","电饭煲选标准煮饭，跳档后再焖 10 分钟即可盛出。"],"tips":["不用加盐，焖 10 分钟能让米粒更饱满松软。"]},{"dishId":"d_multigrain_rice","seasonings":[],"steps":["大米与小米淘洗干净，提前用清水浸泡 20 分钟。","连同浸泡后的米粒放入电饭煲，加清水略高于常规米饭。","煮熟跳档后再焖 10 分钟，开盖拌匀即可。"],"tips":["小米提前略泡，和白米一起煮熟后口感更软糯香甜。"]},{"dishId":"d_noodles","seasonings":["盐 少许","生抽 1 勺","葱花 少许"],"steps":["锅里加足量清水烧开，下入挂面用筷子划散防止粘连。","中火煮 3 到 5 分钟至面芯无白点，捞出过一下温水更爽滑。","另取汤底或用少许煮面汤，加盐、生抽和葱花拌匀即可。"],"tips":["煮面时水开后再下锅，保持微沸状态不易浑汤。"]},{"dishId":"d_mantou","seasonings":[],"steps":["蒸锅加足量水，笼屉铺上湿润的蒸笼布或油纸。","摆入馒头，彼此留出空隙，冷水或温水上锅。","水开后中火蒸 10 到 15 分钟，关火焖 3 分钟再开盖。"],"tips":["直接蒸热即可，不加盐自带麦香。"]},{"dishId":"d_oatmeal","seasonings":[],"steps":["小锅里加清水烧开，倒入燕麦转中小火。","边煮边轻轻搅拌 3 到 5 分钟，至燕麦片变软黏稠。","关火盖盖焖 2 分钟即可盛出食用。"],"tips":["原味燕麦不用调味，煮稠后直接吃也很香。"]},{"dishId":"d_steamed_sweet_potato","seasonings":[],"steps":["红薯洗净削皮，切成大小均匀的滚刀块或厚段。","蒸锅水开后放入红薯，大火蒸 15 到 20 分钟。","用筷子能轻松扎透最厚处即可关火取出。"],"tips":["切块大小尽量一致，能避免小块过烂而大块夹生。"]},{"dishId":"d_kungpao_chicken","seasonings":["生抽 1 勺","料酒 1 勺","陈醋 1 勺","白糖 半勺","淀粉 1 勺","干辣椒 少许","花椒 少许","蒜末 少许"],"steps":["鸡胸肉切丁，加少许料酒、生抽和淀粉抓匀腌制 10 分钟。","胡萝卜、黄瓜洗净切丁，生抽、陈醋、白糖和少许淀粉调成碗汁。","锅里放油烧热，下鸡丁滑炒变色盛出，留底油爆香蒜末、干辣椒和花椒。","下胡萝卜丁炒至断生，倒回鸡丁和黄瓜丁翻炒，淋碗汁收浓。","关火前倒入花生米快速颠匀出锅。"],"tips":["花生米最后临出锅再下，才能保持酥脆口感。"]},{"dishId":"d_mushroom_chicken","seasonings":["生抽 2 勺","蚝油 1 勺","料酒 1 勺","淀粉 1 勺","姜片 3 片","蒜末 少许"],"steps":["鸡腿肉切小块，加生抽、料酒、蚝油、淀粉和姜片抓匀腌 15 分钟。","香菇洗净切片，青椒洗净去籽切块。","热锅放油爆香蒜末，下腌好的鸡块中小火煸炒至表面微黄。","倒入香菇片翻炒出香味，加少许清水盖盖焖煮 5 分钟。","下青椒块大火翻炒 1 分钟收汁即可。"],"tips":["鸡腿肉带皮煸炒时中小火慢出油脂，肉质更滑嫩。"]},{"dishId":"d_pepper_pork","seasonings":["生抽 1 勺","料酒 1 勺","淀粉 1 勺","盐 少许","蒜末 少许"],"steps":["瘦猪肉顺纹切丝，加料酒、半勺生抽和淀粉抓匀腌 10 分钟。","青椒洗净去蒂去籽，切成与肉丝粗细相近的细丝。","热锅放油，下肉丝快速滑炒至变白盛出。","留底油爆香蒜末，下青椒丝大火炒至断生，加少许盐。","倒回肉丝和剩余生抽快速翻匀出锅。"],"tips":["肉丝抓完淀粉后稍微静置再下锅，炒出来更滑嫩。"]},{"dishId":"d_pork_woodear","seasonings":["生抽 1 勺","料酒 1 勺","淀粉 少许","盐 少许","蒜片 少许"],"steps":["瘦猪肉切片加料酒、生抽、淀粉抓匀；水发木耳撕小朵。","胡萝卜、黄瓜洗净分别切成菱形薄片。","热锅放油滑炒肉片至变色盛出，爆香蒜片后下胡萝卜和木耳翻炒 2 分钟。","倒回肉片和黄瓜片，加少许盐大火翻炒均匀即可出锅。"],"tips":["木耳下锅前沥干水分，能减少炒制时溅油。"]},{"dishId":"d_beef_potato","seasonings":["料酒 1 勺","生抽 2 勺","老抽 半勺","冰糖 2 粒","八角 1 颗","姜 3 片","盐 少许"],"steps":["瘦牛肉切块冷水下锅加料酒、姜片焯水，捞出洗净浮沫。","热锅放油下冰糖略炒，倒入牛肉块翻炒上色，加生抽、老抽和八角。","倒入足量热水没过牛肉，大火烧开后转小火加盖炖 40 分钟。","放入切块的土豆和胡萝卜，加少许盐继续炖 15 分钟至软烂收汁。"],"tips":["中途一定要加开水或热水，牛肉才不易遇冷变紧发柴。"]},{"dishId":"d_beef_broccoli","seasonings":["生抽 1 勺","蚝油 1 勺","料酒 1 勺","淀粉 1 勺","黑胡椒 少许","蒜末 少许"],"steps":["瘦牛肉逆纹切片，加料酒、生抽、淀粉和黑胡椒抓匀腌 15 分钟。","西兰花掰成小朵洗净，沸水焯烫 1 分钟捞出过凉沥水。","热锅放油爆香蒜末，下牛肉片大火快炒至变色。","倒入西兰花，加蚝油大火翻炒半分钟裹匀酱汁出锅。"],"tips":["牛肉逆着纹理切片并大火快炒，咬起来不塞牙。"]},{"dishId":"d_steamed_bass","seasonings":["料酒 1 勺","蒸鱼豉油 2 勺","姜丝 少许","葱丝 少许"],"steps":["鲈鱼洗净擦干表面水分，铺姜丝和料酒腌 10 分钟。","蒸锅水开后放入鱼盘，大火蒸 7 到 8 分钟后关火虚蒸 2 分钟。","倒掉盘中腥水，去掉旧姜丝，在鱼身码上新葱丝。","烧少许热油淋在葱丝上激香，沿盘边淋入蒸鱼豉油。"],"tips":["蒸完倒掉盘底蒸鱼水再淋豉油，不加盐也很鲜香。"]},{"dishId":"d_boiled_shrimp","seasonings":["料酒 1 勺","姜 3 片","葱 2 段","生抽 1 勺"],"steps":["虾仁挑去虾线清洗干净，沥水备用。","锅里加清水，放入姜片、葱段和料酒大火烧开。","倒入虾仁煮 1 到 2 分钟至虾身卷曲变红熟透，立刻捞出。","装盘后配少许生抽蘸食即可。"],"tips":["虾仁煮至刚变红卷曲就捞出，少蘸酱油就能吃出鲜甜。"]},{"dishId":"d_shrimp_egg","seasonings":["料酒 少许","盐 少许","胡椒粉 少许","葱花 少许"],"steps":["虾仁去虾线洗净，加少许料酒、盐和胡椒粉腌 5 分钟。","鸡蛋打散加少许盐和几滴清水搅匀。","热锅放油滑熟虾仁，倒入蛋液调成中小火。","待蛋液半凝固时用锅铲轻推折叠，撒葱花趁嫩盛出。"],"tips":["蛋液里加少量清水并小火推炒，鸡蛋会格外滑嫩。"]},{"dishId":"d_tomato_egg","seasonings":["盐 少许","白糖 半小勺","葱花 少许"],"steps":["番茄洗净切块，鸡蛋打散加一点盐搅匀。","热锅放油，倒入蛋液炒至凝固成大块盛出。","锅里再放一点油，下番茄翻炒出汁，加盐和白糖调味。","倒回鸡蛋炒匀裹上番茄汁，撒葱花出锅。"],"tips":["番茄切块前用开水烫一下更易去皮，炒出的汁更浓。"]},{"dishId":"d_minced_pork_tofu","seasonings":["生抽 1 勺","老抽 少许","白糖 少许","淀粉 少许","盐 少许","蒜末 少许","葱花 少许"],"steps":["豆腐切成见方小块，瘦猪肉剁成肉末；少许淀粉加清水调成水淀粉。","热锅放油爆香蒜末，下肉末煸炒至变色，加生抽、老抽和白糖炒香。","加少许清水烧开，轻轻放入豆腐块中火烧煮 4 分钟入味。","加少许盐调味，淋入水淀粉轻轻推匀收汁，撒葱花出锅。"],"tips":["豆腐入锅后用晃锅或铲背轻推代替猛翻，不易碎。"]},{"dishId":"d_celery_tofu_pork","seasonings":["生抽 1 勺","料酒 1 勺","淀粉 少许","盐 少许","蒜末 少许"],"steps":["瘦猪肉切丝加料酒、半勺生抽和淀粉抓匀；香干切细条，芹菜切段。","热锅放油滑炒肉丝至变色盛出，爆香蒜末。","倒入芹菜段和香干条大火翻炒 2 分钟，加少许盐。","倒回肉丝和剩余生抽翻炒均匀出锅。"],"tips":["芹菜和香干切得粗细相近，受热和入味更均匀。"]},{"dishId":"d_spinach","seasonings":["盐 少许","蒜末 少许"],"steps":["菠菜摘去老根洗净切段，沸水快速焯烫 20 秒捞出沥干。","热锅放油爆香蒜末，倒入菠菜段大火翻炒半分钟。","加少许盐快速炒匀即可出锅。"],"tips":["沸水快焯 20 秒能去掉草酸，吃起来不涩口。"]},{"dishId":"d_youmaicai","seasonings":["盐 少许","蒜蓉 适量"],"steps":["油麦菜洗净沥干水分，切成适口长段。","热锅放油烧至微热，下蒜蓉炒出香味。","倒入油麦菜大火快速翻炒 1 分钟至变软翠绿，加少许盐炒匀出锅。"],"tips":["梗叶一起大火快炒，叶子刚塌软就关火口感最脆。"]},{"dishId":"d_pakchoi","seasonings":["盐 少许","蒜末 少许"],"steps":["小白菜洗净沥水，菜梗和菜叶分开切段。","热锅放油爆香蒜末，先下菜梗大火翻炒半分钟。","再下菜叶快速炒至翠绿变软，加少许盐炒匀出锅。"],"tips":["先炒菜梗再下菜叶，熟度一致且不爱出水。"]},{"dishId":"d_lettuce","seasonings":["蚝油 1 勺","生抽 半勺","蒜末 少许"],"steps":["生菜掰片洗净，沸水焯烫 15 秒立刻捞出沥干码盘。","热锅放油小火爆香蒜末，加蚝油、生抽和少许清水煮沸成汁。","将热油蒜蓉蚝油汁均匀淋在生菜上即可。"],"tips":["生菜焯烫时间越短越脆，烫久容易发软出水。"]},{"dishId":"d_water_spinach","seasonings":["盐 少许","蒜蓉 适量"],"steps":["空心菜择洗干净沥干水分，掐成或切成段。","热锅放油爆香蒜蓉，开大火倒入空心菜快速翻炒。","炒至菜叶变软翠绿，加少许盐翻匀立即出锅。"],"tips":["全程猛火快炒出锅就吃，空心菜不容易氧化发黑。"]},{"dishId":"d_choy_sum","seasonings":["蒸鱼豉油 1 勺","蒜末 少许","盐 少许"],"steps":["菜心洗净切去老根，沸水加一点点盐焯烫 40 秒捞出沥干码盘。","热锅放少许油爆香蒜末，连油浇在菜心表面。","沿菜心淋入少许蒸鱼豉油即可。"],"tips":["焯水后趁热淋蒜油和少许豉油，不用多放盐也很清甜。"]},{"dishId":"d_broccoli","seasonings":["蒜蓉 适量","盐 少许","蚝油 半勺"],"steps":["西兰花掰成小朵，淡盐水浸泡后洗净，沸水焯烫 1 分钟捞出。","热锅放油爆香蒜蓉，倒入西兰花大火快速翻炒。","加少许盐和蚝油翻炒均匀即可出锅。"],"tips":["焯水时保持大火不盖盖，西兰花颜色更鲜绿。"]},{"dishId":"d_vinegar_cabbage","seasonings":["陈醋 2 勺","生抽 1 勺","白糖 半勺","盐 少许","淀粉 少许","干辣椒 少许","蒜片 少许"],"steps":["大白菜洗净沥干，斜片成薄片；陈醋、生抽、白糖和少许淀粉调成碗汁。","热锅放油爆香蒜片和干辣椒，先下白菜帮大火快炒至微透明。","下白菜叶翻炒几下，倒入调好的碗汁加少许盐大火翻匀出锅。"],"tips":["白菜帮斜刀片薄更容易进味，出锅前大火收汁酸脆不水塌。"]},{"dishId":"d_cabbage_stirfry","seasonings":["生抽 1 勺","陈醋 半勺","盐 少许","干辣椒 少许","蒜片 少许"],"steps":["圆白菜撕成大小均匀的片，去掉粗硬菜梗，洗净彻底沥干水分。","热锅放油爆香蒜片和干辣椒，转大火倒入圆白菜。","快速煸炒至边缘微焦变软，沿锅边烹入生抽、陈醋和少许盐炒匀出锅。"],"tips":["手撕比刀切更容易挂住汁水，且炒前一定要沥干。"]},{"dishId":"d_cucumber_salad","seasonings":["蒜末 适量","生抽 1 勺","陈醋 1 勺","白糖 半勺","盐 少许"],"steps":["黄瓜洗净用刀背拍松拍裂，斜刀切成小块。","加少许盐和白糖拌匀腌 5 分钟，倒掉渗出的水分。","放入蒜末、生抽、陈醋和少许油拌匀即可食用。"],"tips":["拍松的黄瓜断面粗糙，更容易挂住料汁。"]},{"dishId":"d_eggplant","seasonings":["生抽 2 勺","老抽 半勺","蚝油 1 勺","白糖 少许","淀粉 少许","蒜末 适量","葱花 少许"],"steps":["茄子切滚刀块上锅大火蒸 6 分钟至八分熟；青椒去籽切块。","生抽、老抽、蚝油、白糖和少许淀粉加清水调成碗汁。","热锅放油爆香蒜末，倒入蒸软的茄子和青椒块翻炒。","淋入碗汁大火翻匀收浓，撒葱花出锅。"],"tips":["茄子先蒸软再少油炒，既省油又软糯入味。"]},{"dishId":"d_zucchini","seasonings":["盐 少许","蒜片 少许","生抽 少许"],"steps":["西葫芦洗净对半切开，切去少许瓜瓤后切成均匀薄片。","热锅放油爆香蒜片，倒入西葫芦片大火快炒。","炒至边缘微透断生时加少许盐和生抽翻匀出锅。"],"tips":["西葫芦不用去皮，炒 1 到 2 分钟就够，脆嫩不软烂。"]},{"dishId":"d_seaweed_egg_soup","seasonings":["盐 少许","白胡椒粉 少许","葱花 少许","香油 几滴"],"steps":["干紫菜撕成小片备用；鸡蛋磕入碗中打散。","锅里加清水烧开，下入紫菜煮 1 分钟，加少许盐和白胡椒粉。","转小火，沿锅边转圈淋入蛋液，待蛋花浮起即刻关火。","撒上葱花，滴几滴香油或少许油即可盛出。"],"tips":["淋蛋液时保持水微沸不剧烈翻滚，蛋花才会轻盈成片。"]},{"dishId":"d_tomato_egg_soup","seasonings":["盐 少许","葱花 少许","香油 几滴"],"steps":["番茄洗净切块；鸡蛋打散备用。","热锅放少许油，下番茄块中火煸炒出红汁，倒入足量开水煮沸 2 分钟。","加少许盐调味，转小火转圈淋入蛋液，成型后立即关火。","撒上葱花并点几滴香油即可。"],"tips":["番茄先炒出沙再加水煮，汤色红亮酸甜浓郁。"]},{"dishId":"d_wintermelon_shrimp_soup","seasonings":["盐 少许","白胡椒粉 少许","姜丝 少许","葱花 少许"],"steps":["冬瓜去皮去瓤切薄片；虾皮清水轻淘一遍沥干。","热锅放少许油爆香姜丝和虾皮，倒入足量清水大火烧开。","放入冬瓜片中火煮 6 到 8 分钟至冬瓜变透明软烂。","尝味后酌情补极少许盐和白胡椒粉，撒葱花出锅。"],"tips":["虾皮自带咸鲜，出锅前先尝一下再决定是否加盐。"]},{"dishId":"d_radish_tofu_soup","seasonings":["盐 少许","白胡椒粉 少许","姜丝 少许","葱花 少许"],"steps":["白萝卜去皮切薄片或细丝；豆腐切小块。","热锅放少许油爆香姜丝，下白萝卜略炒 1 分钟，倒入清水烧开。","放入豆腐块中小火同煮 8 分钟至白萝卜透明。","加少许盐和白胡椒粉调味，撒葱花出锅。"],"tips":["白萝卜略炒一下再加水煮，能去辛辣味且汤更清甜。"]},{"dishId":"d_mushroom_tofu_soup","seasonings":["盐 少许","白胡椒粉 少许","姜丝 少许","葱花 少许"],"steps":["香菇洗净切片，金针菇切去根部撕散，豆腐切小块。","热锅放少许油爆香姜丝，下香菇片煸炒出香味。","加足量清水烧开，放入豆腐和金针菇中火煮 5 分钟。","加少许盐和白胡椒粉，撒葱花出锅。"],"tips":["香菇先下锅煸出菌香再加水，汤汁鲜味更足。"]},{"dishId":"d_spinach_tofu_soup","seasonings":["盐 少许","葱花 少许","香油 几滴"],"steps":["菠菜洗净切段，沸水快速焯烫 20 秒捞出沥水；豆腐切小块。","锅里加清水烧开，放入豆腐块中火煮 3 分钟。","下入菠菜煮沸半分钟，加少许盐、葱花和几滴香油即可。"],"tips":["菠菜先焯水去草酸再入汤，口感清爽不涩口。"]},{"dishId":"d_boiled_egg","seasonings":[],"steps":["鸡蛋洗净外壳，冷水下锅，水位没过鸡蛋。","中火煮至水开后转小火，加盖再煮 7 到 8 分钟。","捞出立刻放入凉白开中浸泡 3 分钟，剥壳即可。"],"tips":["冷水下锅不易裂壳，过凉水后蛋壳更易完整剥下。"]},{"dishId":"d_steamed_egg","seasonings":["盐 少许","生抽 少许","葱花 少许"],"steps":["鸡蛋磕入碗中打散，加少许盐搅匀。","倒入约一倍半的温水拌匀，撇去表面浮沫并盖上耐热保鲜膜。","水开后中火蒸 8 到 10 分钟，出锅淋少许生抽、热油和葱花。"],"tips":["用温水调蛋液并撇去气泡，蒸出来像布丁一样嫩滑。"]},{"dishId":"d_tea_egg","seasonings":["红茶 少许","八角 1 颗","桂皮 1 小块","生抽 2 勺","老抽 1 勺","盐 适量"],"steps":["鸡蛋冷水下锅煮熟，捞出浸凉水后用勺背轻敲出均匀裂纹。","锅里换清水，放入红茶、八角、桂皮、生抽、老抽和盐煮开。","放入敲好裂纹的鸡蛋，小火煮 15 分钟后关火浸泡入味。"],"tips":["敲出细密裂纹并浸泡过夜，蛋清表面能形成大理石花纹。"]},{"dishId":"d_millet_porridge","seasonings":[],"steps":["小米轻淘一遍，锅中加足量清水烧开。","水开后下入小米，再次沸腾后转小火慢熬 25 分钟。","中途偶尔搅动防粘底，熬至表面起米油、米粒开花即可。"],"tips":["开水下米更不容易糊底，熬出的米油也更浓厚。"]},{"dishId":"d_boiled_corn","seasonings":[],"steps":["鲜玉米清洗干净，剥去外皮和玉米须。","冷水下锅或放入蒸锅，大火烧开后继续煮或蒸 15 到 20 分钟。","熟透后捞出沥水即可食用。"],"tips":["保留内层一两片嫩玉米叶一起煮，玉米会更香甜。"]},{"dishId":"d_huajuan","seasonings":[],"steps":["蒸锅加水烧热，笼屉垫好防粘笼布。","放入花卷，留出适当间距避免粘连。","水开后中火蒸 10 到 12 分钟，关火焖 2 分钟即可。"],"tips":["关火后略焖再揭盖，花卷表面不容易回缩变硬。"]},{"dishId":"d_buckwheat_noodles","seasonings":["盐 少许","生抽 1 勺","陈醋 少许","葱花 少许"],"steps":["锅中加足量水烧开，下入荞麦面用筷子拨散。","中火煮 4 到 6 分钟至无硬芯，捞出用凉白开过一遍。","放入碗中，加少许生抽、陈醋、盐和葱花拌匀即可。"],"tips":["用醋和葱花提味，少放盐也能吃出荞麦的清香。"]},{"dishId":"d_brown_rice","seasonings":[],"steps":["糙米淘洗干净，提前用清水浸泡 2 小时以上。","泡好的糙米入电饭煲，加水比普通白米饭略多。","选杂粮饭或煮饭程序煮熟，跳档后再焖 15 分钟。"],"tips":["充分浸泡是糙米煮软的关键，不泡直接煮会偏硬。"]},{"dishId":"d_black_rice","seasonings":[],"steps":["黑米与大米淘洗干净，黑米先用清水浸泡 1 到 2 小时。","将黑米连同浸泡水和大米一起放入电饭煲，补足清水。","按常规煮饭键煮熟，跳档后焖 10 分钟拌匀即可。"],"tips":["黑米的浸泡水富含花青素，一起下锅煮营养不流失。"]},{"dishId":"d_steamed_yam","seasonings":[],"steps":["山药洗净泥土，戴手套削去外皮后切成均匀长段。","摆入盘中或直接放上蒸屉，水开后大火蒸 15 分钟。","用筷子能轻松扎透山药段即可取出。"],"tips":["削山药皮戴手套可防止黏液引起手部发痒。"]},{"dishId":"d_steamed_pumpkin","seasonings":[],"steps":["栗面南瓜去皮去籽，切去瓜瓤后切成厚块。","南瓜块平铺在盘中，水开后大火蒸 12 到 15 分钟。","蒸至软糯粉面即可出锅。"],"tips":["栗面南瓜本身甘甜粉糯，不放调料直接吃就很好。"]},{"dishId":"d_cornmeal_wotou","seasonings":[],"steps":["玉米面用刚烧开的热水边倒边搅成絮状，晾至不烫手。","揉成光滑不粘手的面团，分成小剂子捏成中间空心的窝头。","垫湿笼布水开后上锅，中大火蒸 15 到 20 分钟。"],"tips":["用开水烫面能减少玉米面的粗糙感，窝头更松软。"]},{"dishId":"d_braised_grass_carp","seasonings":["料酒 1 勺","生抽 2 勺","老抽 1 勺","白糖 半勺","姜 4 片","蒜 3 瓣","葱段 少许","盐 少许"],"steps":["草鱼块洗净擦干表面水分，用料酒和少许盐腌 10 分钟。","热锅放油，将鱼块两面中小火煎至微黄定型。","下姜片、蒜瓣、葱段爆香，淋入生抽、老抽、白糖和适量热水。","大火烧开后转中小火加盖炖 10 分钟，开盖收浓汤汁即可。"],"tips":["鱼块下锅前擦干水分，煎的时候一面定型后再翻面不容易碎。"]},{"dishId":"d_pan_seared_salmon","seasonings":["盐 少许","黑胡椒 少许","柠檬汁 几滴"],"steps":["三文鱼块用厨房纸吸干表面水分，两面均匀抹少许盐和黑胡椒。","不粘锅烧热放油，调中小火，鱼肉下锅煎 2 到 3 分钟至边缘发白。","小心翻面再煎 2 分钟，至中心刚好熟透。","盛盘后挤几滴柠檬汁解腻提鲜。"],"tips":["不要反复翻动鱼块，煎至九分熟利用余温就能全熟且多汁。"]},{"dishId":"d_braised_hairtail","seasonings":["料酒 1 勺","生抽 2 勺","老抽 1 勺","陈醋 1 勺","白糖 半勺","姜 4 片","蒜 3 瓣","八角 1 颗"],"steps":["带鱼段洗净沥干，加料酒、姜片腌 15 分钟后吸干水分。","热锅放油，下带鱼段中小火煎至两面金黄定型。","锅边下蒜瓣、八角炒香，沿锅边烹入陈醋、生抽、老抽和白糖。","加少量热水没过鱼身一半，小火加盖炖 10 分钟后大火收汁。"],"tips":["带鱼表面银脂营养丰富，轻洗保留即可，煎定型后再翻面。"]},{"dishId":"d_steamed_scallop","seasonings":["料酒 少许","生抽 1 勺","蒜末 适量","葱花 少许"],"steps":["扇贝肉洗净沥水，加几滴料酒抓匀去腥后码入盘中。","热锅放少许油，小火把一半蒜末炒至微黄出香，与另一半生蒜末和生抽拌匀。","将金银蒜蓉铺在扇贝肉上，蒸锅水开后大火蒸 4 分钟。","取出撒上葱花即可趁热食用。"],"tips":["生熟蒜蓉混合再蒸，蒜香柔和不辛辣，少放生抽就很鲜。"]},{"dishId":"d_celery_squid","seasonings":["料酒 1 勺","生抽 1 勺","盐 少许","姜丝 少许","蒜片 少许"],"steps":["鲜鱿鱼洗净切花刀或切条，沸水加料酒、姜丝焯烫 20 秒捞出。","芹菜摘去老叶洗净，斜切成段。","热锅放油爆香蒜片，下芹菜段大火翻炒 1 分钟至断生。","倒入鱿鱼卷，加生抽和少许盐快速翻炒 30 秒出锅。"],"tips":["鱿鱼焯水时间要短，后续大火快炒才脆嫩不老。"]},{"dishId":"d_steamed_clam_egg","seasonings":["料酒 少许","生抽 少许","葱花 少许"],"steps":["蛤蜊肉洗净加少许料酒拌匀，沸水快焯 15 秒捞出铺在碗底。","鸡蛋打散，加约一倍半温水搅匀，撇去浮沫后倒入碗中。","蒸锅水开后转中小火加盖蒸 10 分钟至蛋羹凝固。","出锅淋少许热油和生抽，撒葱花即可。"],"tips":["蛤蜊肉本身带鲜咸味，蛋液不用再加盐，蒸出来嫩滑鲜美。"]},{"dishId":"d_asparagus_shrimp","seasonings":["料酒 1 勺","盐 少许","胡椒粉 少许","蒜片 少许"],"steps":["芦笋刮去老根外皮切斜段，沸水焯烫 40 秒捞出过凉。","虾仁挑去虾线洗净，加料酒、少许盐和胡椒粉抓匀。","热锅放油爆香蒜片，下虾仁翻炒至变色卷曲。","倒入芦笋段大火快炒 1 分钟，补少许盐炒匀出锅。"],"tips":["芦笋先焯一下水，和虾仁同炒能同时成熟且颜色翠绿。"]},{"dishId":"d_white_cut_chicken","seasonings":["姜 适量","葱 适量","料酒 1 勺","生抽 1 勺","盐 少许"],"steps":["鸡肉洗净冷水下锅，放姜片、葱段和料酒大火烧开撇去浮沫。","转微火盖盖浸煮 15 分钟至熟透，捞出放入冰凉白开浸凉。","切块装盘；姜末和葱花加少许盐，浇热油拌匀，再配少许生抽作蘸料。"],"tips":["浸煮后立刻过冰水能让鸡皮紧致爽滑，姜葱蘸料少放盐也很香。"]},{"dishId":"d_shredded_chicken_salad","seasonings":["料酒 1 勺","姜 2 片","生抽 1 勺","陈醋 1 勺","蒜末 少许","香油 几滴","盐 少许"],"steps":["鸡胸肉加姜片、料酒冷水下锅煮熟，晾凉后顺纹撕成细丝。","黄瓜、胡萝卜洗净切细丝，胡萝卜丝沸水焯 30 秒捞出过凉。","将鸡丝、黄瓜丝和胡萝卜丝放入碗中，加蒜末、生抽、陈醋和盐。","淋入热油或几滴香油拌匀即可装盘。"],"tips":["鸡胸肉煮熟后闷几分钟再撕，鸡丝更水润不柴。"]},{"dishId":"d_bell_pepper_chicken","seasonings":["生抽 1 勺","料酒 1 勺","淀粉 1 勺","盐 少许","蒜片 少许"],"steps":["鸡胸肉切小丁或片，加料酒、半勺生抽、淀粉抓匀腌 10 分钟。","彩椒洗净去籽，切成大小相近的菱形块。","热锅放油，下鸡肉翻炒至变白盛出。","爆香蒜片后下彩椒块大火炒 1 分钟，倒回鸡肉、剩半勺生抽和少许盐炒匀。"],"tips":["彩椒大火快炒即可，炒太久容易变软出水。"]},{"dishId":"d_stewed_duck_wintermelon","seasonings":["料酒 1 勺","姜 4 片","葱 2 段","盐 少许","白胡椒粉 少许"],"steps":["鸭肉切块冷水下锅加料酒、姜片焯水，捞出冲洗干净。","鸭肉直接入炖锅小火干煸 2 分钟逼出鸭油，加足量开水和姜葱。","大火烧开后转小火加盖炖 40 分钟，撇去表面多余浮油。","放入去皮切块的冬瓜再炖 15 分钟至冬瓜透明，加盐和白胡椒粉出锅。"],"tips":["鸭肉自带油脂，干煸焯水后清炖即可，撇去浮油汤更清爽。"]},{"dishId":"d_stirfry_duck_breast","seasonings":["生抽 1 勺","料酒 1 勺","盐 少许","姜丝 少许","蒜片 少许"],"steps":["鸭胸肉切片，加料酒、生抽和姜丝抓匀腌 10 分钟。","青椒洗净去籽切成斜片或条状。","热锅放油爆香蒜片，下鸭胸肉大火快炒至变色。","倒入青椒片翻炒 1 分钟至断生，加少许盐炒匀出锅。"],"tips":["鸭胸肉不要久炒，变色后下青椒快炒就能保持嫩度。"]},{"dishId":"d_garlic_bolt_pork","seasonings":["生抽 1 勺","料酒 1 勺","淀粉 少许","盐 少许"],"steps":["瘦猪肉切丝加料酒、半勺生抽和淀粉抓匀；蒜苔洗净切段。","热锅放油滑炒肉丝至变色盛出。","原锅下蒜苔段，加少许盐大火煸炒 2 分钟至表面起微皱。","倒回肉丝和剩余生抽翻炒均匀出锅。"],"tips":["蒜苔炒前可拍扁或斜切，更容易炒熟和入味。"]},{"dishId":"d_stringbean_pork","seasonings":["生抽 1 勺","料酒 1 勺","蒜末 少许","盐 少许"],"steps":["四季豆摘去两头老筋洗净切小丁，瘦猪肉剁成肉末。","热锅放油，先下肉末和料酒煸炒至变色散开盛出。","原锅留油下蒜末和四季豆丁，中火翻炒 4 到 5 分钟至彻底熟透断生。","倒回肉末，加生抽和少许盐炒匀入味即可。"],"tips":["四季豆一定要充分炒熟透再出锅，切小丁更容易炒熟。"]},{"dishId":"d_steamed_pork_patty","seasonings":["生抽 1 勺","料酒 少许","姜末 少许","葱花 少许","盐 少许"],"steps":["瘦猪肉剁成肉糜，加姜末、料酒、生抽和少许盐顺时针搅拌上劲。","肉糜铺平在深盘里，在中间轻按一个小窝磕入鸡蛋。","蒸锅水开后放入肉饼，中大火蒸 12 到 15 分钟至熟透。","出锅滴少许油，撒上葱花即可。"],"tips":["肉糜拌料时可分次加一点点清水搅打，蒸出来更松软多汁。"]},{"dishId":"d_steamed_ribs","seasonings":["生抽 1 勺","料酒 1 勺","淀粉 1 勺","蒜末 适量","盐 少许","葱花 少许"],"steps":["猪小排斩小块洗净血水，用厨房纸充分吸干水分。","热锅放少许油将蒜末小火煸香，连油倒入排骨，加料酒、生抽、盐和淀粉抓匀腌 20 分钟。","排骨平铺在浅盘中，蒸锅水开后大火蒸 20 到 25 分钟至软烂。","取出撒上葱花点缀即可。"],"tips":["排骨尽量铺成单层并吸干血水，蒸出来不腥且易熟透。"]},{"dishId":"d_pork_bamboo_shoot","seasonings":["生抽 1 勺","料酒 1 勺","淀粉 少许","盐 少许","蒜片 少许"],"steps":["鲜竹笋去壳切薄片，沸水加少许盐焯烫 3 分钟去涩味后捞出沥水。","瘦猪肉切片加料酒、生抽和淀粉抓匀腌 10 分钟。","热锅放油滑炒肉片至变色，爆香蒜片后下竹笋片大火同炒。","加少许盐翻炒 1 到 2 分钟至入味即可出锅。"],"tips":["鲜竹笋提前焯水能有效去掉草酸涩味。"]},{"dishId":"d_onion_beef","seasonings":["生抽 1 勺","蚝油 1 勺","料酒 1 勺","淀粉 1 勺","黑胡椒 少许"],"steps":["瘦牛肉逆纹切片，加料酒、生抽、淀粉和黑胡椒抓匀腌 15 分钟。","洋葱剥去外皮洗净，切成条块状并抖散。","热锅放油大火滑炒牛肉片至八分熟盛出。","原锅下洋葱炒至半透明边缘微甜，倒回牛肉和蚝油大火炒匀。"],"tips":["洋葱先炒出甜香再放牛肉混合，整道菜更入味。"]},{"dishId":"d_spiced_beef","seasonings":["生抽 1 勺","陈醋 1 勺","蒜末 少许","香菜 少许"],"steps":["酱牛肉逆着纹理切成均匀薄片；黄瓜洗净拍扁后切斜块。","将牛肉片和黄瓜块放入大碗，撒蒜末和少许香菜。","淋入陈醋、生抽和少许热油，充分拌匀即可装盘。"],"tips":["酱牛肉本身偏咸，调味时只加少量醋和生抽提鲜即可。"]},{"dishId":"d_scallion_lamb","seasonings":["料酒 1 勺","生抽 1 勺","淀粉 少许","盐 少许","姜丝 少许"],"steps":["羊肉切片加料酒、半勺生抽、姜丝和淀粉抓匀腌 10 分钟。","大葱洗净斜切成较宽的马耳段。","热锅放油烧至八成热，下羊肉片大火快炒至变色。","放入大葱段，加剩半勺生抽和少许盐旺火翻炒 30 秒出锅。"],"tips":["全程保持大火快炒，羊肉不容易出水且葱香浓郁。"]},{"dishId":"d_chive_egg","seasonings":["盐 少许","料酒 几滴"],"steps":["韭菜择洗干净沥干水分，切成小段；鸡蛋打散加少许盐和料酒。","热锅放油，倒入蛋液滑炒凝固盛出。","锅里再放少许油，下韭菜段大火翻炒半分钟至变软。","倒回鸡蛋，加少许盐快速炒匀即可出锅。"],"tips":["韭菜沥干水分再大火快炒，才不会出很多汤水。"]},{"dishId":"d_bitter_melon_egg","seasonings":["盐 少许","白糖 少许","料酒 几滴"],"steps":["苦瓜对半剖开挖净白瓤，切薄片后加少许盐抓匀腌 5 分钟，挤去苦水。","鸡蛋打散加几滴料酒和少许盐搅匀。","热锅放油，倒入蛋液滑炒凝固盛出。","下苦瓜片大火炒至断生，加一点点白糖提鲜，倒回鸡蛋翻匀。"],"tips":["刮干净苦瓜内壁白膜再盐渍挤水，能明显减轻苦味。"]},{"dishId":"d_woodear_egg","seasonings":["盐 少许","生抽 少许","蒜片 少许"],"steps":["水发木耳撕小朵沥水；黄瓜洗净斜切薄片；鸡蛋打散加少许盐。","热锅放油滑炒鸡蛋至大块盛出。","爆香蒜片后下木耳中火翻炒 1 分钟，再下黄瓜片炒匀。","倒回鸡蛋，加少许生抽和盐大火翻匀出锅。"],"tips":["黄瓜片和鸡蛋一起最后下锅略炒，能保持清脆口感。"]},{"dishId":"d_century_egg_tofu","seasonings":["生抽 1 勺","陈醋 半勺","蒜末 少许","葱花 少许","香油 几滴"],"steps":["内酯豆腐倒扣入盘，用刀划成小块，沥去渗出的水。","皮蛋剥壳洗净切成小瓣或小丁，铺在豆腐表面。","碗里加生抽、陈醋、蒜末、葱花和少许油调匀淋在上面即可。"],"tips":["切皮蛋前在刀面沾一点水或抹少量油，蛋黄不容易粘刀。"]},{"dishId":"d_pepper_qianzhang","seasonings":["生抽 1 勺","盐 少许","蒜片 少许"],"steps":["千张切细丝，放入加了少许盐的沸水中焯烫 1 分钟去豆腥味捞出。","青椒洗净去籽切成细丝。","热锅放油爆香蒜片，下青椒丝和千张丝大火翻炒 1 到 2 分钟。","淋入生抽和少许盐炒匀即可出锅。"],"tips":["千张焯水后不仅去豆腥，吃起来也更柔韧入味。"]},{"dishId":"d_cold_yuba_woodear","seasonings":["生抽 1 勺","陈醋 1 勺","蒜末 少许","盐 少许","香油 几滴"],"steps":["腐竹提前温水泡软切斜段，水发木耳撕小朵，一起沸水煮 2 分钟捞出过凉。","黄瓜拍碎切段，与沥干的腐竹、木耳同放一大碗。","加入蒜末、生抽、陈醋、盐和少许油，拌匀即可食用。"],"tips":["腐竹和木耳焯水后过凉白开，口感更爽滑劲道。"]},{"dishId":"d_tonghao","seasonings":["蒜蓉 适量","盐 少许"],"steps":["茼蒿择洗干净沥水，切成长段。","热锅放油爆香蒜蓉，先下茼蒿梗大火翻炒几下。","再下菜叶快速炒至塌软翠绿，加少许盐炒匀出锅。"],"tips":["茼蒿本身有独特清香，只需蒜蓉和少许盐调味即可。"]},{"dishId":"d_amaranth","seasonings":["蒜蓉 适量","盐 少许"],"steps":["苋菜择去老根洗净沥干，切成适口长段。","热锅放油炒香蒜蓉，倒入苋菜大火快速翻炒。","炒至菜叶变软出红汁时，加少许盐翻匀即可出锅。"],"tips":["苋菜软嫩极易熟，炒软后尽快盛出保持脆嫩。"]},{"dishId":"d_youcai","seasonings":["盐 少许","蒜末 少许"],"steps":["油菜掰开洗净沥水，根部粗处可纵向划两刀方便熟透。","热锅放油爆香蒜末，先下油菜根部略炒。","再下菜叶大火翻炒至翠绿断生，加少许盐炒匀出锅。"],"tips":["菜根纵向切开后和菜叶熟度同步，摆盘也更整齐。"]},{"dishId":"d_kailan","seasonings":["蒸鱼豉油 1 勺","蒜末 少许","盐 少许"],"steps":["芥蓝刮去粗老表皮洗净，沸水加少许盐焯烫 1 分钟捞出沥干码盘。","热锅放少许油爆香蒜末，浇在芥蓝上。","淋入少许蒸鱼豉油即可食用。"],"tips":["焯水后快速过一下热油并点豉油，少盐也能保留清脆甘甜。"]},{"dishId":"d_baby_cabbage","seasonings":["蒜瓣 4 瓣","盐 少许","胡椒粉 少许"],"steps":["娃娃菜洗净纵向切成四瓣或六瓣。","热锅放少许油，小火把蒜瓣煸至表面微黄，倒入适量热水烧开。","放入娃娃菜中火加盖焖煮 4 到 5 分钟至软甜入味。","加少许盐和胡椒粉调味，连汤带菜盛出。"],"tips":["蒜瓣先用油煸黄再加水，煮出的汤底奶白浓香。"]},{"dishId":"d_sweet_potato_leaves","seasonings":["蒜蓉 适量","盐 少许"],"steps":["红薯叶撕去老茎表皮洗净沥干。","热锅放油爆香蒜蓉，开大火倒入红薯叶。","快速翻炒 1 分钟至菜叶翠绿变软，加少许盐翻匀出锅。"],"tips":["红薯叶老梗皮撕掉后口感更滑嫩不塞牙。"]},{"dishId":"d_pea_shoots","seasonings":["盐 少许","蒜片 少许"],"steps":["豌豆苗洗净挑去硬梗，充分沥干水分。","热锅放油爆香蒜片，开大火倒入豌豆苗。","快速翻炒 30 秒至塌软变色，加少许盐炒匀立即出锅。"],"tips":["豌豆苗非常娇嫩，翻炒时间千万不要超过 1 分钟。"]},{"dishId":"d_king_oyster_mushroom","seasonings":["蚝油 1 勺","生抽 1 勺","老抽 少许","蒜末 少许","葱花 少许"],"steps":["杏鲍菇洗净切厚片，两面斜划十字花刀方便入味。","热锅放油，下杏鲍菇片中小火两面煎至微黄软嫩。","放蒜末炒香，淋蚝油、生抽、老抽和少许清水煮 1 分钟收汁，撒葱花出锅。"],"tips":["划十字花刀并用中小火先煎再烧，杏鲍菇像肉一样多汁。"]},{"dishId":"d_oyster_mushroom","seasonings":["盐 少许","生抽 少许","蒜片 少许"],"steps":["平菇洗净撕成均匀小条，沸水焯烫 1 分钟捞出挤干水分。","热锅放油爆香蒜片，下平菇大火煸炒出水分并收干。","加少许盐和生抽翻炒均匀即可出锅。"],"tips":["焯水后挤干水分再炒，平菇更劲道且不爱出汤。"]},{"dishId":"d_button_mushroom","seasonings":["蒜蓉 适量","盐 少许","黑胡椒 少许","葱花 少许"],"steps":["鲜口蘑洗净擦干表面水分，切成厚片。","热锅放油，下口蘑片中小火煎至两面微黄渗出蘑菇汁。","下蒜蓉、少许盐和黑胡椒翻炒出香，撒葱花出锅。"],"tips":["口蘑慢煎逼出本身的鲜汁，不用再另加水或高汤。"]},{"dishId":"d_steamed_enoki","seasonings":["蒜末 适量","生抽 1 勺","葱花 少许"],"steps":["金针菇切去根部撕散洗净，挤干多余水分铺在深盘里。","热锅放少许油小火煸香蒜末，拌入生抽制成蒜蓉汁淋在金针菇上。","蒸锅水开后大火蒸 6 分钟，出锅撒葱花即可。"],"tips":["蒸前轻轻挤掉金针菇多余水分，少放生抽也很鲜美。"]},{"dishId":"d_stirfry_green_bean","seasonings":["蒜末 少许","生抽 1 勺","盐 少许","干辣椒 少许"],"steps":["四季豆摘去老筋切段，沸水加少许盐焯煮 3 分钟至熟透捞出沥干。","热锅放油爆香蒜末和干辣椒，下四季豆中小火煸炒至表面起虎皮。","淋入生抽和少许盐翻炒均匀即可出锅。"],"tips":["先焯熟再少油煸出虎皮，既省油又确保四季豆完全熟透。"]},{"dishId":"d_snow_pea","seasonings":["盐 少许","蒜片 少许"],"steps":["荷兰豆撕去两头老筋洗净，胡萝卜洗净切菱形薄片。","沸水加少许盐，下荷兰豆和胡萝卜焯烫 30 秒捞出过凉。","热锅放油爆香蒜片，倒入两种食材大火翻炒半分钟，补少许盐出锅。"],"tips":["焯烫后再快炒，荷兰豆色泽翠绿、口感爽脆。"]},{"dishId":"d_garlic_cowpea","seasonings":["蒜蓉 适量","生抽 1 勺","盐 少许"],"steps":["长豇豆洗净掐段，沸水煮 2 分钟至断生捞出过凉沥水。","热锅放油爆香一半蒜蓉，倒入豇豆段大火翻炒。","加生抽、少许盐和剩余蒜蓉快速炒匀出锅。"],"tips":["蒜蓉分两次放，出锅前撒入的生蒜蓉香味更突出。"]},{"dishId":"d_mung_bean_sprouts","seasonings":["陈醋 1 勺","生抽 少许","盐 少许","蒜片 少许","葱花 少许"],"steps":["绿豆芽挑洗干净，彻底沥干水分备用。","热锅放油爆香蒜片和葱花，开大火倒入绿豆芽快速翻炒。","炒至豆芽微软时沿锅边烹入陈醋、少许生抽和盐，翻匀立即出锅。"],"tips":["加一点点陈醋并大火快炒，豆芽更爽脆且不易出水。"]},{"dishId":"d_loofah","seasonings":["盐 少许","蒜末 少许"],"steps":["丝瓜削去棱皮洗净，切滚刀块备用。","热锅放油爆香蒜末，倒入丝瓜块大火快速翻炒 1 到 2 分钟。","炒至丝瓜边缘微透明变软时，加少许盐炒匀立即出锅。"],"tips":["丝瓜快熟时再放盐，不容易出水发黑。"]},{"dishId":"d_braised_winter_melon","seasonings":["生抽 2 勺","老抽 半勺","蚝油 1 勺","白糖 少许","蒜末 少许","葱花 少许"],"steps":["冬瓜去皮去瓤切厚方块，表面划几道浅斜纹方便入味。","热锅放油爆香蒜末，下冬瓜块中小火煸炒至表面微黄。","加生抽、老抽、蚝油、白糖和少许清水，盖盖中小火焖 8 分钟至透明软糯。","开盖大火收汁，撒上葱花出锅。"],"tips":["冬瓜表层划浅花刀，焖煮后更容易吸满酱汁。"]},{"dishId":"d_stirfry_celtuce","seasonings":["盐 少许","蒜片 少许"],"steps":["莴笋削去厚硬外皮洗净，切片；如有嫩叶可一起洗净备用。","热锅放油爆香蒜片，下莴笋片大火翻炒 1 分钟至微透。","加少许盐翻炒均匀即可出锅。"],"tips":["莴笋削皮时削到看不到白筋为止，炒出来才脆嫩。"]},{"dishId":"d_stirfry_lotus_root","seasonings":["陈醋 1 勺","盐 少许","白糖 少许","干辣椒 少许","蒜末 少许","葱花 少许"],"steps":["莲藕去皮切薄片，清水浸泡洗去多余淀粉后沸水焯 30 秒捞出过凉。","热锅放油爆香蒜末和干辣椒，倒入藕片大火快速翻炒。","沿锅边淋陈醋，加盐和一点点白糖炒匀，撒葱花出锅。"],"tips":["藕片切薄洗去淀粉并快焯过凉，成菜格外脆白。"]},{"dishId":"d_stirfry_jiaobai","seasonings":["生抽 1 勺","老抽 少许","白糖 半勺","盐 少许","葱段 少许"],"steps":["鲜茭白剥去外皮削净老根，切成滚刀块或厚条。","热锅放油下茭白块中火煸炒 2 分钟至边缘微焦黄。","放葱段炒香，加生抽、老抽、白糖和少许清水加盖焖 3 分钟。","开盖加少许盐大火收汁至油亮即可。"],"tips":["先把茭白煸出微焦虎皮再焖烧，鲜甜味更突出。"]},{"dishId":"d_woodear_yam","seasonings":["盐 少许","白醋 几滴","蒜片 少许"],"steps":["山药戴手套削皮切薄片，立刻泡入加了几滴白醋的清水中防氧化。","水发木耳撕小朵，与山药片一起沸水焯烫 40 秒捞出沥水。","热锅放油爆香蒜片，倒入山药片和木耳大火快炒 1 分钟，加盐出锅。"],"tips":["山药切片后泡醋水并焯水，能保持洁白脆爽。"]},{"dishId":"d_cold_woodear","seasonings":["蒜末 适量","生抽 1 勺","陈醋 1 勺","白糖 少许","盐 少许","香油 几滴"],"steps":["水发木耳洗净撕小朵，沸水煮 2 分钟熟透捞出过凉白开沥干。","黄瓜洗净拍扁切小块，与木耳同放碗中。","加蒜末、生抽、陈醋、白糖、盐和少许油拌匀即可。"],"tips":["木耳现泡现煮现吃，过凉白开后口感脆弹爽口。"]},{"dishId":"d_cold_kelp","seasonings":["蒜末 适量","生抽 1 勺","陈醋 2 勺","白糖 少许","盐 少许","香油 几滴"],"steps":["鲜海带洗净切细丝，沸水加几滴醋焯煮 2 分钟捞出过凉沥水。","海带丝放入大碗，加入蒜末、生抽、陈醋、白糖和少许盐。","淋入少许油或几滴香油充分拌匀即可。"],"tips":["焯海带时加几滴醋能去腥并让海带丝更软嫩。"]},{"dishId":"d_cold_radish","seasonings":["白醋 2 勺","白糖 1 勺","盐 少许","香油 几滴"],"steps":["白萝卜洗净去皮切成均匀细丝，加少许盐抓匀腌 10 分钟，挤去苦水。","放入白醋、白糖和少许油或几滴香油拌匀。","静置 5 分钟让酸甜味渗入萝卜丝即可装盘。"],"tips":["用盐腌制后挤干水，能有效去除白萝卜的辛辣味。"]},{"dishId":"d_cold_soy_sprout","seasonings":["蒜末 适量","生抽 1 勺","陈醋 1 勺","盐 少许","香油 几滴"],"steps":["黄豆芽摘去老根洗净，沸水加少许盐煮 3 分钟至彻底断生熟透。","捞出立刻用凉白开过凉，挤干多余水分放入碗中。","加入蒜末、生抽、陈醋、盐和少许油拌匀即可。"],"tips":["黄豆芽一定要煮透再凉拌，才没有豆腥味。"]},{"dishId":"d_cold_malabar_spinach","seasonings":["蒜泥 适量","生抽 1 勺","陈醋 半勺","盐 少许"],"steps":["木耳菜摘洗干净，沸水焯烫 30 秒至变色立刻捞出过凉。","轻轻攥去多余水分，码入盘中。","蒜泥加生抽、陈醋、少许盐和热油拌匀，淋在木耳菜上即可。"],"tips":["焯水不要太久，否则木耳菜容易黏滑发软。"]},{"dishId":"d_loofah_egg_soup","seasonings":["盐 少许","白胡椒粉 少许","姜丝 少许","葱花 少许"],"steps":["丝瓜削去棱皮洗净切滚刀片；鸡蛋打散。","热锅放少许油，先将鸡蛋煎成荷包蛋或滑熟盛出，或直接爆香姜丝炒软丝瓜。","倒入足量开水煮沸 2 分钟，放入鸡蛋滚煮 1 分钟至汤色微白。","加少许盐和白胡椒粉，撒葱花即可。"],"tips":["加开水滚煮能让丝瓜保持翠绿、汤水呈淡乳白色。"]},{"dishId":"d_kelp_tofu_soup","seasonings":["盐 少许","白胡椒粉 少许","姜丝 少许","葱花 少许"],"steps":["鲜海带洗净切宽条或菱形片，豆腐切小块。","热锅放少许油爆香姜丝，下海带片略炒后加足量清水烧开。","放入豆腐块中小火煮 8 到 10 分钟至海带软嫩。","加少许盐和白胡椒粉，撒葱花出锅。"],"tips":["多煮几分钟让海带的鲜味充分融进汤里。"]},{"dishId":"d_corn_ribs_soup","seasonings":["料酒 1 勺","姜 3 片","葱 2 段","盐 少许"],"steps":["猪小排冷水下锅加料酒、姜片焯水，捞出冲洗干净浮沫。","鲜玉米洗净剥粒或切段，胡萝卜去皮切滚刀块。","所有食材一起入炖锅加足量清水和姜葱，大火烧开转小火炖 45 分钟。","出锅前加少许盐调味即可。"],"tips":["全程清水炖煮，最后放盐能保持肉质嫩滑、汤汁甘甜。"]},{"dishId":"d_radish_lamb_soup","seasonings":["料酒 1 勺","姜 4 片","葱 2 段","盐 少许","白胡椒粉 少许"],"steps":["羊肉切块冷水下锅加料酒、姜片焯水，捞出用温水洗净。","羊肉入锅加足量热水、姜片和葱段，大火烧开后转小火炖 40 分钟。","放入去皮切块的白萝卜，继续小火炖 20 分钟至萝卜透明软烂。","加少许盐和白胡椒粉调味，撒葱花出锅。"],"tips":["焯水后用温水洗羊肉并加足量热水炖，汤鲜不膻且肉不紧缩。"]},{"dishId":"d_hot_sour_soup","seasonings":["陈醋 2 勺","生抽 1 勺","老抽 少许","白胡椒粉 半小勺","淀粉 1 勺","盐 少许","葱花 少许","香油 几滴"],"steps":["豆腐、水发木耳和鲜竹笋均切成细丝，鸡蛋打散；淀粉加清水调水淀粉。","竹笋丝沸水焯 2 分钟捞出；锅里加清水烧开，下豆腐丝、木耳丝和竹笋丝。","加生抽、老抽和少许盐煮 2 分钟，淋水淀粉勾芡至微稠。","转小火转圈淋入蛋液，最后加陈醋、白胡椒粉、葱花和几滴香油拌匀关火。"],"tips":["陈醋和白胡椒粉在关火前放，酸辣香气最不容易散失。"]},{"dishId":"d_crucian_tofu_soup","seasonings":["料酒 1 勺","姜 4 片","葱 2 段","盐 少许","白胡椒粉 少许"],"steps":["鲫鱼肉块洗净吸干水分，豆腐切小块。","热锅放少许油，下姜片和鱼块中小火两面煎至微黄，烹入料酒。","一次性冲入足量开水，大火滚煮 10 分钟至汤色奶白。","放入豆腐块再中火煮 5 分钟，加盐和白胡椒粉、葱段出锅。"],"tips":["鱼块煎好后必须冲入滚沸开水并大火煮，汤才会迅速变奶白。"]},{"dishId":"d_lotus_ribs_soup","seasonings":["料酒 1 勺","姜 3 片","葱 2 段","盐 少许"],"steps":["猪小排冷水下锅加料酒、姜片焯水，捞出洗去浮沫。","莲藕去皮切滚刀块，加少许盐抓揉片刻冲洗干净。","排骨、莲藕和姜葱放入炖锅加足量清水，大火烧开转小火炖 50 分钟。","出锅前加少许盐调味即可。"],"tips":["挑选外皮微黄、表皮粗糙的粉藕来炖汤，口感更加粉糯。"]},{"dishId":"d_yam_chicken_soup","seasonings":["料酒 1 勺","姜 3 片","葱 2 段","盐 少许"],"steps":["鸡肉切块冷水下锅加料酒、姜片焯水，捞出冲净浮沫。","山药戴手套削皮切滚刀块，浸泡清水中防氧化。","鸡肉加足量清水和姜葱大火烧开，转小火炖 30 分钟后放入山药再炖 15 分钟。","出锅前加少许盐调味即可。"],"tips":["山药后下锅炖 15 分钟刚好粉糯，久炖容易化进汤里。"]},{"dishId":"d_clam_wintermelon_soup","seasonings":["料酒 少许","姜丝 少许","葱花 少许","盐 少许","白胡椒粉 少许"],"steps":["冬瓜去皮去瓤切薄片；蛤蜊肉洗净加几滴料酒抓匀。","热锅放少许油爆香姜丝，下冬瓜片略炒后加清水烧开，中火煮 6 分钟至透明。","下入蛤蜊肉煮 1 分钟至卷曲熟透。","加极少许盐、白胡椒粉和葱花即可出锅。"],"tips":["蛤蜊肉自带海鲜咸鲜味，最后尝味后再补一点盐即可。"]},{"dishId":"d_poached_egg","seasonings":["盐 少许","生抽 少许"],"steps":["不粘锅烧微热放少量油，调成小火。","贴近锅面打入鸡蛋，待蛋白底部定型后沿锅边淋少许清水。","加盖小火焖 2 分钟至蛋黄熟透，出锅撒少许盐或点生抽。"],"tips":["全程小火并加盖焖熟，既省油又不容易煎糊底。"]},{"dishId":"d_quail_egg","seasonings":[],"steps":["鹌鹑蛋轻洗外壳，冷水下锅，水量没过蛋身。","中火煮开后转小火再煮 4 到 5 分钟。","捞出放凉水里浸凉，轻轻滚破外壳即可剥食。"],"tips":["在凉水里轻搓蛋壳再剥，蛋膜容易整片脱落。"]},{"dishId":"d_spiced_tofu_dried","seasonings":["八角 1 颗","生抽 1 勺","老抽 少许","盐 少许","姜 2 片"],"steps":["成品卤豆干可直接切条或整片隔水蒸热 5 分钟。","如需更入味，可加少许清水、姜片、八角、生抽和老抽小火煮 5 分钟。","捞出沥去卤汁，切斜片装盘即可。"],"tips":["卤豆干本身已有咸度，回锅复热时不必额外多加盐。"]},{"dishId":"d_boiled_edamame","seasonings":["盐 少许","八角 1 颗","花椒 少许"],"steps":["毛豆仁淘洗干净，挑出碎皮备用。","锅中加清水、八角、花椒和少许盐烧开，倒入毛豆仁。","中火煮 5 到 8 分钟至毛豆仁熟透断生，捞出沥水即可。"],"tips":["水开后下锅不加盖煮，毛豆仁颜色更翠绿。"]},{"dishId":"d_yuxiang_pork","seasonings":["生抽 2 勺","陈醋 2 勺","白糖 1 勺","料酒 1 勺","郫县豆瓣酱 1 勺","淀粉 1 勺","姜末 少许","蒜末 少许"],"steps":["瘦猪肉切丝加料酒、半勺生抽和淀粉抓匀；木耳、胡萝卜和鲜竹笋切细丝。","鲜竹笋丝沸水焯 2 分钟沥干；生抽、陈醋、白糖、少许淀粉和清水调成鱼香汁。","热锅放油滑炒肉丝变色盛出，留底油小火炒香豆瓣酱、姜末和蒜末。","下竹笋丝、胡萝卜丝和木耳丝大火炒匀，倒回肉丝。","沿锅边倒入鱼香汁，大火翻炒至汤汁浓亮包裹食材即可。"],"tips":["鱼香汁提前调好，下锅后旺火快炒收汁，酸甜微辣最地道。"]},{"dishId":"d_cucumber_pork","seasonings":["生抽 1 勺","料酒 1 勺","淀粉 少许","盐 少许","蒜片 少许"],"steps":["瘦猪肉切薄片加料酒、半勺生抽和淀粉抓匀；黄瓜洗净切片。","热锅放油滑炒肉片至变色盛出。","爆香蒜片后下黄瓜片大火翻炒 1 分钟，加少许盐。","倒回肉片和剩余生抽翻炒均匀即刻出锅。"],"tips":["黄瓜不要炒太久，保持脆嫩口感更好。"]},{"dishId":"d_jiaobai_pork","seasonings":["生抽 1 勺","料酒 1 勺","淀粉 少许","盐 少许","蒜片 少许"],"steps":["瘦猪肉切丝加料酒、半勺生抽和淀粉抓匀；茭白去老皮切细丝。","茭白丝沸水焯 1 分钟捞出沥干。","热锅放油滑炒肉丝变色盛出，爆香蒜片下茭白丝炒匀。","倒回肉丝、加剩余生抽和少许盐大火翻炒 1 分钟出锅。"],"tips":["茭白略焯一下能去除草酸并缩短炒制时间。"]},{"dishId":"d_potato_pork","seasonings":["生抽 1 勺","料酒 1 勺","淀粉 少许","盐 少许","蒜末 少许"],"steps":["土豆去皮切薄片用清水洗去表面淀粉；青椒去籽切块。","瘦猪肉切片加料酒、半勺生抽和淀粉抓匀。","热锅放油滑炒肉片变色盛出，爆香蒜末后下土豆片中火煎炒至边缘微透。","加青椒块、剩半勺生抽和少许盐炒至熟透，倒回肉片拌匀出锅。"],"tips":["土豆切均匀薄片并洗净表面淀粉，炒时不容易粘锅。"]},{"dishId":"d_steamed_rice_pork","seasonings":["生抽 2 勺","老抽 少许","料酒 1 勺","腐乳汁 1 勺","八角 1 颗","姜末 少许","盐 少许"],"steps":["大米洗净晾干后与八角一起干锅小火炒至微黄，晾凉后研成粗颗粒米粉。","瘦猪肉切厚片，加料酒、生抽、老抽、腐乳汁、姜末和少许盐抓匀腌 20 分钟。","土豆去皮切滚刀块铺碗底；肉片裹上蒸肉米粉和少许油码在土豆上。","蒸锅水开后大火转中火蒸 45 分钟至肉烂米透即可。"],"tips":["自制米粉留一点颗粒感，蒸熟后吸附肉汁更香糯。"]},{"dishId":"d_cabbage_pork_noodles","seasonings":["生抽 2 勺","老抽 半勺","料酒 1 勺","八角 1 颗","姜 3 片","葱段 少许","盐 少许"],"steps":["干粉条温水泡软剪短；瘦猪肉切片，大白菜洗净切大块。","热锅放油爆香姜片、葱段和八角，下肉片和料酒翻炒变色。","下大白菜帮炒软，加生抽、老抽和适量热水烧开。","放入白菜叶和泡软的粉条，加少许盐中小火炖 8 分钟至粉条入味透明。"],"tips":["白菜帮和白菜叶分先后下锅，出锅时口感都正好。"]},{"dishId":"d_potato_ribs","seasonings":["料酒 1 勺","生抽 2 勺","老抽 半勺","八角 1 颗","姜 3 片","葱段 少许","盐 少许"],"steps":["猪小排冷水下锅加料酒、姜片焯水，捞出洗去浮沫沥干。","热锅放少许油，下排骨中小火煎炒至两面微焦黄。","放葱段、八角、生抽和老抽炒匀，倒入没过排骨的热水小火焖炖 30 分钟。","放入去皮切块的土豆，加少许盐再炖 15 分钟至土豆绵软收汁。"],"tips":["排骨冷水焯水并控干再煸炒，汤色清亮不腥。"]},{"dishId":"d_sweet_sour_ribs","seasonings":["料酒 1 勺","生抽 1 勺","陈醋 2 勺","白糖 1 勺","姜 3 片","葱段 少许"],"steps":["猪小排冷水下锅加料酒、姜片焯水，捞出洗净沥干。","热锅放油将排骨小火煎至表面微黄，放葱段炒香。","烹入陈醋、生抽和白糖翻匀，加没过排骨的热水大火烧开后转小火炖 30 分钟。","开盖转大火收浓汁水，临出锅前再沿锅边点几滴陈醋提味。"],"tips":["出锅前补一点陈醋，果酸香味不会被久炖挥发掉。"]},{"dishId":"d_tomato_beef","seasonings":["料酒 1 勺","生抽 1 勺","姜 3 片","八角 1 颗","盐 少许","葱花 少许"],"steps":["瘦牛肉切块冷水下锅加料酒、姜片焯水，捞出洗净备用。","番茄洗净切块；热锅放油，下番茄炒出浓汁后放入牛肉和八角同炒。","加生抽和足量热水没过牛肉，大火烧开后转小火加盖炖 45 分钟。","加少许盐调味并大火略收汁，撒葱花出锅。"],"tips":["番茄先炒出沙再和牛肉一起炖，酸甜浓郁又助牛肉软烂。"]},{"dishId":"d_radish_beef","seasonings":["料酒 1 勺","生抽 2 勺","姜 4 片","八角 1 颗","葱段 少许","盐 少许"],"steps":["瘦牛肉切块冷水下锅加料酒、姜片焯水，捞出冲洗沥干。","热锅放少许油下葱段、八角和牛肉块略炒，加生抽炒匀。","倒入足量热水，大火烧开后转小火炖 40 分钟。","加入去皮切滚刀块的白萝卜，加少许盐再炖 20 分钟至萝卜透明软烂。"],"tips":["白萝卜后下锅，能吸满肉香又不会炖得过于软碎。"]},{"dishId":"d_black_pepper_beef","seasonings":["黑胡椒 半小勺","生抽 1 勺","蚝油 1 勺","料酒 1 勺","淀粉 1 勺","蒜末 少许"],"steps":["瘦牛肉切条状牛柳，加料酒、生抽、黑胡椒和淀粉抓匀腌 15 分钟。","洋葱和彩椒洗净分别切粗丝备用。","热锅放油大火快炒牛柳至八分熟盛出。","原锅下蒜末、洋葱和彩椒炒至断生，倒回牛柳、蚝油和黑胡椒翻匀出锅。"],"tips":["黑胡椒分两次放，腌肉入底味、出锅前补香更有层次。"]},{"dishId":"d_chili_beef","seasonings":["料酒 1 勺","生抽 1 勺","淀粉 1 勺","盐 少许","姜丝 少许","蒜末 少许"],"steps":["瘦牛肉逆纹切细丝或薄片，加料酒、半勺生抽、姜丝和淀粉抓匀腌 15 分钟。","青尖椒洗净去蒂去籽，斜切圈或切丝。","热锅放油烧至八成热，下牛肉大火滑炒至变色盛出。","原锅爆香蒜末，下青尖椒加少许盐煸炒至微起虎皮，倒回牛肉和剩余生抽快炒出锅。"],"tips":["青尖椒先下锅加一点盐干煸出香，能更好激发辣味。"]},{"dishId":"d_braised_chicken","seasonings":["生抽 2 勺","老抽 1 勺","蚝油 1 勺","料酒 1 勺","姜 3 片","蒜 3 瓣","干辣椒 少许"],"steps":["鸡腿肉切块冷水下锅加料酒焯水捞出；香菇切块、土豆切块、青椒切块。","热锅放油爆香姜片、蒜瓣和干辣椒，下鸡块翻炒至表面微焦。","淋入生抽、老抽和蚝油翻炒上色，加香菇、土豆和没过食材的热水。","大火烧开后转中小火加盖焖炖 15 分钟，下青椒收汁 2 分钟出锅。"],"tips":["香菇的菌香配合土豆的淀粉会让焖汁自然浓稠，不必另勾芡。"]},{"dishId":"d_braised_chicken_wings","seasonings":["料酒 1 勺","生抽 2 勺","老抽 1 勺","冰糖 3 粒","姜 3 片","葱段 少许"],"steps":["鸡翅切块或改刀，冷水下锅加料酒、姜片焯水捞出吸干水分。","热锅放油，下鸡翅中小火煎至两面金黄。","放入冰糖炒化上色，加葱段、生抽、老抽和适量热水。","大火烧开后转小火加盖焖煮 15 分钟，开盖大火收汁至油亮挂汁。"],"tips":["鸡翅下锅煎前擦干水，煎时不容易溅油且表皮更香。"]},{"dishId":"d_beer_duck","seasonings":["啤酒 1 听","生抽 2 勺","老抽 1 勺","姜 4 片","蒜 3 瓣","八角 1 颗","桂皮 1 小块"],"steps":["鸭肉切块冷水下锅焯水去腥，捞出沥干；青椒去籽切块。","锅里放少许油，下鸭肉中小火煸炒出多余鸭油，盛出部分鸭油后放姜、蒜、八角和桂皮。","淋生抽和老抽炒匀上色，倒入啤酒没过鸭肉大火烧开。","转中小火加盖焖炖 30 分钟，下青椒块大火收汁 3 分钟即可。"],"tips":["先煸出部分鸭油再用啤酒代替清水焖炖，成菜香而不腻。"]},{"dishId":"d_cumin_lamb","seasonings":["孜然粒 1 勺","辣椒粉 少许","料酒 1 勺","生抽 1 勺","淀粉 少许","盐 少许","白芝麻 少许"],"steps":["羊肉逆纹切薄片，加料酒、生抽、半勺孜然和淀粉抓匀腌 15 分钟。","洋葱切粗丝，青尖椒洗净切斜圈。","热锅放油烧至八成热，下羊肉片大火快速滑炒至变色断生。","倒入洋葱和青尖椒快炒 1 分钟，撒剩余孜然、辣椒粉、盐和白芝麻炒匀出锅。"],"tips":["孜然粒分次放，出锅前撒上的那一半香气最足。"]},{"dishId":"d_steamed_mandarin_fish","seasonings":["料酒 1 勺","蒸鱼豉油 2 勺","姜丝 少许","葱丝 少许"],"steps":["鳜鱼肉洗净擦干，表面抹少许料酒和姜丝腌制 10 分钟。","蒸锅水开后上锅大火蒸 8 分钟，关火焖 2 分钟。","取出倒掉盘底腥水，去掉姜丝，表面铺上新鲜葱丝。","浇上烧热的少许油激出葱香，再沿盘边淋入蒸鱼豉油。"],"tips":["鱼肉厚薄要尽量一致，不要蒸过头才能保持蒜瓣肉的鲜嫩。"]},{"dishId":"d_carp_cabbage","seasonings":["料酒 1 勺","生抽 2 勺","老抽 少许","姜 4 片","蒜 3 瓣","葱段 少许","盐 少许"],"steps":["鲤鱼块洗净擦干，用料酒和少许盐腌 10 分钟；大白菜手撕成块。","热锅放油，将鲤鱼块中小火两面煎黄定型，下姜、蒜和葱段爆香。","加生抽、老抽和足量热水烧开，下入大白菜块。","中小火加盖炖 12 分钟至白菜软烂入味，补少许盐出锅。"],"tips":["大白菜吸饱鱼汤鲜味极好，炖煮时尽量不要反复翻动鱼块。"]},{"dishId":"d_braised_shrimp","seasonings":["料酒 1 勺","生抽 1 勺","白糖 半勺","番茄酱 1 勺","姜丝 少许","葱段 少许"],"steps":["大虾剪去虾须和虾枪，挑出虾线后洗净擦干水分。","热锅放油爆香姜丝和葱段，下大虾中火两面煎至变红。","烹入料酒、生抽、白糖和番茄酱，加少许清水小火焖烧 2 分钟。","转大火收浓酱汁包裹大虾即可出锅。"],"tips":["大虾表面吸干水分下锅煎香，再焖烧更容易挂汁入味。"]},{"dishId":"d_steamed_garlic_shrimp","seasonings":["料酒 少许","生抽 1 勺","蒜末 适量","葱花 少许"],"steps":["虾仁开背去虾线洗净，加几滴料酒抓匀后整齐摆入盘中。","热锅放油小火煸香一半蒜末，关火拌入另一半生蒜末和生抽。","把蒜蓉酱铺在虾仁上，水开后入蒸锅大火蒸 4 分钟。","出锅撒上葱花即可。"],"tips":["虾仁易熟，蒸 4 分钟刚好脆嫩，蒸久容易变老。"]},{"dishId":"d_sizzling_eel","seasonings":["料酒 1 勺","生抽 1 勺","老抽 少许","胡椒粉 少许","淀粉 少许","姜末 少许","蒜末 少许","葱花 少许"],"steps":["黄鳝丝洗净切段，用温水快速烫洗去黏液后沥干。","热锅放少许油，爆香姜末后下鳝丝大火煸炒，烹入料酒、生抽和老抽。","加少许清水烧开，淋水淀粉略勾薄芡收浓，盛入深盘并撒胡椒粉、蒜末和葱花。","另起锅烧少许热油，浇在蒜末葱花上激香即可。"],"tips":["淋油前先在盘中心聚拢蒜末和葱花，热油一浇满盘生香。"]},{"dishId":"d_onion_egg","seasonings":["盐 少许","黑胡椒 少许","生抽 少许"],"steps":["洋葱洗净切丝；鸡蛋打散加少许盐搅匀。","热锅放油先炒香洋葱丝至半透明微甜，盛出备用。","锅里再放少许油，倒入蛋液滑炒凝固，下洋葱丝同炒。","点少许生抽和黑胡椒翻匀即可出锅。"],"tips":["洋葱炒到微软透明时甜味出来，和鸡蛋最搭。"]},{"dishId":"d_zucchini_egg","seasonings":["盐 少许","蒜片 少许","料酒 几滴"],"steps":["西葫芦洗净对半切开，切成均匀薄片；鸡蛋加几滴料酒打散。","热锅放油滑炒鸡蛋至大块盛出。","爆香蒜片后下西葫芦片大火翻炒 1 到 2 分钟至断生，加少许盐。","倒回鸡蛋翻炒均匀出锅。"],"tips":["西葫芦极易出水，大火快炒、盐最后再放最清脆。"]},{"dishId":"d_spinach_egg","seasonings":["盐 少许","蒜末 少许"],"steps":["菠菜洗净切段，沸水焯烫 20 秒去草酸，捞出过凉挤干水；鸡蛋打散。","热锅放油滑炒鸡蛋凝固盛出。","留底油爆香蒜末，下菠菜段快速翻炒半分钟，加少许盐。","倒回鸡蛋大火炒匀即可出锅。"],"tips":["菠菜提前焯水并挤干，既去涩味又不会让炒蛋水汪汪。"]},{"dishId":"d_cabbage_egg_vermicelli","seasonings":["生抽 1 勺","老抽 少许","蚝油 1 勺","盐 少许","蒜末 少许"],"steps":["粉丝提前温水泡软剪短，拌入少许生抽防粘；圆白菜切细丝；鸡蛋打散。","热锅放油炒熟鸡蛋划散盛出，爆香蒜末下圆白菜丝炒软。","倒入粉丝和炒好的鸡蛋，加剩余生抽、老抽和蚝油。","用筷子配合锅铲挑匀翻炒 1 到 2 分钟，补少许盐出锅。"],"tips":["用筷子抖散翻炒粉丝，受热均匀不易糊底结块。"]},{"dishId":"d_scallion_tofu","seasonings":["生抽 1 勺","蚝油 半勺","白糖 少许","盐 少许"],"steps":["豆腐切厚片用厨房纸吸干表面水分；大葱斜切段。","不粘锅烧热放油，下豆腐片中火煎至两面金黄。","放葱段煸出香味，淋入生抽、蚝油、白糖和少许清水调成的碗汁。","加盖小火焖 2 分钟至豆腐吸汁入味，大火收汁出锅。"],"tips":["豆腐表面蘸干水分再进不粘锅煎，一面焦黄定型后再翻面。"]},{"dishId":"d_sour_spicy_potato","seasonings":["陈醋 2 勺","盐 少许","干辣椒 少许","花椒 少许","蒜末 少许"],"steps":["土豆去皮切细丝，清水淘洗两遍洗净淀粉并沥干；青尖椒切细丝。","热锅放油小火炸香花椒后捞出花椒粒，放蒜末和干辣椒爆香。","转大火倒入土豆丝快速翻炒 1 分钟，下青尖椒丝继续快炒。","沿锅边淋入陈醋和少许盐，大火炒匀立即出锅。"],"tips":["土豆丝洗去淀粉且出锅前淋醋，炒出来脆爽不粘锅。"]},{"dishId":"d_disanxian","seasonings":["生抽 2 勺","蚝油 1 勺","老抽 少许","白糖 少许","淀粉 1 勺","蒜末 适量"],"steps":["土豆、茄子去皮切滚刀块，青椒切块；生抽、蚝油、老抽、白糖和淀粉加清水调碗汁。","土豆块和茄子块表面拌少许油，平底锅少油煎至表面金黄熟软（或空气炸锅烤软）。","热锅爆香蒜末，下青椒、土豆和茄子快速翻炒，淋入碗汁大火收浓即可。"],"tips":["茄子提前蒸软或少油煎透再炒，省油又不容易吸油发腻。"]},{"dishId":"d_tiger_pepper","seasonings":["陈醋 1 勺","生抽 1 勺","白糖 少许","盐 少许","蒜末 适量"],"steps":["青尖椒洗净去蒂去籽，用刀背轻拍压扁。","不粘锅不放油先干锅小火烙青尖椒，用铲子按压至两面起焦黄虎皮。","锅里放油和蒜末爆香，加陈醋、生抽、白糖和少许盐快速翻炒 30 秒入味出锅。"],"tips":["先干烙出虎皮再加油和料汁，辣椒省油又入味。"]},{"dishId":"d_drypot_cauliflower","seasonings":["生抽 1 勺","蚝油 1 勺","郫县豆瓣酱 半勺","干辣椒 少许","蒜片 少许","葱段 少许"],"steps":["菜花掰成小朵，淡盐水洗净沥干；沸水焯烫 1 分钟捞出充分控干。","热锅放油爆香蒜片、干辣椒和豆瓣酱。","倒入菜花大火煸炒 2 分钟至边缘微焦黄。","加生抽、蚝油和葱段大火翻炒均匀即可出锅。"],"tips":["菜花焯水后一定要控干再炒，才能煸出干香焦边。"]},{"dishId":"d_stirfry_cauliflower","seasonings":["盐 少许","生抽 少许","蒜片 少许"],"steps":["菜花掰成小朵洗净，沸水焯烫 1 分钟捞出沥水。","热锅放油爆香蒜片，倒入菜花大火翻炒 1 到 2 分钟。","加少许盐和生抽翻炒均匀即可出锅。"],"tips":["菜花茎部剖小一些再焯水，花和梗熟度一致。"]},{"dishId":"d_cold_celtuce","seasonings":["盐 少许","生抽 1 勺","陈醋 1 勺","蒜末 少许","香油 几滴"],"steps":["莴笋削去厚皮切细丝，加少许盐拌匀腌 5 分钟，挤去多余水分。","放入蒜末、生抽、陈醋和少许油拌匀即可装盘。"],"tips":["盐腌杀水后再拌，莴笋丝更加爽脆入味。"]},{"dishId":"d_cold_enoki","seasonings":["蒜末 适量","生抽 1 勺","陈醋 1 勺","盐 少许","葱花 少许"],"steps":["金针菇切去根部撕散洗净，沸水煮 1 分钟至熟透捞出过凉，挤干水分。","将金针菇放入大碗，撒蒜末和葱花，浇少许热油激香。","加生抽、陈醋和少许盐拌匀即可食用。"],"tips":["金针菇煮熟后挤干水，调料才不会被稀释。"]},{"dishId":"d_cold_youmaicai","seasonings":["蒜末 适量","生抽 1 勺","陈醋 半勺","盐 少许"],"steps":["油麦菜洗净切段，沸水加少许盐焯烫 20 秒立刻捞出过凉沥水。","把油麦菜码入盘中，铺上蒜末淋少许热油。","加生抽和陈醋拌匀即可。"],"tips":["过凉白开后再拌，油麦菜颜色翠绿不发暗。"]},{"dishId":"d_pine_nut_corn","seasonings":["盐 少许","白糖 少许","淀粉 少许"],"steps":["鲜玉米剥粒洗净，胡萝卜和黄瓜切同样大小的玉米粒状小丁。","松子仁干锅小火焙香盛出；玉米粒和胡萝卜丁沸水焯 1 分钟捞出。","热锅放少许油，下玉米粒、胡萝卜丁和黄瓜丁翻炒均匀，加盐、少许白糖和薄水淀粉收亮。","关火前倒入松子仁快速兜匀出锅。"],"tips":["松子仁小火干焙出香且最后再放，吃起来最酥香。"]},{"dishId":"d_eggplant_potato","seasonings":["生抽 2 勺","老抽 半勺","蚝油 1 勺","盐 少许","蒜末 适量","葱花 少许"],"steps":["土豆去皮切滚刀块；茄子洗净手撕或切长条。","热锅放油爆香蒜末，下土豆块中小火煸炒 2 分钟，再下茄子炒软。","加生抽、老抽、蚝油和半碗热水，盖盖中小火焖炖 8 分钟至土豆绵软。","加少许盐大火收浓汤汁，撒葱花出锅。"],"tips":["手撕茄子断面大，炖煮时更容易吸汤软烂。"]},{"dishId":"d_garlic_celery","seasonings":["蒜蓉 适量","盐 少许","生抽 少许"],"steps":["芹菜摘去老叶洗净斜切段，沸水焯烫 30 秒捞出过凉沥干。","热锅放油爆香蒜蓉，倒入芹菜段大火快速翻炒 1 分钟。","加少许盐和生抽炒匀即可出锅。"],"tips":["芹菜斜切并快焯过凉，炒出来色泽鲜亮又脆嫩。"]},{"dishId":"d_yuxiang_eggplant","seasonings":["生抽 2 勺","陈醋 2 勺","白糖 1 勺","郫县豆瓣酱 1 勺","淀粉 1 勺","姜末 少许","蒜末 适量"],"steps":["茄子切条上锅大火蒸 6 分钟至软；青椒去籽切丝；生抽、陈醋、白糖、淀粉和清水调成鱼香汁。","热锅放油小火炒香豆瓣酱、姜末和蒜末，下青椒丝炒匀。","倒入蒸软的茄条轻轻翻炒，淋入鱼香汁大火收浓出锅。"],"tips":["茄子先蒸熟再进锅裹汁，能大大减少用油量。"]},{"dishId":"d_steamed_eggplant","seasonings":["蒜蓉 适量","生抽 1 勺","陈醋 少许","葱花 少许"],"steps":["茄子洗净对半切开，放入蒸锅水开后大火蒸 10 分钟至软熟。","晾至不烫手撕成长条码盘，倒掉盘里多余蒸水。","热锅放少许油小火把蒜蓉炒香，加生抽和几滴陈醋调匀浇在茄子上，撒葱花即可。"],"tips":["清蒸茄子本身甜嫩，少放生抽配蒜蓉和醋就很开胃。"]},{"dishId":"d_potato_carrot","seasonings":["盐 少许","生抽 少许","蒜末 少许","葱花 少许"],"steps":["土豆和胡萝卜分别去皮切丝或薄片，土豆丝洗去淀粉沥干。","热锅放油爆香蒜末，先下胡萝卜翻炒 1 分钟至出红油色。","倒入土豆丝大火快炒 2 分钟至熟软，加盐和少许生抽炒匀，撒葱花出锅。"],"tips":["胡萝卜先过油炒一下，营养更好吸收且味道更甜。"]},{"dishId":"d_oyster_three_mushrooms","seasonings":["蚝油 1 勺","生抽 1 勺","老抽 少许","蒜末 少许","葱花 少许"],"steps":["香菇切片、杏鲍菇切片、平菇撕条，一起沸水焯 1 分钟捞出挤干水。","热锅放油爆香蒜末，倒入三种菌菇大火翻炒出香气。","加蚝油、生抽和老抽炒匀收汁，撒上葱花即可出锅。"],"tips":["菌菇先焯水挤干，下锅后才能快速炒干水汽激出鲜香。"]},{"dishId":"d_chive_mung_sprouts","seasonings":["盐 少许","生抽 少许"],"steps":["绿豆芽洗净沥干水分；韭菜择洗干净切段。","热锅放油大火烧热，先下绿豆芽快速翻炒 1 分钟至半软。","倒入韭菜段，加少许盐和生抽大火炒匀约 20 秒立即出锅。"],"tips":["先下豆芽后下韭菜，出锅时豆芽脆嫩、韭菜翠绿。"]},{"dishId":"d_bittermelon_ribs_soup","seasonings":["料酒 1 勺","姜 3 片","盐 少许"],"steps":["猪小排冷水下锅加料酒、姜片焯水，捞出冲净浮沫；苦瓜剖开挖净白瓤切厚块。","排骨入锅加足量清水和姜片，大火烧开后转小火炖 35 分钟。","放入苦瓜块继续中火炖 10 分钟至苦瓜软熟。","加少许盐调味即可出锅。"],"tips":["苦瓜白瓤刮干净再最后下锅炖 10 分钟，汤清苦回甘。"]},{"dishId":"d_tomato_beef_egg_soup","seasonings":["料酒 少许","生抽 1 勺","淀粉 少许","盐 少许","白胡椒粉 少许","葱花 少许"],"steps":["瘦牛肉切薄片或末，加料酒、半勺生抽和淀粉抓匀；番茄切小块；鸡蛋打散。","热锅放少许油下番茄炒出浓汁，加足量清水烧开煮 2 分钟。","调小火逐片下入牛肉片煮至变色熟透，加剩半勺生抽、盐和白胡椒粉。","转圈淋入蛋液待蛋花浮起即关火，撒葱花出锅。"],"tips":["牛肉切片抓淀粉后在水微沸时下锅，滑嫩不发硬。"]},{"dishId":"d_cucumber_century_egg_soup","seasonings":["姜丝 少许","盐 少许","白胡椒粉 少许","葱花 少许"],"steps":["黄瓜洗净切薄片；皮蛋剥壳切小块。","热锅放少许油爆香姜丝，下皮蛋块中火略煎 30 秒。","冲入足量开水大火滚煮 3 分钟至汤色乳白。","下入黄瓜片煮 1 分钟，加盐和白胡椒粉、葱花出锅。"],"tips":["皮蛋略煎后冲入开水滚煮，能迅速煮出奶白鲜汤。"]},{"dishId":"d_meatball_soup","seasonings":["生抽 1 勺","料酒 1 勺","淀粉 1 勺","姜末 少许","盐 少许","白胡椒粉 少许","葱花 少许"],"steps":["瘦猪肉剁成细腻肉馅，加姜末、料酒、生抽、淀粉、少许盐和少量清水顺时针搅打上劲。","大白菜洗净撕成小片；锅里加清水烧至锅底冒小泡但未大沸。","调最小火用手虎口挤出肉丸逐个下锅，待丸子全部浮起后转中火放入白菜。","煮 3 分钟至白菜软熟，加盐、白胡椒粉、少许油和葱花出锅。"],"tips":["水微热不滚沸时下肉丸，丸子才不会被沸水冲散。"]},{"dishId":"d_borscht","seasonings":["料酒 1 勺","生抽 1 勺","番茄酱 2 勺","盐 少许","黑胡椒 少许","香叶 1 片"],"steps":["瘦牛肉切块冷水加料酒焯水捞出；番茄、土豆、胡萝卜切块，圆白菜撕片，洋葱切碎。","热锅放少许油炒软洋葱碎，下番茄块和番茄酱炒出浓红汁，加牛肉和香叶翻炒。","倒入足量热水，大火烧开后转小火加盖炖 40 分钟。","放入土豆和胡萝卜炖 15 分钟，最后下圆白菜煮 5 分钟，加生抽、盐和黑胡椒出锅。"],"tips":["圆白菜最后下锅，能保留清甜口感又不至于炖太烂。"]},{"dishId":"d_enoki_soup","seasonings":["盐 少许","白胡椒粉 少许","葱花 少许","香油 几滴"],"steps":["金针菇切去根部撕散清洗干净。","热锅放少许油爆香葱白，倒入清水大火烧开。","下入金针菇中火煮 2 分钟至熟透。","加少许盐和白胡椒粉，撒葱花、滴几滴香油即可。"],"tips":["金针菇耐煮但不用煮过久，2 分钟刚好爽脆鲜美。"]},{"dishId":"d_yellow_catfish_tofu_soup","seasonings":["料酒 1 勺","姜 4 片","葱 2 段","盐 少许","白胡椒粉 少许"],"steps":["黄颡鱼肉块洗净吸干表面水分，豆腐切小块。","热锅放少许油下姜片，将鱼块中小火两面煎黄，烹入料酒。","冲入足量开水大火滚煮 8 到 10 分钟至汤呈奶白色。","放入豆腐块中火再煮 5 分钟，加盐、白胡椒粉和葱段出锅。"],"tips":["鱼肉提前吸干水再煎，鱼皮不容易粘锅破皮。"]},{"dishId":"d_white_radish_soup","seasonings":["盐 少许","白胡椒粉 少许","葱花 少许","香油 几滴"],"steps":["白萝卜洗净去皮，切或擦成均匀细丝。","热锅放少许油，下白萝卜丝中小火翻炒 1 分钟至微软出甜汁。","倒入清水大火烧开后转中火煮 5 分钟至萝卜丝透明。","加少许盐和白胡椒粉，撒葱花和几滴香油即可。"],"tips":["萝卜丝用少许油略炒再加水煮，汤底带一点点甘润奶白。"]},{"dishId":"d_rice_porridge","seasonings":[],"steps":["大米淘洗干净，提前用清水浸泡 15 分钟。","大米连水入锅，补足清水大火烧开后转小火。","保持微沸熬煮 25 到 30 分钟，不时搅动至米粒开花粘稠。"],"tips":["熬粥时半掩锅盖并调小火，可以防止米汤溢锅。"]},{"dishId":"d_red_bean_rice","seasonings":[],"steps":["红豆洗净提前清水浸泡 3 小时以上，至豆粒吸饱水膨大。","大米淘洗干净，与泡好的红豆一起倒入电饭煲。","加略多于平时煮饭的清水，煮熟跳档后再焖 10 分钟。"],"tips":["红豆提前泡透，才能和大米同时煮到软烂。"]},{"dishId":"d_pasta","seasonings":["盐 少许","黑胡椒 少许"],"steps":["深锅加足量清水烧开，加少许盐，散开放入意大利面。","保持滚沸煮 8 到 10 分钟至面条柔韧无硬芯。","捞出沥水，撒少许黑胡椒拌匀即可。"],"tips":["按包装建议时间少煮 1 分钟尝一下软硬，口感更筋道。"]},{"dishId":"d_rice_noodle_soup","seasonings":["盐 少许","生抽 1 勺","葱花 少许","胡椒粉 少许"],"steps":["干米粉提前用温水泡软，或冷水下锅煮至软透后捞出过凉水。","锅中另烧清水，加盐、生抽和胡椒粉煮开作清汤。","放入米粉煮 1 分钟，撒葱花盛出即可。"],"tips":["干米粉提前泡软后再煮，既省火又不容易外烂内硬。"]},{"dishId":"d_steamed_taro","seasonings":[],"steps":["芋头洗净泥沙，戴手套削去外皮后切大块。","平铺在盘中，蒸锅水开后大火蒸 20 分钟左右。","筷子扎入最厚处没有硬芯即可取出。"],"tips":["蒸熟的芋头直接吃自带粉糯清香，无需蘸糖或盐。"]},{"dishId":"d_laobing","seasonings":[],"steps":["平底干锅直接小火烧热，放入成品烙饼。","两面各干烙 1 到 2 分钟，至外皮恢复微脆热透。","取出切成方便入口的块状装盘。"],"tips":["干锅小火复热比微波炉加热更能保持外酥里软。"]},{"dishId":"d_scrambled_egg","seasonings":["盐 少许","料酒 几滴","葱花 少许"],"steps":["鸡蛋磕入碗中，加少许盐和几滴料酒充分打散。","不粘锅烧热放油，油温微热后倒入蛋液。","边缘凝固后用锅铲轻轻推炒成大块，撒葱花即刻出锅。"],"tips":["油温不要太高、用推炒代替猛翻，鸡蛋更嫩滑。"]},{"dishId":"d_tofu_pudding","seasonings":["生抽 少许","葱花 少许","榨菜碎 少许"],"steps":["老豆腐脑连碗放入蒸锅，水开后中火蒸 5 分钟热透。","取出后沥去表面渗出的多余水分。","淋少许生抽，撒上葱花和榨菜碎即可。"],"tips":["蒸热后撇掉碗里多余的水，调味不容易变淡。"]},{"dishId":"d_boiled_chicken_breast","seasonings":["料酒 1 勺","姜 3 片","葱 2 段","盐 少许","黑胡椒 少许"],"steps":["鸡胸肉洗净对半片薄，冷水下锅加姜片、葱段、料酒。","大火煮开后撇去浮沫，转小火加盖煮 6 到 8 分钟。","关火再焖 5 分钟捞出，晾凉切片撒少许黑胡椒和盐。"],"tips":["关火后利用余温焖熟再切，鸡胸肉嫩滑不柴，少盐也香。"]}]</script>
   <script type="module">
 'use strict';
@@ -3736,8 +4024,12 @@ function buildFamilyRequest(members, family, seed, data, config, season) {
 /** 不属于四个步骤、任何时候都能打开的页面。 */
 const EXTRA_PAGES = Object.freeze(['settings', 'members', 'backup', 'appearance', 'references']);
 
-/** 决定显示哪一页：EXTRA_PAGES 原样返回，其余交给 resolveStep。 */
+/** 决定实际显示哪一步：lookup 与 EXTRA_PAGES 原样返回，其余交给 resolveStep。 */
 function resolveRoute(requested, member, config) {
+  // 热量速查页任何时候都可直达，且不属于设置的二级页面（不放到 EXTRA_PAGES 以免高亮“设置”）。
+  if (requested === 'lookup') {
+    return 'lookup';
+  }
   // 成员页等独立页面不受步骤进度限制，任何时候都可以直接进入。
   if (typeof requested === 'string' && EXTRA_PAGES.includes(requested)) {
     return requested;
@@ -3747,8 +4039,8 @@ function resolveRoute(requested, member, config) {
 
 // M10a（spec §12.5）：以下为空函数骨架，由 Gemini 实现；名字和导出不要改。
 
-/** 底部标签栏的四个标签。 */
-const TABS = Object.freeze(['targets', 'meals', 'plan', 'settings']);
+/** 底部标签栏的五个标签。 */
+const TABS = Object.freeze(['targets', 'meals', 'plan', 'lookup', 'settings']);
 
 /** 返回路由所属的底部标签：设置及其二级页面统一归入 'settings'，其余原样返回。 */
 function tabOf(route) {
@@ -4137,6 +4429,7 @@ const TEXT = deepFreeze({
     plan: '配餐',
     targets: '目标',
     meals: '三餐',
+    lookup: '速查',
     settings: '设置',
   },
 
@@ -4298,6 +4591,34 @@ const TEXT = deepFreeze({
     done: '做完了，关闭',
     creditTitle: '做法来源',
     credit: '做法参考开源菜谱 HowToCook（GitHub 上的 Anduin2017/HowToCook，Unlicense 许可）整理改写；用料克数按你的配餐计算。',
+  },
+
+  // M15a：热量速查（spec §20.5）
+  lookup: {
+    title: '热量速查',
+    intro: '查食材和菜的热量与营养素，不用先配餐。',
+    guideLink: '查热量 ›',
+    searchLabel: '搜索食材或菜名',
+    placeholder: '比如：鸡胸、番茄炒蛋',
+    kindsLabel: '只看',
+    kinds: { all: '全部', food: '食材', dish: '菜' },
+    foodTag: '食材',
+    dishTags: { staple: '主食', protein: '高蛋白', dairy: '奶和豆浆', meat: '荤菜', veg: '素菜', soup: '汤', fruit: '水果', nut: '坚果' },
+    emptyHint: '输入食材或菜的名字，比如“鸡胸”。',
+    noResult: (q) => `没有找到“${q}”，换个说法试试。`,
+    moreHint: (n) => `只显示前 ${n} 条，输入得具体一点可以缩小范围。`,
+    amountText: (unit, n) => (unit === 'serving' ? `${n} 份` : `${n} 克`),
+    rowKcal: (amountText, kcal) => `${amountText} ${kcal} 千卡`,
+    amountLabel: { g: '克数', serving: '份数' },
+    unit: { g: '克', serving: '份' },
+    amountError: { g: '请输入 1 到 2000 之间的克数。', serving: '请输入 0.1 到 10 之间的份数。' },
+    kcalValue: (n) => `${n} 千卡`,
+    macro: { protein: '蛋白质', fat: '脂肪', carb: '碳水', fiber: '膳食纤维' },
+    gramValue: (n) => `${n} 克`,
+    noValue: '—',
+    share: (pct) => `约占今日热量目标 ${pct}%`,
+    ingredients: '用料',
+    edibleNote: (pct) => `按可食部分计算（可食部 ${pct}%，指去皮、去核、去骨后的部分）。`,
   },
 
   // M12b-2：季节与饮食提示（spec §15.8.8）
@@ -5440,6 +5761,9 @@ function watchForUpdates({ container, doc, onReady, reload }) {
         notifyReady();
       }
 
+      // 页面开始监听前新版本可能已在下载，updatefound 已错过，直接跟住它（spec §18.5 M14a-2）。
+      watchInstalling(reg.installing);
+
       reg.addEventListener('updatefound', () => {
         watchInstalling(reg.installing);
       });
@@ -5636,6 +5960,11 @@ function iconTabMeals() {
   );
 }
 
+/** 底部标签栏：速查（放大镜，22px）。 */
+function iconTabLookup() {
+  return makeSvg('<circle cx="11" cy="11" r="7"/><path d="M20 20l-4.2-4.2"/>', { size: 22 });
+}
+
 /** 底部标签栏：设置（齿轮，22px）。 */
 function iconTabSettings() {
   return makeSvg(
@@ -5698,7 +6027,7 @@ function iconChevronRight() {
 function iconChevronLeft() {
   return makeSvg('<path d="M15 6l-6 6 6 6"/>', { size: 18, className: 'back-link-icon' });
 }
-return { iconTabPlan, iconTabTargets, iconTabMeals, iconTabSettings, iconPin, iconRefresh, iconTrash, iconLock, iconChevronDown, iconCheck, iconChevronRight, iconChevronLeft };
+return { iconTabPlan, iconTabTargets, iconTabMeals, iconTabLookup, iconTabSettings, iconPin, iconRefresh, iconTrash, iconLock, iconChevronDown, iconCheck, iconChevronRight, iconChevronLeft };
 })();
 
 const __m18 = (() => {
@@ -13954,6 +14283,626 @@ return { render };
 })();
 
 const __m36 = (() => {
+// M15a：热量速查（spec §20.3）。
+// 纯函数：不碰 DOM、不读写存储、不修改入参；配置由参数传入。
+const { calcTargets } = __m1;
+const { indexFoods, dishNutrition, portionFactor } = __m21;
+const { foodDisplayName } = __m23;
+const { TEXT } = __m7;
+
+/** 筛选范围。 */
+const LOOKUP_KINDS = Object.freeze(['all', 'food', 'dish']);
+/** 单次最多返回条目数。 */
+const LOOKUP_LIMIT = 50;
+/** 快捷份量按钮。 */
+const AMOUNT_PRESETS = Object.freeze({
+  g: Object.freeze([50, 100, 150, 200]),
+  serving: Object.freeze([0.5, 1, 1.5, 2]),
+});
+/** 份量允许范围（闭区间）。 */
+const AMOUNT_RANGE = Object.freeze({
+  g: Object.freeze([1, 2000]),
+  serving: Object.freeze([0.1, 10]),
+});
+
+/** 克数/营养素取整：小于 10 保留 1 位小数，否则四舍五入取整（与配餐页一致）。 */
+function roundNutrient(x) {
+  return x < 10 ? Math.round(x * 10) / 10 : Math.round(x);
+}
+
+/** 规整查询串：非字符串返回空串，否则去掉所有空白并转小写。 */
+function normalizeQuery(text) {
+  if (typeof text !== 'string') {
+    return '';
+  }
+  return text.replace(/\s+/g, '').toLowerCase();
+}
+
+/** 计算匹配名次：完全相同 0，开头 1，包含 2，不匹配 -1。 */
+function matchRank(normalizedText, query) {
+  if (!normalizedText) {
+    return -1;
+  }
+  if (normalizedText === query) {
+    return 0;
+  }
+  if (normalizedText.startsWith(query)) {
+    return 1;
+  }
+  if (normalizedText.includes(query)) {
+    return 2;
+  }
+  return -1;
+}
+
+function isFiniteNonNeg(val) {
+  return typeof val === 'number' && Number.isFinite(val) && val >= 0;
+}
+
+function hasValidFoodNutrients(food) {
+  if (!food || typeof food !== 'object' || !food.per100g || typeof food.per100g !== 'object') {
+    return false;
+  }
+  const p = food.per100g;
+  return (
+    isFiniteNonNeg(p.kcal) &&
+    isFiniteNonNeg(p.protein) &&
+    isFiniteNonNeg(p.fat) &&
+    isFiniteNonNeg(p.carb)
+  );
+}
+
+/**
+ * 在食材与菜谱中搜索关键字。
+ * 排序规则：匹配名次（小在前）→ 显示名字符数（短在前）→ 食材在菜前 → 原顺序。
+ */
+function searchLookup(query, data, kind = 'all') {
+  const q = normalizeQuery(query);
+  if (!q) {
+    return { total: 0, items: [] };
+  }
+
+  const resolvedKind = LOOKUP_KINDS.includes(kind) ? kind : 'all';
+  const includeFood = resolvedKind === 'all' || resolvedKind === 'food';
+  const includeDish = resolvedKind === 'all' || resolvedKind === 'dish';
+
+  const matches = [];
+
+  if (includeFood && Array.isArray(data?.foods)) {
+    for (let i = 0; i < data.foods.length; i++) {
+      const food = data.foods[i];
+      if (!food || typeof food !== 'object') {
+        continue;
+      }
+      // 跳过缺少有效热量的食材，避免详情页无法计算。
+      if (typeof food.per100g?.kcal !== 'number' || !Number.isFinite(food.per100g.kcal)) {
+        continue;
+      }
+      const displayName = foodDisplayName(food);
+      const rDisplay = matchRank(normalizeQuery(displayName), q);
+      const rRaw = matchRank(normalizeQuery(food.name), q);
+
+      // 显示名与原名各自比对，取更好的名次。
+      let rank = -1;
+      if (rDisplay >= 0 && rRaw >= 0) {
+        rank = Math.min(rDisplay, rRaw);
+      } else {
+        rank = rDisplay >= 0 ? rDisplay : rRaw;
+      }
+      if (rank < 0) {
+        continue;
+      }
+
+      matches.push({
+        rank,
+        len: Array.from(displayName).length,
+        group: 0,
+        order: i,
+        item: {
+          kind: 'food',
+          id: food.id,
+          name: displayName,
+          category: null,
+          unit: 'g',
+        },
+      });
+    }
+  }
+
+  if (includeDish && Array.isArray(data?.dishes)) {
+    for (let i = 0; i < data.dishes.length; i++) {
+      const dish = data.dishes[i];
+      if (!dish || typeof dish !== 'object' || typeof dish.name !== 'string') {
+        continue;
+      }
+      const rank = matchRank(normalizeQuery(dish.name), q);
+      if (rank < 0) {
+        continue;
+      }
+
+      matches.push({
+        rank,
+        len: Array.from(dish.name).length,
+        group: 1,
+        order: i,
+        item: {
+          kind: 'dish',
+          id: dish.id,
+          name: dish.name,
+          category: dish.category,
+          unit: dish.portionUnit,
+        },
+      });
+    }
+  }
+
+  matches.sort((a, b) => {
+    if (a.rank !== b.rank) return a.rank - b.rank;
+    if (a.len !== b.len) return a.len - b.len;
+    if (a.group !== b.group) return a.group - b.group;
+    return a.order - b.order;
+  });
+
+  return {
+    total: matches.length,
+    items: matches.slice(0, LOOKUP_LIMIT).map((m) => m.item),
+  };
+}
+
+/** 按单位给出默认份量：份为 1，其余按克给 100。 */
+function defaultAmount(unit) {
+  return unit === 'serving' ? 1 : 100;
+}
+
+/** 解析并校验份量输入，不合法或越界返回 null。 */
+function parseAmount(text, unit) {
+  if (unit !== 'g' && unit !== 'serving') {
+    return null;
+  }
+
+  let num;
+  if (typeof text === 'number') {
+    num = text;
+  } else if (typeof text === 'string') {
+    const trimmed = text.trim();
+    if (!trimmed) {
+      return null;
+    }
+    num = Number(trimmed);
+  } else {
+    return null;
+  }
+
+  if (!Number.isFinite(num)) {
+    return null;
+  }
+
+  const [min, max] = AMOUNT_RANGE[unit];
+  if (num < min || num > max) {
+    return null;
+  }
+  return num;
+}
+
+/**
+ * 计算单条食材或菜谱在指定份量下的营养与用料详情。
+ * 菜品复用 core 的 dishNutrition 与 portionFactor，确保与配餐页口径完全一致。
+ */
+function lookupDetail(entry, amount, data, config) {
+  if (!entry || typeof entry !== 'object') {
+    return null;
+  }
+  if (typeof amount !== 'number' || !Number.isFinite(amount) || amount <= 0) {
+    return null;
+  }
+
+  if (entry.kind === 'food') {
+    const food = Array.isArray(data?.foods) ? data.foods.find((f) => f && f.id === entry.id) : null;
+    if (!hasValidFoodNutrients(food)) {
+      return null;
+    }
+    const ratio = amount / 100;
+    const p = food.per100g;
+    const fiber =
+      p.fiber === null || p.fiber === undefined
+        ? null
+        : roundNutrient(p.fiber * ratio);
+    const ediblePct =
+      typeof food.edible === 'number' && Number.isFinite(food.edible) && food.edible < 100
+        ? food.edible
+        : null;
+
+    return {
+      kind: 'food',
+      id: food.id,
+      name: foodDisplayName(food),
+      unit: 'g',
+      amount,
+      nutrients: {
+        kcal: Math.round(p.kcal * ratio),
+        protein: roundNutrient(p.protein * ratio),
+        fat: roundNutrient(p.fat * ratio),
+        carb: roundNutrient(p.carb * ratio),
+        fiber,
+      },
+      ingredients: null,
+      ediblePct,
+    };
+  }
+
+  if (entry.kind === 'dish') {
+    const dish = Array.isArray(data?.dishes) ? data.dishes.find((d) => d && d.id === entry.id) : null;
+    if (!dish) {
+      return null;
+    }
+    const foodIndex = indexFoods(data.foods);
+    const n = dishNutrition(dish, amount, foodIndex, config);
+    const factor = portionFactor(dish, amount);
+
+    const ingredients = dish.ingredients.map((ing) => ({
+      name: foodDisplayName(foodIndex.get(ing.foodId)),
+      grams: roundNutrient(ing.grams * factor),
+    }));
+    if (dish.oilG > 0) {
+      ingredients.push({ name: TEXT.plan.oil, grams: roundNutrient(dish.oilG * factor) });
+    }
+    if (dish.sugarG > 0) {
+      ingredients.push({ name: TEXT.plan.sugar, grams: roundNutrient(dish.sugarG * factor) });
+    }
+
+    return {
+      kind: 'dish',
+      id: dish.id,
+      name: dish.name,
+      unit: dish.portionUnit,
+      amount,
+      nutrients: {
+        kcal: Math.round(n.kcal),
+        protein: roundNutrient(n.protein),
+        fat: roundNutrient(n.fat),
+        carb: roundNutrient(n.carb),
+        fiber: roundNutrient(n.fiber),
+      },
+      ingredients,
+      ediblePct: null,
+    };
+  }
+
+  return null;
+}
+
+/**
+ * 计算热量占当前成员全天目标的百分比（四舍五入）。
+ * 成员未填完信息导致 calcTargets 抛错时返回 null。
+ */
+function kcalShare(kcal, member, config) {
+  if (typeof kcal !== 'number' || !Number.isFinite(kcal)) {
+    return null;
+  }
+  let target;
+  try {
+    target = calcTargets(member, config).kcal;
+  } catch {
+    return null;
+  }
+  if (typeof target !== 'number' || !Number.isFinite(target) || target <= 0) {
+    return null;
+  }
+  return Math.round((kcal / target) * 100);
+}
+return { LOOKUP_KINDS, LOOKUP_LIMIT, AMOUNT_PRESETS, AMOUNT_RANGE, normalizeQuery, searchLookup, defaultAmount, parseAmount, lookupDetail, kcalShare };
+})();
+
+const __m37 = (() => {
+// M15a：热量速查页（spec §20.4，design.md §5.13）。
+// 搜索框与筛选按钮只建一次，输入时仅局部重画结果区，避免输入法与焦点被打断。
+const { LOOKUP_KINDS, LOOKUP_LIMIT, AMOUNT_PRESETS, searchLookup, defaultAmount, parseAmount, lookupDetail, kcalShare } = __m36;
+const { TEXT } = __m7;
+const { el, clear } = __m16;
+
+const MACRO_KEYS = ['protein', 'fat', 'carb', 'fiber'];
+
+/** 生成列表条目的唯一键，避免食材与菜品 id 意外同名时冲突。 */
+function entryKey(item) {
+  return `${item.kind}:${item.id}`;
+}
+
+/**
+ * 渲染热量速查页。
+ * @param {HTMLElement} container
+ * @param {object} ctx
+ */
+function render(container, ctx) {
+  const L = TEXT.lookup;
+
+  // 页面局部状态：不写回存档，离开页面即清空。
+  let query = '';
+  let kind = 'all';
+  let expandedKey = null;
+  let amountText = '';
+
+  const searchInput = el('input', {
+    type: 'search',
+    id: 'lookup-q',
+    className: 'lookup-input',
+    placeholder: L.placeholder,
+    autocomplete: 'off',
+    enterkeyhint: 'search',
+  });
+
+  const kindButtons = new Map();
+  const kindGroup = el(
+    'div',
+    { className: 'lookup-kinds', role: 'group', 'aria-label': L.kindsLabel },
+    LOOKUP_KINDS.map((k) => {
+      const btn = el('button', {
+        type: 'button',
+        className: 'lookup-kind',
+        text: L.kinds[k],
+        'aria-pressed': k === kind ? 'true' : 'false',
+        on: {
+          click: () => {
+            if (kind === k) {
+              return;
+            }
+            kind = k;
+            expandedKey = null;
+            amountText = '';
+            for (const [key, b] of kindButtons) {
+              b.setAttribute('aria-pressed', key === kind ? 'true' : 'false');
+            }
+            renderResults();
+          },
+        },
+      });
+      kindButtons.set(k, btn);
+      return btn;
+    })
+  );
+
+  const resultsEl = el('div', { className: 'lookup-results', 'aria-live': 'polite' });
+
+  /** 构建展开后的详情面板（内部份量输入框常驻，只更新结果区以免输入失焦）。 */
+  function buildDetail(item) {
+    const unit = item.unit;
+    const presets = AMOUNT_PRESETS[unit];
+    const presetButtons = [];
+
+    const amountInput = el('input', {
+      type: 'text',
+      inputmode: 'decimal',
+      className: 'lookup-amount num',
+      'aria-label': L.amountLabel[unit],
+      value: amountText,
+    });
+
+    const detailBody = el('div', { className: 'lookup-detail-body' });
+
+    function updateDetailBody() {
+      const parsed = parseAmount(amountText, unit);
+      for (const { val, btn } of presetButtons) {
+        btn.setAttribute('aria-pressed', parsed === val ? 'true' : 'false');
+      }
+
+      clear(detailBody);
+      if (parsed === null) {
+        detailBody.append(
+          el('p', { className: 'field-error lookup-amount-error', text: L.amountError[unit] })
+        );
+        return;
+      }
+
+      const detail = lookupDetail(item, parsed, ctx.data, ctx.data.config);
+      if (!detail) {
+        return;
+      }
+
+      detailBody.append(
+        el('p', { className: 'lookup-kcal num', text: L.kcalValue(detail.nutrients.kcal) })
+      );
+
+      detailBody.append(
+        el(
+          'dl',
+          { className: 'lookup-macros' },
+          MACRO_KEYS.map((mKey) => {
+            const val = detail.nutrients[mKey];
+            return el(
+              'div',
+              { className: 'lookup-macro-cell' },
+              el('dt', { className: 'lookup-macro-name', text: L.macro[mKey] }),
+              el('dd', {
+                className: 'lookup-macro-val num',
+                text: val === null ? L.noValue : L.gramValue(val),
+              })
+            );
+          })
+        )
+      );
+
+      const share = kcalShare(detail.nutrients.kcal, ctx.member, ctx.data.config);
+      if (share !== null) {
+        detailBody.append(el('p', { className: 'lookup-share num', text: L.share(share) }));
+      }
+
+      if (detail.ingredients && detail.ingredients.length > 0) {
+        const ingLine = detail.ingredients
+          .map((ing) => `${ing.name} ${L.gramValue(ing.grams)}`)
+          .join(TEXT.plan.listSeparator);
+        detailBody.append(
+          el(
+            'div',
+            { className: 'lookup-ingredients' },
+            el('p', { className: 'lookup-ingredients-title', text: L.ingredients }),
+            el('p', { className: 'lookup-ingredients-text', text: ingLine })
+          )
+        );
+      }
+
+      if (detail.ediblePct !== null) {
+        detailBody.append(
+          el('p', { className: 'lookup-edible', text: L.edibleNote(detail.ediblePct) })
+        );
+      }
+    }
+
+    for (const val of presets) {
+      const btn = el('button', {
+        type: 'button',
+        className: 'lookup-preset num',
+        text: L.amountText(unit, val),
+        'aria-pressed': 'false',
+        on: {
+          click: () => {
+            amountText = String(val);
+            amountInput.value = amountText;
+            updateDetailBody();
+          },
+        },
+      });
+      presetButtons.push({ val, btn });
+    }
+
+    amountInput.addEventListener('input', () => {
+      amountText = amountInput.value;
+      updateDetailBody();
+    });
+
+    const controls = el(
+      'div',
+      { className: 'lookup-controls' },
+      el(
+        'div',
+        { className: 'lookup-presets' },
+        presetButtons.map((p) => p.btn)
+      ),
+      el(
+        'div',
+        { className: 'lookup-amount-wrap' },
+        amountInput,
+        el('span', { className: 'lookup-unit', text: L.unit[unit] })
+      )
+    );
+
+    updateDetailBody();
+    return el('div', { id: 'lookup-detail', className: 'lookup-detail' }, controls, detailBody);
+  }
+
+  // 重画结果列表会替换按钮节点，点开或收起后把焦点放回同一条，避免键盘或读屏焦点落回页面顶部。
+  function focusRow(key) {
+    for (const btn of resultsEl.querySelectorAll('.lookup-row')) {
+      if (btn.dataset.key === key) {
+        btn.focus({ preventScroll: true });
+        return;
+      }
+    }
+  }
+
+  /** 仅重画结果列表与详情区，保持上方搜索框和筛选按钮不动。 */
+  function renderResults() {
+    clear(resultsEl);
+    const trimmed = query.trim();
+    if (!trimmed) {
+      resultsEl.append(el('p', { className: 'lookup-empty', text: L.emptyHint }));
+      return;
+    }
+
+    const { total, items } = searchLookup(query, ctx.data, kind);
+    if (items.length === 0) {
+      resultsEl.append(el('p', { className: 'lookup-empty', text: L.noResult(trimmed) }));
+      return;
+    }
+
+    const list = el(
+      'ul',
+      { className: 'grouped-list lookup-list' },
+      items.map((item) => {
+        const key = entryKey(item);
+        const isExpanded = expandedKey === key;
+        const defAmt = defaultAmount(item.unit);
+        const defDetail = lookupDetail(item, defAmt, ctx.data, ctx.data.config);
+        const kcalText = defDetail
+          ? L.rowKcal(L.amountText(item.unit, defAmt), defDetail.nutrients.kcal)
+          : '';
+        const tagText = item.kind === 'food' ? L.foodTag : L.dishTags[item.category] ?? '';
+
+        const rowBtn = el(
+          'button',
+          {
+            type: 'button',
+            className: 'lookup-row',
+            dataset: { key },
+            'aria-expanded': isExpanded ? 'true' : 'false',
+            'aria-controls': isExpanded ? 'lookup-detail' : null,
+            on: {
+              click: () => {
+                if (expandedKey === key) {
+                  expandedKey = null;
+                  amountText = '';
+                } else {
+                  expandedKey = key;
+                  amountText = String(defAmt);
+                }
+                renderResults();
+                focusRow(key);
+              },
+            },
+          },
+          el(
+            'span',
+            { className: 'lookup-row-main' },
+            el('span', { className: 'lookup-row-name', text: item.name }),
+            tagText ? el('span', { className: 'lookup-tag', text: tagText }) : null
+          ),
+          el('span', { className: 'lookup-row-kcal num', text: kcalText })
+        );
+
+        return el(
+          'li',
+          { className: 'lookup-item' },
+          rowBtn,
+          isExpanded ? buildDetail(item) : null
+        );
+      })
+    );
+
+    resultsEl.append(list);
+    if (total > LOOKUP_LIMIT) {
+      resultsEl.append(el('p', { className: 'lookup-more', text: L.moreHint(LOOKUP_LIMIT) }));
+    }
+  }
+
+  searchInput.addEventListener('input', () => {
+    query = searchInput.value;
+    expandedKey = null;
+    amountText = '';
+    renderResults();
+  });
+
+  clear(container);
+  container.append(
+    el(
+      'section',
+      { className: 'page-intro' },
+      el('h2', { className: 'page-title', text: L.title }),
+      el('p', { className: 'page-desc', text: L.intro })
+    ),
+    el(
+      'div',
+      { className: 'lookup-toolbar' },
+      el('label', { className: 'sr-only', for: 'lookup-q', text: L.searchLabel }),
+      searchInput,
+      kindGroup
+    ),
+    resultsEl
+  );
+
+  renderResults();
+}
+return { render };
+})();
+
+const __m38 = (() => {
 // 设置首页（#settings，spec §14.2）：展示成员管理、导入与导出、外观三个一级入口。
 const { TEXT } = __m7;
 const { el, clear } = __m16;
@@ -14007,7 +14956,7 @@ function render(container) {
 return { render };
 })();
 
-const __m37 = (() => {
+const __m39 = (() => {
 // 通用模态对话框构建器（成员管理与导入导出共用），点击遮罩层可关闭，关闭后自动从 DOM 移除。
 const { el } = __m16;
 
@@ -14051,7 +15000,7 @@ function createModalDialog(titleId, titleText, triggerBtn) {
 return { createModalDialog };
 })();
 
-const __m38 = (() => {
+const __m40 = (() => {
 // 设置二级页面共用的返回链接（spec §14.2）：指向 #settings，保持至少 44px 点击高度。
 const { TEXT } = __m7;
 const { el } = __m16;
@@ -14075,13 +15024,13 @@ function settingsBackLink() {
 return { settingsBackLink };
 })();
 
-const __m39 = (() => {
+const __m41 = (() => {
 // 成员管理页（#members）：查看、切换、添加、改称呼、删除家庭成员。
 const { memberList, addMember, renameMember, removeMember } = __m9;
 const { TEXT } = __m7;
 const { el, clear } = __m16;
-const { createModalDialog } = __m37;
-const { settingsBackLink } = __m38;
+const { createModalDialog } = __m39;
+const { settingsBackLink } = __m40;
 
 /**
  * 渲染成员管理页。
@@ -14452,7 +15401,7 @@ function render(container, ctx) {
 return { render };
 })();
 
-const __m40 = (() => {
+const __m42 = (() => {
 // M9a：备份导出导入。规则见 docs/spec.md §11.7；任务单见 docs/tasks/M9a-store-v2.md。
 // 纯函数：不碰 DOM、不读写 localStorage、不修改入参。
 const { parseState, serializeState } = __m8;
@@ -14520,13 +15469,13 @@ function importBackup(text, config) {
 return { exportBackup, backupFileName, importBackup };
 })();
 
-const __m41 = (() => {
+const __m43 = (() => {
 // 导入与导出页（#backup）：导出家庭存档备份，以及通过文件或粘贴导入备份。
-const { exportBackup, backupFileName, importBackup } = __m40;
+const { exportBackup, backupFileName, importBackup } = __m42;
 const { TEXT } = __m7;
 const { el, clear } = __m16;
-const { createModalDialog } = __m37;
-const { settingsBackLink } = __m38;
+const { createModalDialog } = __m39;
+const { settingsBackLink } = __m40;
 
 /**
  * 渲染导入与导出页。
@@ -14778,14 +15727,14 @@ function render(container, ctx) {
 return { render };
 })();
 
-const __m42 = (() => {
+const __m44 = (() => {
 // 外观设置页（#appearance，spec §14.3）：提供跟随系统、浅色、深色三个单选项，选中后立即生效并保存。
 const { THEMES } = __m12;
 const { TEXT } = __m7;
 const { el, clear } = __m16;
 const { saveTheme } = __m13;
 const { applyTheme, getTheme } = __m15;
-const { settingsBackLink } = __m38;
+const { settingsBackLink } = __m40;
 
 /**
  * 渲染外观设置页。
@@ -14854,11 +15803,11 @@ function render(container) {
 return { render };
 })();
 
-const __m43 = (() => {
+const __m45 = (() => {
 // 参考文献页（#references，spec §15.9.7）：列出营养数值依据的书籍与官网介绍页链接。
 const { TEXT } = __m7;
 const { el, clear } = __m16;
-const { settingsBackLink } = __m38;
+const { settingsBackLink } = __m40;
 
 /**
  * 渲染参考文献页。
@@ -14906,7 +15855,7 @@ function render(container) {
 return { render };
 })();
 
-const __m44 = (() => {
+const __m46 = (() => {
 // 页面入口：加载数据与存档、管理 hash 路由、引导步骤条 / 底部标签栏、顶部成员按钮与全局提示。
 const { STEPS, TABS, tabOf, furthestStep, resolveRoute, navMode } = __m5;
 const { memberSlice, applySlice, memberList, switchMember, setPlanMode } = __m9;
@@ -14918,22 +15867,24 @@ const { watchForUpdates } = __m14;
 const { applyTheme, getTheme } = __m15;
 const { el, clear } = __m16;
 const { createMemberMenu } = __m18;
-const { iconTabPlan, iconTabTargets, iconTabMeals, iconTabSettings, iconChevronDown } = __m17;
+const { iconTabPlan, iconTabTargets, iconTabMeals, iconTabLookup, iconTabSettings, iconChevronDown } = __m17;
 const { render: renderProfile } = __m20;
 const { render: renderTargets } = __m25;
 const { render: renderMeals } = __m26;
 const { render: renderPlan } = __m35;
-const { render: renderSettings } = __m36;
-const { render: renderMembers } = __m39;
-const { render: renderBackup } = __m41;
-const { render: renderAppearance } = __m42;
-const { render: renderReferences } = __m43;
+const { render: renderLookup } = __m37;
+const { render: renderSettings } = __m38;
+const { render: renderMembers } = __m41;
+const { render: renderBackup } = __m43;
+const { render: renderAppearance } = __m44;
+const { render: renderReferences } = __m45;
 
 const PAGE_RENDERERS = {
   profile: renderProfile,
   targets: renderTargets,
   meals: renderMeals,
   plan: renderPlan,
+  lookup: renderLookup,
   settings: renderSettings,
   members: renderMembers,
   backup: renderBackup,
@@ -14945,6 +15896,7 @@ const TAB_ICONS = {
   plan: iconTabPlan,
   targets: iconTabTargets,
   meals: iconTabMeals,
+  lookup: iconTabLookup,
   settings: iconTabSettings,
 };
 
@@ -15187,6 +16139,16 @@ async function boot() {
         );
       }
     });
+
+    // 引导阶段也允许直接进入热量速查，不占用上面 4 个步骤格。
+    stepsEl.append(
+      el('a', {
+        href: '#lookup',
+        className: `stepper-lookup${currentRoute === 'lookup' ? ' is-current' : ''}`,
+        text: TEXT.lookup.guideLink,
+        'aria-current': currentRoute === 'lookup' ? 'page' : null,
+      })
+    );
   }
 
   const ctx = {
